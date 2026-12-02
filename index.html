@@ -1,0 +1,3511 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>立體圖形 P1–P6｜小學數學互動教學</title>
+<style>
+:root{
+  --bg:#f8f6f1; --grid:rgba(58,110,118,.075);
+  --ink:#1e2430; --ink2:#5b6674; --ink3:#8b95a3;
+  --card:#fff; --line:#e0e4ea; --line2:#eef1f5;
+  --prism:#25845a;   --prism-s:#e3f3ea;
+  --pyr:#cf5a22;     --pyr-s:#fceee6;
+  --sph:#1f7d8c;     --sph-s:#e3f2f4;
+  --base:#2463a8;    --base-s:#e2edfa;
+  --lat:#2f8f5f;     --lat-s:#e6f5ec;
+  --curv:#7347b8;    --curv-s:#efe8fa;
+  --apex:#e3a00f;    --apex-s:#fdf3d9;
+  --edge:#cf5a22;
+  --ok:#25845a;      --ok-s:#e3f3ea;
+  --bad:#c03a3a;     --bad-s:#fbe9e9;
+  --gold:#e3a00f;
+  --shadow:0 1px 2px rgba(20,30,50,.05),0 6px 18px rgba(20,30,50,.05);
+  --display:"LXGW WenKai TC","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --body:"Lexend","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --num:"Fredoka","Lexend","Noto Sans TC",system-ui,sans-serif;
+  --r:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#12161d; --grid:rgba(150,190,200,.07);
+    --ink:#e8ecf2; --ink2:#a5b0bf; --ink3:#78838f;
+    --card:#1a1f28; --line:#2b3340; --line2:#232a35;
+    --prism:#5fd39a; --prism-s:#1b3326;
+    --pyr:#f5935c;   --pyr-s:#33241b;
+    --sph:#5cc4d6;   --sph-s:#15303a;
+    --base:#79b0ec;  --base-s:#182a3d;
+    --lat:#63d29b;   --lat-s:#1a3227;
+    --curv:#b596ee;  --curv-s:#251f38;
+    --apex:#f2c14b;  --apex-s:#332b16;
+    --edge:#f5935c;
+    --ok:#5fd39a;    --ok-s:#1b3326;
+    --bad:#f0797c;   --bad-s:#351d1f;
+    --gold:#f2c14b;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#12161d; --grid:rgba(150,190,200,.07);
+  --ink:#e8ecf2; --ink2:#a5b0bf; --ink3:#78838f;
+  --card:#1a1f28; --line:#2b3340; --line2:#232a35;
+  --prism:#5fd39a; --prism-s:#1b3326;
+  --pyr:#f5935c;   --pyr-s:#33241b;
+  --sph:#5cc4d6;   --sph-s:#15303a;
+  --base:#79b0ec;  --base-s:#182a3d;
+  --lat:#63d29b;   --lat-s:#1a3227;
+  --curv:#b596ee;  --curv-s:#251f38;
+  --apex:#f2c14b;  --apex-s:#332b16;
+  --edge:#f5935c;
+  --ok:#5fd39a;    --ok-s:#1b3326;
+  --bad:#f0797c;   --bad-s:#351d1f;
+  --gold:#f2c14b;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; color:var(--ink); font-family:var(--body); font-size:18px; line-height:1.62;
+  background-color:var(--bg);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:28px 28px;
+  padding-bottom:60px;
+}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px}
+h1,h2,h3{font-family:var(--display);line-height:1.3;margin:0}
+.n{font-family:var(--num);font-variant-numeric:tabular-nums}
+
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 0 0}
+.hd{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.hd h1{font-size:clamp(20px,3.4vw,27px);letter-spacing:.5px}
+.hd .sub{font-size:13.5px;color:var(--ink2);font-family:var(--body)}
+.spacer{flex:1}
+.iconbtn{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:7px 12px;font:inherit;font-size:14px;cursor:pointer}
+.iconbtn:active{transform:translateY(1px)}
+.lvtabs{display:flex;gap:6px;overflow-x:auto;padding:8px 0 0;scrollbar-width:none}
+.lvtabs::-webkit-scrollbar{display:none}
+.lvtabs a{
+  flex:0 0 auto;text-decoration:none;color:var(--ink2);font-family:var(--num);font-weight:600;
+  font-size:15px;padding:9px 16px;border-radius:12px 12px 0 0;border:1px solid transparent;border-bottom:none;
+  display:flex;align-items:baseline;gap:6px;white-space:nowrap;
+}
+.lvtabs a small{font-family:var(--body);font-size:10.5px;color:var(--ink3);font-weight:400}
+.lvtabs a:hover{background:var(--line2)}
+.lvtabs a[aria-current="true"]{background:var(--card);border-color:var(--line);color:var(--ink);box-shadow:0 -2px 0 var(--gold) inset}
+
+/* ---------- page ---------- */
+.page{display:none;padding-top:22px}
+.page.on{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media (prefers-reduced-motion: reduce){*{animation-duration:.001s!important;transition-duration:.001s!important}}
+.lede{color:var(--ink2);font-size:16px;margin:6px 0 16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chip{font-size:13px;padding:5px 11px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink2);font-family:var(--body)}
+.chip b{color:var(--ink);font-family:var(--num)}
+.chip.g{background:var(--prism-s);border-color:transparent;color:var(--prism)}
+.chip.o{background:var(--pyr-s);border-color:transparent;color:var(--pyr)}
+.chip.b{background:var(--base-s);border-color:transparent;color:var(--base)}
+.chip.p{background:var(--curv-s);border-color:transparent;color:var(--curv)}
+.chip.gold{background:var(--apex-s);border-color:transparent;color:var(--apex)}
+
+/* ---------- cards ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow);margin-bottom:22px}
+.card > h2{font-size:clamp(19px,3vw,23px);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.card > h2 .tag{font-family:var(--num);font-size:12px;background:var(--line2);color:var(--ink2);border-radius:8px;padding:3px 8px;font-weight:600}
+.card > h2 + .hint{margin-top:8px}
+.hint{color:var(--ink2);font-size:15.5px;margin:0 0 14px}
+.row{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
+.col{flex:1 1 260px;min-width:0}
+.stage{width:100%;margin:0 auto}
+.stage svg{display:block;width:100%;height:auto;touch-action:none;cursor:grab}
+.stage svg:active{cursor:grabbing}
+.stagewrap{flex:1 1 100%;width:100%;min-width:0}
+.hero3{display:flex;gap:6px;flex:1 1 320px;justify-content:center;align-items:flex-end}
+.hero3 .stage{max-width:190px}
+.hlbl{text-align:center;font-family:var(--display);font-size:15px;color:var(--ink2);margin:-4px 0 6px}
+.netnote{text-align:center;font-size:12.5px;line-height:1.6;color:var(--muted-txt);margin:0 0 8px}
+.netnote b{color:var(--ink)}
+.panel{flex:1 1 300px;min-width:0}
+
+/* ---------- controls ---------- */
+.btn{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:13px;padding:10px 16px;font:inherit;font-size:16px;font-family:var(--body);cursor:pointer;transition:.15s;line-height:1.3}
+.btn:hover{border-color:var(--ink3)}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--prism);border-color:var(--prism);color:#fff}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#2a1f00}
+.btn.sm{padding:7px 12px;font-size:14px;border-radius:10px}
+.btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--card)}
+.pillrow{display:flex;gap:8px;flex-wrap:wrap}
+.pill{border:2px solid var(--line);background:var(--card);color:var(--ink2);border-radius:999px;padding:8px 15px;font:inherit;font-size:15px;cursor:pointer;font-family:var(--body)}
+.pill.on{background:var(--base-s);border-color:var(--base);color:var(--base);font-weight:600}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.hcard{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 17px;box-shadow:var(--shadow)}
+.hcard:hover,.hcard:focus-visible{border-color:var(--base)}
+.hcard .lv{font-family:var(--num);font-weight:700;font-size:12.5px;letter-spacing:.06em;color:var(--ink3)}
+.hcard b{display:block;font-family:var(--display);font-size:19px;margin:4px 0 6px}
+.hcard small{color:var(--ink2);font-size:14px;line-height:1.5;display:block}
+.hcard small b{display:inline;font-size:inherit;font-weight:700}
+.hcard.off{border-style:dashed;background:linear-gradient(0deg,var(--line2),var(--line2))}
+.timeline{display:flex;gap:9px;flex-wrap:wrap;align-items:center;font-size:15px;color:var(--ink2);margin-top:12px}
+.timeline code{font-family:var(--num);background:var(--line2);border-radius:8px;padding:3px 9px;color:var(--ink);font-size:13.5px}
+.pill[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--card)}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:13px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:transparent;color:var(--ink2);font:inherit;font-size:14.5px;padding:9px 15px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--card)}
+input[type=range]{width:100%;accent-color:var(--prism);height:28px}
+.stepper{display:inline-flex;align-items:center;gap:0;border:2px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.stepper button{width:44px;height:44px;border:0;background:transparent;color:var(--ink);font-size:22px;font-family:var(--num);cursor:pointer}
+.stepper button:hover{background:var(--line2)}
+.stepper output{min-width:64px;text-align:center;font-family:var(--num);font-size:19px;font-weight:600}
+.ctl{display:flex;align-items:center;gap:12px;margin:10px 0;flex-wrap:wrap}
+.ctl label{font-size:15px;color:var(--ink2);min-width:0}
+.ctl output{font-family:var(--num);font-weight:600;min-width:2.6em;text-align:right}
+
+/* ---------- text bits ---------- */
+.caption{background:var(--line2);border-radius:14px;padding:14px 16px;font-size:16px;margin-top:14px}
+.caption.okc{background:var(--ok-s);color:var(--ok);font-weight:500}
+.caption.badc{background:var(--bad-s);color:var(--bad);font-weight:500}
+.caption.goldc{background:var(--apex-s);color:var(--apex)}
+.chant{background:var(--line2);border-radius:14px;padding:16px;text-align:center;font-family:var(--display);font-size:clamp(18px,2.9vw,22px);letter-spacing:.5px;margin-top:14px}
+.tip{border-left:5px solid var(--gold);background:var(--apex-s);border-radius:0 12px 12px 0;padding:12px 16px;margin-top:14px;font-size:15.5px}
+.warn{border-left:5px solid var(--bad);background:var(--bad-s);border-radius:0 12px 12px 0;padding:12px 16px;margin-top:14px;font-size:15.5px}
+.quote{border-left:5px solid var(--base);background:var(--base-s);border-radius:0 12px 12px 0;padding:12px 16px;margin-top:14px;font-size:15.5px;color:var(--ink)}
+.quote b{color:var(--base)}
+details.teacher{margin-top:16px;border:1px dashed var(--line);border-radius:13px;padding:0 16px;background:var(--card)}
+details.teacher summary{cursor:pointer;font-size:15px;font-weight:600;color:var(--ink2);padding:12px 0;list-style:none}
+details.teacher summary::-webkit-details-marker{display:none}
+details.teacher summary::before{content:"▸ ";color:var(--gold)}
+details.teacher[open] summary::before{content:"▾ "}
+details.teacher .body{padding:0 0 14px;font-size:15px;color:var(--ink2);line-height:1.7}
+details.teacher .body li{margin:5px 0}
+table{width:100%;border-collapse:collapse;font-size:15.5px;margin-top:12px}
+th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--ink2);font-weight:600;background:var(--line2)}
+td.num{font-family:var(--num);font-variant-numeric:tabular-nums}
+.sw{display:inline-block;width:13px;height:13px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+
+/* ---------- practice ---------- */
+.qbox{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--card)}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13.5px;color:var(--ink3);margin-bottom:10px;font-family:var(--body)}
+.qtext{font-size:clamp(18px,2.8vw,21px);line-height:1.6;margin:0 0 14px}
+.ans{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ans input[type=text]{font:inherit;font-family:var(--num);font-size:20px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;width:8em;background:var(--card);color:var(--ink)}
+.ans input:focus{outline:2px solid var(--prism);outline-offset:1px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:4px}
+.opt{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:13px;padding:12px 14px;font:inherit;font-size:16px;cursor:pointer;text-align:center;font-family:var(--body)}
+.opt:hover{border-color:var(--ink3)}
+.opt.right{border-color:var(--ok);background:var(--ok-s);color:var(--ok);font-weight:600}
+.opt.wrong{border-color:var(--bad);background:var(--bad-s);color:var(--bad)}
+.fb{margin-top:12px;font-size:15.5px;min-height:1.6em}
+.score{font-family:var(--num);font-size:15px;color:var(--ink2)}
+.score b{color:var(--ink)}
+.sidebar{flex:0 0 min(300px,100%)}
+
+/* ---------- subtabs ---------- */
+.subtabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px;scrollbar-width:none}
+.subtabs::-webkit-scrollbar{display:none}
+.subtabs button{flex:0 0 auto;border:2px solid var(--line);background:var(--card);color:var(--ink2);border-radius:999px;padding:9px 16px;font:inherit;font-size:15px;cursor:pointer;white-space:nowrap;font-family:var(--body)}
+.subtabs button[aria-pressed="true"]{background:var(--prism);border-color:var(--prism);color:#fff;font-weight:600}
+.sub{display:none}
+.sub.on{display:block}
+
+/* legend */
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13.5px;color:var(--ink2);padding:10px 0 12px;font-family:var(--body)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+.gcell{background:var(--line2);border-radius:14px;padding:8px 6px 10px;text-align:center}
+.gcell .stage{max-width:100%;margin:0 auto}
+#p1-gal{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:1080px){#p1-gal{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){#p1-gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gcell b{display:block;font-family:var(--display);font-size:19px;margin-top:4px}
+.gcell small{display:block;color:var(--ink2);font-size:13.5px;line-height:1.45;padding:0 6px}
+.objrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:11px 0;border-bottom:1px solid var(--line)}
+.objrow:last-child{border-bottom:0}
+.objname{flex:0 0 100%;font-size:16px}
+.objname i{font-style:normal;font-size:25px;margin-right:8px;vertical-align:-2px}
+.pill.tiny{padding:6px 11px;font-size:13.5px}
+.pill.right{background:var(--ok-s);border-color:var(--ok);color:var(--ok)}
+.pill.wrong{background:var(--bad-s);border-color:var(--bad);color:var(--bad)}
+.silrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px;margin-top:12px}
+.silbox{border:2px solid var(--line);border-radius:14px;background:var(--card);padding:6px;cursor:pointer}
+.silbox svg{display:block;width:100%;height:auto}
+.silbox.right{border-color:var(--ok);background:var(--ok-s)}
+.silbox.wrong{border-color:var(--bad);background:var(--bad-s)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.printonly{display:none}
+.paperbox{background:#fff;border:2px dashed var(--line);border-radius:14px;padding:12px;min-height:206px;display:grid;place-items:center;color:var(--base);text-align:center}
+.paperbox svg{width:min(180px,68%);height:auto;animation:stamp .3s cubic-bezier(.2,1.5,.5,1)}
+.paperbox .ph{font-size:14px;color:var(--ink3);line-height:1.6;padding:0 10px}
+@keyframes stamp{from{transform:scale(1.16);opacity:0}to{transform:scale(1);opacity:1}}
+.numline{display:flex;gap:8px;align-items:baseline;font-family:var(--num);font-size:15px;color:var(--ink2)}
+.numline b{font-size:24px;color:var(--ink)}
+.paperbox .stampface{color:var(--base);width:100%}
+.paperbox .stampface svg{width:100%;height:auto;max-height:150px;display:block;margin:0 auto}
+.paperbox .stampcap{font-size:12.5px;text-align:center;color:var(--muted);margin-top:4px}
+.tablewrap{max-height:340px;overflow:auto;border:2px solid var(--line);border-radius:14px}
+table.count{width:100%;border-collapse:collapse;font-size:14px}
+table.count th,table.count td{padding:8px 10px;text-align:center;border-bottom:1px solid var(--line)}
+table.count th{position:sticky;top:0;background:var(--card);font-weight:700;color:var(--muted);font-size:12.5px}
+table.count td:first-child{text-align:left;font-weight:600}
+table.count tbody tr{cursor:pointer}
+table.count tbody tr:hover{background:var(--soft)}
+table.count tbody tr.on{background:var(--soft);box-shadow:inset 3px 0 0 var(--base)}
+.nf{fill:currentColor;fill-opacity:.13;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.neth{font-size:17px;margin:22px 0 6px;display:flex;align-items:center;gap:8px}
+.neth .numn{font-family:var(--num);color:var(--base);font-size:22px}
+.netbox.on{border-color:var(--base)}
+#p6-beaker svg,#p6-fold svg{max-height:none;width:100%;height:auto}
+#p6-sym .netbox svg{max-height:104px}
+.netgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:14px;margin:6px 0 12px}
+.netbox{border:2px solid var(--line);border-radius:14px;background:var(--card);padding:8px;cursor:pointer;display:grid;place-items:center;min-height:132px;color:var(--base)}
+.netbox svg{width:100%;height:auto;max-height:112px}
+#x-net{grid-template-columns:1fr}
+#x-net .netbox{min-height:0}
+#x-net .netbox svg{max-height:300px}
+.netbox.right{border-color:var(--ok)}
+.netbox.wrong{border-color:var(--bad)}
+.netbox.done{cursor:default;opacity:.85}
+.netgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:14px;margin:6px 0 12px}
+.netbox{border:2px solid var(--line);border-radius:14px;background:var(--card);padding:8px;cursor:pointer;display:grid;place-items:center;min-height:132px;color:var(--base)}
+.netbox svg{width:100%;height:auto;max-height:112px}
+.netbox.right{border-color:var(--ok);background:var(--ok-s)}
+.netbox.wrong{border-color:var(--bad);background:var(--bad-s)}
+.netbox.done{cursor:default;opacity:.92}
+#wsWrap{display:none}
+body.wsmode #wsWrap{display:block}
+body.wsmode>header,body.wsmode>main{display:none}
+.wsbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0 10px}
+.wspaper{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:16px}
+.wspaper h2{font-size:19px;margin:0 0 2px}
+.wsmeta{display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px;color:var(--muted);margin:0 0 16px;border-bottom:1px dashed var(--line);padding-bottom:10px}
+.wsq{margin:0 0 4px;font-size:15.5px;line-height:1.72}
+.wsopt{margin:2px 0 6px 22px;font-size:15px;line-height:1.8}
+.wsline{border-bottom:1px dashed var(--muted);height:25px;margin:2px 0 6px 22px;opacity:.5}
+.wsans{margin-top:18px;padding-top:12px;border-top:1px dashed var(--line);font-size:13.5px;line-height:1.8;color:var(--ink2)}
+@media print{
+  body.wsmode .wsbar{display:none}
+  body.wsmode>header{display:none}
+  .wspaper{border:0;padding:0;margin:0 0 14pt;break-inside:auto}
+  .wspaper h2{font-size:15pt}
+  .wsq,.wsopt{font-size:14pt}
+
+  header,.subtabs,.iconbtn,.btn,.pill,.stepper{display:none!important}
+  body{background:#fff;font-size:12pt}
+  .page{display:block!important}
+  .sub{display:block!important}
+  .card{break-inside:avoid;box-shadow:none;border:1px solid #ccc;margin-bottom:12pt}
+  .stage,.stagewrap{max-width:300px;width:auto}
+  .card > h2{margin-bottom:6pt}
+  .printonly{display:block}
+}
+@media (max-width:640px){
+  .card{padding:16px;border-radius:15px}
+  .stage{max-width:340px}
+  .pill{padding:10px 15px;font-size:15.5px}
+  .btn.sm{padding:10px 13px;font-size:15px}
+  .ctl{gap:9px}
+  .subtabs button{padding:9px 13px}
+  h2{font-size:20px}
+  .wspaper{padding:16px}
+  table.count th,table.count td{padding:7px 6px;font-size:13.5px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="hd">
+      <h1>立體圖形</h1>
+      <span class="sub">小一至小六 · 圖形與空間／度量</span>
+      <span class="spacer"></span>
+      <button class="iconbtn" id="wsBtn" type="button">工作紙</button>
+      <button class="iconbtn" id="themeBtn" type="button">深色</button>
+    </div>
+    <nav class="lvtabs" id="lvTabs">
+      <a href="#home" data-lv="home">總覽 <small>課程地圖</small></a>
+      <a href="#p1" data-lv="p1">P1 <small>立體圖形(一)</small></a>
+      <a href="#p2" data-lv="p2">P2 <small>立體圖形(二)</small></a>
+      <a href="#p3" data-lv="p3">P3 <small>本級無此單元</small></a>
+      <a href="#p4" data-lv="p4">P4 <small>本級無此單元</small></a>
+      <a href="#p5" data-lv="p5">P5 <small>立體圖形(三)</small></a>
+      <a href="#p6" data-lv="p6">P6 <small>體積(二)・對稱</small></a>
+      <a href="#x" data-lv="x">延伸 <small>表面面積·增潤</small></a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<!-- ============================== P1 ============================== -->
+<!-- ============================== 總覽 ============================== -->
+<section class="page" id="home">
+  <h2 style="font-size:clamp(24px,4vw,32px)">立體圖形　六年課程地圖</h2>
+  <p class="lede">立體圖形是一個「動手」的課題：課程闡釋至少五次明言教師應用<b>實物、模型或電腦軟件</b>。這個網站就是把那句話變成可以按的畫面——每一頁都對應課程文件的一個學習單位，每一張卡都註明它是「學習重點」還是「課程指明不要求」。</p>
+
+  <div class="card">
+    <div class="row" style="align-items:center">
+      <div class="hero3">
+        <div><div class="stage" id="home-h1"></div><div class="hlbl">柱</div></div>
+        <div><div class="stage" id="home-h2"></div><div class="hlbl">錐</div></div>
+        <div><div class="stage" id="home-h3"></div><div class="hlbl">球</div></div>
+      </div>
+      <div class="panel">
+        <p style="margin-top:0">小學六年裡，真正教立體圖形的單位只有<b>三個</b>：小一的 <b>1S1</b>、小二的 <b>2S1</b>、小五的 <b>5S2</b>。小三、小四没有獨立的立體單元，小六的立體內容則搬進了度量（6M2 體積二）——所以小三、小四那兩頁沒有選擇「硬塞內容」，而是老實告訴你：這一級沒有，然後給你一條<b>接駁路線</b>。</p>
+        <div class="chant" style="text-align:left">摸一摸，疊一疊，滾一滾，望一望。<br><small style="font-family:var(--body);font-size:14.5px;letter-spacing:0;color:var(--ink2)">——課程闡釋給小一的四動作</small></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>六個年級　<span class="tag">撳一張卡就跳去該級</span></h2>
+    <div class="hgrid">
+      <a class="hcard" href="#p1"><span class="lv">P1 · 1S1 · 6 節</span><b>立體圖形(一)</b><small>1 條學習重點：角柱、圓柱、角錐、圓錐和球的<b>直觀概念</b>。靠觸摸、堆疊、滾動、觀察。</small></a>
+      <a class="hcard" href="#p2"><span class="lv">P2 · 2S1 · 3 節</span><b>立體圖形(二)</b><small>2 條學習重點：立體的<b>面</b>（底、側面、曲面），以及按<b>底的形狀</b>為角柱角錐命名。</small></a>
+      <a class="hcard off" href="#p3"><span class="lv">P3 · 3S1 / 3S2</span><b>本級無立體單元</b><small>小三教的是四邊形(二)和三角形。網站給你一條用「立體的印面」接駁的短練習。</small></a>
+      <a class="hcard off" href="#p4"><span class="lv">P4 · 4S1 / 4S2 / 4S3</span><b>本級無立體單元</b><small>小四教四邊形(三)、圖形分割和拼砌。後者正是 P5 摺紙圖樣的先備。</small></a>
+      <a class="hcard" href="#p5"><span class="lv">P5 · 5S2 · 11 節</span><b>立體圖形(三)</b><small>6 條學習重點，全課程最重的立體單元：截面（可拉切刀）、頂點稜面（即時數）、<b>摺紙圖樣即展開圖</b>（自動播放 ＋ 自己一步步摺起／攤平）、球。</small></a>
+      <a class="hcard" href="#p6"><span class="lv">P6 · 6M2 · 8 節 / 6S1 · 4.5 節</span><b>體積(二)・對稱</b><small>兩條線：容量與體積的關係、排水法求不規則立體體積；以及軸對稱圖形。立體學習的實作終點。</small></a>
+      <a class="hcard off" href="#x"><span class="lv">延伸 · 課程文件以外</span><b>表面面積・5E1 增潤</b><small>把 5S2 的<b>展開圖</b>接去表面面積（每面自動標面積）；再加增潤課題 5E1：斜切出三角形／五邊形／六邊形，以及歐拉公式的數表。</small></a>
+    </div>
+    <div class="timeline">
+      <span>硬性次序：</span><code>1S1</code>→<code>2S1</code><span>（P3、P4 無）</span><code>5S1 圓</code>→<code>5S2 立體圖形(三)</code><span>。課程文件明言「圓的概念須編排在 5S2 之前教授」——這是極少數明文規定的次序例外。</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>本站四條規則</h2>
+    <ul style="margin:0;padding-left:20px;line-height:1.75">
+      <li><b>以課程文件為準，不自行加戲。</b>每張卡標明對應的學習重點，或標明「課程指明不要求」。</li>
+      <li><b>立體 ↔ 平面要雙向。</b>1S1 要求「在相片上勾劃外形」，2S1 要求「把立體拓印」，5S2 要求「截面的形狀與底相同」——三處都是同一個動作。</li>
+      <li><b>不教課程不要求的東西。</b>不用斜角柱斜圓錐；不把四角柱細分為正方體長方體（屬 5S2）；不教歐拉公式 V−E+F=2（屬增潤 5E1）。</li>
+      <li><b>可以印出來。</b>每個頁面附列印樣式，直接派給學生或放進教學簡報。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="page" id="p1">
+  <h2 style="font-size:clamp(22px,3.6vw,29px)">小一 · 立體圖形（一）</h2>
+  <p class="lede">呢一級只做一件事：用手同眼建立「角柱、圓柱、角錐、圓錐、球」嘅直觀概念。摸、疊、滾、睇——唔使背名，唔使做立體。</p>
+  <div class="chips">
+    <span class="chip g"><b>1S1</b> 立體圖形(一)</span>
+    <span class="chip"><b>6</b> 節</span>
+    <span class="chip o">圖形與空間</span>
+    <span class="chip">學習重點：1 條</span>
+  </div>
+  <div class="quote"><b>課程闡釋（原文要點）</b>　「在小學階段，圖形與空間範疇的學習起步點是認識<b>立體圖形</b>，因學生在日常生活中接觸的都是立體的東西。」教師應讓學生通過<b>觸摸、堆疊、滾動及觀察</b>實物或模型，建立直觀概念。</div>
+  <div class="subtabs">
+    <button type="button">① 摸一摸</button>
+    <button type="button">② 疊得高</button>
+    <button type="button">③ 滾得遠</button>
+    <button type="button">④ 望落去</button>
+    <button type="button">⑤ 練習</button>
+  </div>
+
+  <div class="sub">
+    <div class="card">
+      <h2>五個朋友　<span class="tag">拖一拖可以轉</span></h2>
+      <p class="hint">用手指按住任何一個立體左右拖，睇吓佢背面係咩樣。顏色代表家族：<b style="color:var(--prism)">綠＝柱</b>、<b style="color:var(--pyr)">橙＝錐</b>、<b style="color:var(--sph)">青＝球</b>。</p>
+      <div class="gallery" id="p1-gal"></div>
+      <div class="chant">有平面＝企得穩；有曲面＝滾得動。</div>
+    </div>
+    <div class="card">
+      <h2>日常物件大搜查</h2>
+      <p class="hint">每件物件最似邊一個立體？撳一下答案。</p>
+      <div id="p1-obj"></div>
+    </div>
+    <div class="card">
+      <h2>紅線（老師要知道）</h2>
+      <ul class="hint" style="padding-left:20px">
+        <li>例子<b>一律用正立體</b>，唔用斜角柱、斜圓錐。</li>
+        <li>本級<b>唔要求學生製作立體</b>（製作係 P5 5S2 嘅事）。</li>
+        <li>本級<b>唔教三角柱／四角柱呢類名稱</b>（P2 2S1 才介紹）。呢度只講「角柱」。</li>
+        <li>「球」可以寫成「球體」，唔使同學生分空心實心。</li>
+      </ul>
+      <details class="teacher"><summary>教學小提示</summary><div class="body">
+        <ul>
+          <li>課室語言：「你摸到嘅係平面定彎面？」「佢係唔係度度都企得穩？」</li>
+          <li>實物優先：廁紙筒、雪糕筒、皮球、積木、三角包裝盒。摸完才開網站，螢幕只係替代品。</li>
+          <li>學生講「圓形嘅立體」時，追問：「你係講圓柱定球？」——分辨圓柱（有兩個圓形平面）同球（全身彎）。</li>
+        </ul>
+      </div></details>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="card">
+      <h2>疊得高唔高？</h2>
+      <p class="hint">揀兩件：下面放邊個？上面放邊個？睇吓疊唔疊得穩。</p>
+      <div class="row">
+        <div class="stagewrap"><div class="stage" id="p1-stack"></div></div>
+        <div class="panel">
+          <div class="ctl"><label>下面放：</label><div class="pillrow" id="p1-stackA"></div></div>
+          <div class="ctl"><label>上面放：</label><div class="pillrow" id="p1-stackB"></div></div>
+          <div id="p1-stackout"></div>
+        </div>
+      </div>
+      <details class="teacher"><summary>教學小提示</summary><div class="body">
+        <p>學生會以為「大嘅就疊得穩」。要追問：<b>「上面嗰個嘅底，係平面定一個尖／一個球面？」</b>　角錐同圓錐只有一個尖，球只有一點接觸，所以疊唔到。</p>
+        <p>延伸提問：圓柱疊圓柱得，咁圓柱疊圓柱疊三層呢？點解圓錐唔得？</p>
+      </div></details>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="card">
+      <h2>滾得遠唔遠？</h2>
+      <p class="hint">揀一個立體，再揀佢點放，然後撳「放手」。</p>
+      <div class="row">
+        <div class="stagewrap"><div class="stage" id="p1-roll"></div></div>
+        <div class="panel">
+          <div class="ctl"><label>立體：</label><div class="pillrow" id="p1-rollShape"></div></div>
+          <div class="ctl"><label>點放：</label><div class="pillrow" id="p1-rollPose"></div></div>
+          <div class="ctl"><button class="btn primary" type="button" id="p1-rollGo">放手 ▶</button><button class="btn sm" type="button" id="p1-rollReset">復位</button></div>
+          <div id="p1-rollout"></div>
+        </div>
+      </div>
+      <details class="teacher"><summary>教學小提示</summary><div class="body">
+        <p>關鍵對比：<b>同一個圓柱</b>，企喺底就唔滾，打側就滾。<b>同一個圓錐</b>，打側會兜圈（唔會直去）。球就任何方向都滾得。</p>
+        <p>安全提醒：唔好只用「滾／唔滾」二分成績去評學生，圓柱兩个答案都對，視乎點放。</p>
+      </div></details>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="card">
+      <h2>從呢個方向望，外形係邊個平面圖形？　<span class="tag">立體 ↔ 平面圖像</span></h2>
+      <p class="hint">課程闡釋指定策略：喺立體實物嘅相片上<b>勾劃出外形</b>，幫學生聯繫立體同佢嘅平面圖像。</p>
+      <div class="row">
+        <div class="stagewrap"><div class="stage" id="p1-sil"></div></div>
+        <div class="panel">
+          <p class="qtext" id="p1-silq"></p>
+          <div class="silrow" id="p1-silopts"></div>
+          <div id="p1-silout"></div>
+          <div class="ctl" style="margin-top:14px"><button class="btn sm" type="button" id="p1-silNext">下一題 →</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="card">
+      <h2>小一練習</h2>
+      <div id="p1-quiz"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== P2 ============================== -->
+<section class="page" id="p2">
+  <h2 style="font-size:clamp(22px,3.6vw,29px)">小二 · 立體圖形（二）</h2>
+  <p class="lede">由「直觀概念」推進一步：立體係由一個一個<b>面</b>組成。呢一級只做两件事——認識面（底、側面、曲面），同埋按<b>底的形狀</b>叫出名字。</p>
+  <div class="chips">
+    <span class="chip g"><b>2S1</b> 立體圖形(二)</span>
+    <span class="chip"><b>3</b> 節</span>
+    <span class="chip o">圖形與空間</span>
+    <span class="chip">學習重點：2 條</span>
+  </div>
+  <div class="quote"><b>課程闡釋（原文要點）</b>　「教師可安排<b>實作活動</b>，例如<b>把立體拓印在白紙上</b>，以讓學生認識立體的面，當中包括角柱和角錐的<b>底和側面</b>、圓柱和圓錐的<b>底和曲面</b>、球的<b>曲面</b>的概念」；學生須按<b>底的形狀</b>為不同角柱和角錐命名，例如「四角柱」和「五角錐」。</div>
+  <div class="subtabs">
+    <button type="button">① 拓印面</button>
+    <button type="button">② 命名工房</button>
+    <button type="button">③ 數面偵探</button>
+    <button type="button">④ 練習</button>
+  </div>
+
+  <div class="sub">
+    <div class="card">
+      <h2>拓印：立體的面　<span class="tag">撳立體上任何一面</span></h2>
+      <p class="hint">把立體嘅一面印在白紙上。你會發現：每一個<b>平面</b>印出來都是一個平面圖形；<b>曲面</b>印不出平面圖形。</p>
+      <div class="row">
+        <div class="stagewrap"><div class="stage" id="p2-stamp"></div></div>
+        <div class="panel">
+          <div class="ctl"><label>揀立體：</label><div class="pillrow" id="p2-stampShape"></div></div>
+          <div class="paperbox" id="p2-paper"><span class="ph">白紙<br>撳立體上嘅一個面</span></div>
+          <div id="p2-stampout" class="fb"></div>
+        </div>
+      </div>
+      <details class="teacher"><summary>教學小提示</summary><div class="body">
+        <ul>
+          <li>真實操作：把立體的一面蘸印台印在白紙，或沿邊描一圈。網站只是替代品，先做實物。</li>
+          <li>關鍵提問：「你印出來的形狀，是立體上哪一個面？」——要求學生在立體上指回那一面。</li>
+          <li>曲面處理：圓柱側面、圓錐側面、整個球都是曲面，數學上不是「平面圖形」；只有把它輾平才印得出長方形，但那已經不是「面」的原形。本級只需學生說出「曲面」。</li>
+          <li>四角柱的側面可以直觀地叫「長方形」或「正方形」，也可以用「四邊形」作描述（課程文件註釋明言容許三者）。</li>
+        </ul>
+      </div></details>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="card">
+      <h2>命名工房　<span class="tag">睇底嘅形狀</span></h2>
+      <p class="hint">藍色的是它的<b>底</b>。底是幾邊形，就叫「幾角柱／幾角錐」。</p>
+      <div class="row">
+        <div class="stagewrap"><div class="stage" id="p2-name"></div></div>
+        <div class="panel">
+          <p class="qtext" id="p2-nameq"></p>
+          <div class="opts" id="p2-nameopts"></div>
+          <div id="p2-nameout" class="fb"></div>
+          <div class="ctl" style="margin-top:14px"><button class="btn sm" type="button" id="p2-nameNext">下一個 →</button></div>
+        </div>
+      </div>
+      <details class="teacher"><summary>教學小提示</summary><div class="body">
+        <p>命名只看<b>底</b>，不看高矮、不看粗細。<b>三角柱</b>的底是三角形，所以侧面是長方形（不是三角形）——學生最常錯的是把三角柱叫做「三角形」。</p>
+        <p>本級<b>不細分</b>正方體和長方體：這兩個只是四角柱的特例，屬 5S2。所以這裡四角柱的示例一律不強調「正方」。教學用語：正方體＝特别的四角柱，係小五嘅事。</p>
+      </div></details>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="card">
+      <h2>數面偵探　<span class="tag">撳面就會變色</span></h2>
+      <p class="hint">撳立體上面每一個面，撳完會變色。數完撳「核對」。</p>
+      <div class="row">
+        <div class="stagewrap"><div class="stage" id="p2-count"></div></div>
+        <div class="panel">
+          <div class="ctl"><label>立體：</label><div class="pillrow" id="p2-countShape"></div></div>
+          <div class="numline">你數到：<b id="p2-countN">0</b> 個面 <button class="btn sm" type="button" id="p2-countCheck">核對</button> <button class="btn sm" type="button" id="p2-countReset">再數</button></div>
+          <div id="p2-countout" class="fb"></div>
+        </div>
+      </div>
+      <details class="teacher"><summary>教學小提示</summary><div class="body">
+        <p>曲面的陷阱：<b>圓柱只有 3 個面</b>（1 個曲面 + 2 個圓形平面），<b>圓錐 2 個</b>，<b>球 1 個</b>。學生會把曲面數成很多個面，這時追問：「呢塊彎彎嘅，同旁邊嗰塊彎彎嘅，係唔係同一塊面？」（曲面上任意兩點都可以在面上連線到達，就是同一塊面。）</p>
+        <p>角柱：底 + 頂 + n 個側面 = n+2；角錐：底 + n 個側面 = n+1。本級<b>只數面</b>，不需背公式；頂點和稜是 5S2 的內容。</p>
+      </div></details>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="card">
+      <h2>小二練習</h2>
+      <div id="p2-quiz"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== P3 ============================== -->
+<section class="page" id="p3">
+  <h2 style="font-size:clamp(22px,3.6vw,29px)">小三 · 本級沒有立體圖形單元</h2>
+  <p class="lede">小三的「圖形與空間」全部用在<b>平面圖形</b>上：四邊形(二) 7.5 節、三角形 9 節。課程文件在小三<b>沒有安排任何立體學習重點</b>。這一頁不硬塞內容，只做两件事：講清楚為甚麼，以及用「立體的面」把 P2 和 P3 接埋一齊。</p>
+  <div class="chips">
+    <span class="chip g"><b>3S1</b> 四邊形(二) · 7.5 節</span>
+    <span class="chip g"><b>3S2</b> 三角形 · 9 節</span>
+    <span class="chip">3M3 容量 · 7 節</span>
+    <span class="chip o">本級立體重點：0 條</span>
+  </div>
+  <div class="quote"><b>課程闡釋（原文要點）</b>　「學生須認識<b>正方形和長方形的兩組對邊都是分別平行的，它們都是平行四邊形</b>」；「所有<b>等邊三角形</b>皆是<b>等腰三角形</b>」；「所有等腰直角三角形皆是直角三角形」。<br>—— 這两條<b>包含關係</b>就是小三的「圖形與空間」重點，而它們正好可以從「立體的面」看出來。</div>
+  <div class="subtabs">
+    <button type="button">① 印面認圖</button>
+    <button type="button">② 接駁練習</button>
+  </div>
+
+  <div class="sub">
+    <div class="card">
+      <h2>立體的面，就是小三的那堆平面圖形　<span class="tag">撳面就會印出</span></h2>
+      <p class="hint">小二學過的「拓印」，到小三就變成平面圖形的<b>來源</b>。撳立體上任何一面，睇吓它印出哪一種四邊形或三角形。</p>
+      <div class="row">
+        <div class="stagewrap"><div class="stage" id="p3-stamp"></div></div>
+        <div class="panel">
+          <div class="ctl"><label>揀立體：</label><div class="pillrow" id="p3-stampShape"></div></div>
+          <div class="paperbox" id="p3-paper"><span class="ph">白紙<br>撳立體上的一個面</span></div>
+          <div id="p3-stampout" class="fb"></div>
+        </div>
+      </div>
+      <div class="chant" style="text-align:left;margin-top:14px">四角柱的側面 → 正方形（所以它<b>也是</b>長方形，<b>也是</b>平行四邊形）<br>四角錐的側面 → 等腰三角形</div>
+      <details class="teacher"><summary>教學小提示</summary><div class="body">
+        <ul>
+          <li>小三的圖形與空間重點是<b>名稱的包含關係</b>：正方形⊂長方形⊂平行四邊形。用立體的面去講，學生看得見「同一塊面，可以有好幾個名」。</li>
+          <li>不過要小心：課程文件提醒，給一個正方形叫學生填名稱而<b>沒有說明要求</b>，屬於不良評估設計。要問就問「它是平行四邊形嗎？」這類<b>是非題</b>。</li>
+          <li>三 M3 容量（7 節）也屬於度量，與立體圖形的連繫在小六 6M2（1 立方厘米 = 1 毫升）。</li>
+        </ul>
+      </div></details>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="card">
+      <h2>小三 · 接駁練習</h2>
+      <div id="p3-quiz"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== P4 ============================== -->
+<section class="page" id="p4">
+  <h2 style="font-size:clamp(22px,3.6vw,29px)">小四 · 本級沒有立體圖形單元</h2>
+  <p class="lede">小四的「圖形與空間」是四邊形(三)、<b>圖形分割和拼砌</b>（3 節）、方向和位置(三)。雖然冇立體，但「分割和拼砌」正是 P5 <b>摺紙圖樣</b>的操作先備——一個展開圖就是分割的反向操作。</p>
+  <div class="chips">
+    <span class="chip g"><b>4S1</b> 四邊形(三)</span>
+    <span class="chip g"><b>4S2</b> 圖形分割和拼砌 · 3 節</span>
+    <span class="chip">4S3 方向和位置(三)</span>
+    <span class="chip o">本級立體重點：0 條</span>
+  </div>
+  <div class="quote"><b>課程闡釋（原文要點）</b>　「學生須把一個多邊形<b>分割</b>成一些較小的多邊形，及能把一些較小的多邊形<b>拼砌</b>成一個多邊形」，並且「須根據原來（那些）多邊形的性質<b>判斷</b>分割（拼砌）後那些多邊形的性質」。學生<b>不須使用「對角線」一詞</b>。</div>
+  <div class="subtabs">
+    <button type="button">① 摺得成嗎</button>
+    <button type="button">② 由小正方體砌成</button>
+    <button type="button">③ 練習</button>
+  </div>
+
+  <div class="sub">
+    <div class="card">
+      <h2>邊一個展開圖摺得成正方體？</h2>
+      <p class="hint">四張圖都是「6 個正方形」。撳一下你認為摺得成正方體的那張。</p>
+      <div class="netgrid" id="p4-nets"></div>
+      <div id="p4-netout" class="fb"></div>
+      <details class="teacher"><summary>教學小提示</summary><div class="body">
+        <p>判斷捷徑：正方體有 <b>6 個面</b>，摺成後要剛好蓋住「上下左右前後」。<b>6 個正方形排成一條直線</b>摺起來，四個圍成一圈，剩下的两個會互相重疊，所以<b>不成</b>；<b>2×3 的長方形</b>也一樣重疊。</p>
+        <p>本活動只做「判斷」，屬 4S2 的拼砌推理；「製作展開圖」是 P5 5S2 的要求。</p>
+      </div></details>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="card">
+      <h2>小正方體砌大立體</h2>
+      <p class="hint">4S2 的「拼砌」到了三維就是這樣：小的正方體可以砌成一個大的正方體。數一數：<b>2×2×2 = 8</b> 個、<b>3×3×3 = 27</b> 個。</p>
+      <div class="netgrid" id="p4-cubes" style="grid-template-columns:repeat(2,minmax(0,1fr));max-width:520px"></div>
+      <div class="fb show" id="p4-cubesout"></div>
+      <p class="hint" style="margin-top:10px">邊長變成 3 倍，小正方體的數目變成 <b>27 倍</b>（3×3×3）。這條數到了小六「體積」會變成公式：體積 = 長 × 闊 × 高。</p>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="card">
+      <h2>小四 · 接駁練習</h2>
+      <div id="p4-quiz"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== P5 ============================== -->
+<section class="page" id="p5">
+  <h2 style="font-size:clamp(22px,3.6vw,29px)">小五 · 立體圖形(三)</h2>
+  <p class="lede">五 S2 是全個第二學習階段<b>教節最多的圖形單位</b>（11 節），把小二的「認得」推到「講得出性質」：截面、頂點與稜、正方體與長方體、摺紙圖樣、球。</p>
+  <div class="chips">
+    <span class="chip g"><b>5S2</b> 立體圖形(三) · 11 節</span>
+    <span class="chip">學習重點 <b>6</b> 條</span>
+    <span class="chip o">先備：2S1 + <b>5S1 圓</b>（必須先教）</span>
+    <span class="chip">增潤：5E1 立體圖形探究</span>
+  </div>
+  <div class="quote"><b>學習重點（原文照錄）</b>　1. 認識角柱和圓柱的截面　2. 認識角錐和圓錐的截面　3. 認識立體圖形的頂點和稜的概念　4. 認識正方體和長方體的概念　5. 認識圓柱的摺紙圖樣　6. 認識球的概念和基本性質</div>
+  <div class="subtabs">
+    <button type="button">① 截面</button>
+    <button type="button">② 頂點·稜·面</button>
+    <button type="button">③ 摺紙圖樣</button>
+    <button type="button">④ 球</button>
+    <button type="button">⑤ 練習</button>
+  </div>
+
+  <div class="sub">
+    <div class="card">
+      <h2>平行於底的截面　<span class="tag">切刀可以拉上拉落</span></h2>
+      <p class="hint">課程要求：<b>平行於角柱和圓柱的底</b>的截面，其<b>形狀和大小皆與底相同</b>；而<b>平行於角錐和圓錐的底</b>的截面則<b>大小不同</b>。拉動切刀，睇吓截面變唔變。</p>
+      <div class="row">
+        <div class="stagewrap"><div class="stage" id="p5-sec"></div></div>
+        <div class="panel">
+          <div class="ctl"><label>揀立體：</label><div class="pillrow" id="p5-secShape"></div></div>
+          <div class="ctl"><label>切刀位置：</label><input type="range" id="p5-secRange" min="4" max="96" value="50" style="flex:1;min-width:120px;accent-color:var(--base)"></div>
+          <div class="paperbox" id="p5-secPaper"><span class="ph">截面的真形</span></div>
+          <div id="p5-secout" class="fb"></div>
+        </div>
+      </div>
+      <details class="teacher"><summary>紅線（老師要知道）</summary><div class="body">
+        <ul>
+          <li>學生<b>不須使用「均勻截面」</b>一詞，這個詞只作教師用語。</li>
+          <li>課程只要求<b>平行於底</b>的截面。<b>斜切</b>（例如切出三角形、橢圓）不在本單位要求內，可作增潤示範。</li>
+          <li>圓柱的截面是圓；圓錐的截面也是圓，只是半徑變細。</li>
+        </ul>
+      </div></details>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="card">
+      <h2>頂點、稜、面　<span class="tag">數字由模型即時數出</span></h2>
+      <p class="hint">撳一行，上方會顯示那個立體。留意：<b>曲面只算一個面</b>，圓形的邊叫<b>稜</b>（課本叫「圓的稜」），但沒有頂點。</p>
+      <div class="row">
+        <div class="stagewrap"><div class="stage" id="p5-vef"></div></div>
+        <div class="panel">
+          <div class="tablewrap"><table class="count" id="p5-vefTable"></table></div>
+        </div>
+      </div>
+      <details class="teacher"><summary>紅線（老師要知道）</summary><div class="body">
+        <ul>
+          <li>課程<b>不要求</b>學生學「頂點、稜、面的數目之間的關係」（歐拉公式 V−E+F=2）；那屬<b>增潤課題 5E1</b>。</li>
+          <li>課程明文：闡述長方體時<b>應採用非正方體的長方體</b>作例子，避免學生把「長方體」與「正方體以外的東西」混淆。</li>
+          <li>原文建議活動：製作<b>正方體和長方體支架</b>（用飲管／泥膠）來建立頂點、稜、面的概念；角柱角錐的支架則非必須。</li>
+        </ul>
+      </div></details>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="card">
+      <h2>摺紙圖樣（展開圖）　<span class="tag">自動播放 ＋ 自己一步步做</span></h2>
+      <p class="hint">課程要求：認識<b>正方體、長方體、圓柱</b>的摺紙圖樣，並<b>須製作正方體和長方體</b>的摺紙圖樣。展開圖就是把立體<b>沿稜剪開、攤平</b>之後的平面圖形；反過來，把展開圖<b>沿摺線摺起</b>，就還原成立體。<br>先按<b>▶ 自動展開</b>看一次，再用<b>⏮ ⏭</b>一步一步自己做（每按一下打開一組摺線，可以隨時停低用滑桿微調）。</p>
+      <div class="row">
+        <div class="stagewrap">
+          <div class="stage" id="p5-net"></div>
+          <div class="hlbl" id="p5-netcap" style="margin-top:6px">正方體 · 第 1 種</div>
+          <div class="netnote">🎨 <b>每塊面一種顏色</b>：摺起之後顏色不變，你可以追蹤每一塊面「攤平時在這裡，摺起之後去了邊個位置」。</div>
+        </div>
+        <div class="panel">
+          <div id="p5-nectl">
+            <div class="ctl"><label>展開進度：</label><input type="range" id="p5-netRange" min="0" max="100" value="0" style="flex:1;min-width:120px;accent-color:var(--base)"><span id="p5-netVal" class="muted" style="min-width:46px;text-align:right">0%</span></div>
+            <div class="ctl" style="gap:6px">
+              <button type="button" class="btn sm primary" id="p5-netPlay">▶ 自動展開</button>
+              <button type="button" class="btn sm" id="p5-netPrev">⏮ 上一步</button>
+              <button type="button" class="btn sm" id="p5-netNext">下一步 ⏭</button>
+              <span id="p5-netPos" class="muted" style="font-size:13px"></span>
+            </div>
+          </div>
+          <div id="p5-netout" class="fb show"></div>
+        </div>
+      </div>
+      <h3 class="neth">正方體：<span class="numn">11</span> 種展開圖（全部）</h3>
+      <p class="hint">同一個正方體，沿<b>不同的稜</b>剪開，就會得到不同的展開圖，全部共有 <b>11 種</b>（轉方向或翻轉後相同的不另計）。㩒任何一張，上面就會放大，可以自動摺起，也可以自己一步步做。</p>
+      <div class="netgrid" id="p5-nets-cube"></div>
+      <h3 class="neth">長方體：同樣有 <span class="numn">11</span> 種</h3>
+      <p class="hint">數目和正方體一樣是 <b>11 種</b>，只是每一塊面變成<b>長方形</b>（三對相同的面）。下面是 3×2×1 的長方體。</p>
+      <div class="netgrid" id="p5-nets-cuboid"></div>
+      <h3 class="neth">其他立體</h3>
+      <p class="hint">課程只要求<b>認識</b>圓柱的摺紙圖樣；角柱、圓錐、角錐屬延伸。規律：立體有幾多塊面，展開圖就有幾多塊，而且邊邊要對得住。</p>
+      <div class="netgrid" id="p5-nets-other"></div>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="card">
+      <h2>球的基本性質　<span class="tag">切一刀，永遠是圓</span></h2>
+      <p class="hint">課程用<b>圓的概念</b>帶出球：球上<b>所有點跟球心的距離相同</b>；球的<b>所有截面都是圓</b>。</p>
+      <div class="row">
+        <div class="stagewrap"><div class="stage" id="p5-ball"></div></div>
+        <div class="panel">
+          <div class="ctl"><label>切刀位置：</label><input type="range" id="p5-ballRange" min="8" max="92" value="50" style="flex:1;min-width:120px;accent-color:var(--base)"></div>
+          <div class="paperbox" id="p5-ballPaper"><span class="ph">截面的真形</span></div>
+          <div id="p5-ballout" class="fb show">無論切在哪個位置，截面都是<b>圓</b>。</div>
+        </div>
+      </div>
+      <details class="teacher"><summary>紅線（老師要知道）</summary><div class="body">
+        <ul>
+          <li>課程<b>並不要求</b>學生認識「最大截面」的概念（即過球心的截面最大）——這屬增潤。</li>
+          <li>原文授權用<b>實物或電腦軟件</b>幫助學生認識球的性質。</li>
+          <li>向前連繫：小六 6M5 圓面積（球表面面積不在小學課程內）。</li>
+        </ul>
+      </div></details>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="card">
+      <h2>小五 · 立體圖形(三) · 練習</h2>
+      <div id="p5-quiz"></div>
+    </div>
+  </div>
+</section>
+<!-- ============================== P6 ============================== -->
+<section class="page" id="p6">
+  <h2 style="font-size:clamp(22px,3.6vw,29px)">小六 · 體積(二)・對稱</h2>
+  <p class="lede">小六「圖形與空間」只剩 4.5 節對稱，立體內容搬到了<b>度量</b>：6M2 體積(二) 把小五的體積公式推到<b>容量與體積的關係</b>和<b>排水法</b>。這一頁就是那 8 節的互動版。</p>
+  <div class="chips">
+    <span class="chip g"><b>6M2</b> 體積(二) · 8 節</span>
+    <span class="chip g"><b>6S1</b> 對稱 · 4.5 節</span>
+    <span class="chip">先備：3M3 容量、5M2 體積(一)</span>
+    <span class="chip o">課本字詞：排水法、不規則立體</span>
+  </div>
+  <div class="quote"><b>學習重點（原文照錄）</b>　6M2：1. 認識容量與體積的關係　2. 用排水法求不規則立體的體積。<br>6S1：1. 認識軸對稱平面圖形的概念　2. 繪畫和製作軸對稱平面圖形。</div>
+  <div class="subtabs">
+    <button type="button">① 容量 ↔ 體積</button>
+    <button type="button">② 排水法</button>
+    <button type="button">③ 對稱</button>
+    <button type="button">④ 練習</button>
+  </div>
+
+  <div class="sub">
+    <div class="card">
+      <h2>容量與體積的關係　<span class="tag">同一個量，兩套單位</span></h2>
+      <p class="hint">課程要求認識 <b>1 立方厘米 = 1 毫升</b> 和 <b>1 立方米 = 1000 升</b>；而 <b>cm³、m³、L、mL 既是體積單位，也是容量單位</b>。</p>
+      <div class="row">
+        <div class="panel">
+          <div class="ctl"><label>輸入：</label>
+            <input type="number" id="p6-convIn" value="1" step="any" inputmode="decimal" style="width:110px;font:inherit;padding:6px 8px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)">
+            <select id="p6-convUnit" style="font:inherit;padding:6px 8px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)">
+              <option value="1">立方厘米 cm³</option>
+              <option value="1">毫升 mL</option>
+              <option value="1000">升 L</option>
+              <option value="1000000">立方米 m³</option>
+            </select>
+          </div>
+          <div class="tablewrap" style="max-height:none"><table class="count" id="p6-convTable"></table></div>
+          <div id="p6-convout" class="fb show"></div>
+        </div>
+        <div class="stagewrap" style="max-width:330px">
+          <div class="netgrid" id="p6-eq" style="grid-template-columns:1fr;gap:10px"></div>
+        </div>
+      </div>
+      <details class="teacher"><summary>教學小提示</summary><div class="body">
+        <ul>
+          <li>原文活動：用 <b>1 升量杯、邊長 10 厘米的正方體盒子和邊長 1 厘米的數粒</b>，讓學生自己發現 1 cm³ = 1 mL（1000 粒數粒剛好裝滿 1 升）。</li>
+          <li>1 立方米 = 1000 升，是小學唯一需要「大單位換細單位 ×1000」的體積例子（因為 1 m = 10 dm）。</li>
+          <li>計算限制：本單位可涉及五個以上的數，但<b>不宜設計繁複計算</b>。</li>
+        </ul>
+      </div></details>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="card">
+      <h2>排水法　<span class="tag">揀錯物件會出事</span></h2>
+      <p class="hint">量杯原有 <b>300 mL</b> 水，容量 <b>500 mL</b>。把物件完全浸入水中，水位會上升；上升了多少，物件的體積就是多少。試試四個物件。</p>
+      <div class="row">
+        <div class="stagewrap" style="max-width:300px"><div class="netbox bigbox" id="p6-beaker" style="cursor:default;min-height:300px;padding:0"></div></div>
+        <div class="panel">
+          <div class="ctl"><label>揀物件：</label><div class="pillrow" id="p6-objs"></div></div>
+          <div id="p6-beakerout" class="fb"></div>
+          <div class="chant" style="text-align:left;margin-top:6px">體積 = 終刻度 − 初刻度　（要看<b>上升了多少</b>，不是看最後的刻度）</div>
+        </div>
+      </div>
+      <details class="teacher"><summary>紅線（老師要知道）</summary><div class="body">
+        <ul>
+          <li>原文兩條注意事項：<b>物件必須被水完全覆蓋</b>；<b>排水法不適用於求會浮於水上或會溶於水中的物件</b>的體積。</li>
+          <li>原文指定教具：水缸、量杯、排水桶。</li>
+          <li>常見困難：把「容器的容量」當成「物件的體積」；忘記浸沒；記錯 1 cm³ = 1 mL 的換算方向。</li>
+        </ul>
+      </div></details>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="card">
+      <h2>軸對稱平面圖形　<span class="tag">沿對稱軸對摺</span></h2>
+      <p class="hint">課程指定六個圖形：<b>正方形、長方形、等腰三角形、等邊三角形、菱形、圓</b>。撳一個圖形，再拉滑桿把它<b>對摺</b>，睇吓兩邊會唔會完全重合。</p>
+      <div class="netgrid" id="p6-sym" style="grid-template-columns:repeat(3,minmax(0,1fr));max-width:520px"></div>
+      <div class="row" style="margin-top:12px">
+        <div class="stagewrap" style="max-width:280px"><div class="netbox bigbox" id="p6-fold" style="cursor:default;min-height:230px;color:#1f6f4a"></div></div>
+        <div class="panel">
+          <div class="ctl"><label>對摺：</label><input type="range" id="p6-foldRange" min="0" max="100" value="0" style="flex:1;min-width:120px;accent-color:var(--base)"></div>
+          <div class="tablewrap" style="max-height:none"><table class="count" id="p6-symTable"></table></div>
+          <div id="p6-symout" class="fb show"></div>
+        </div>
+      </div>
+      <details class="teacher"><summary>紅線（老師要知道）</summary><div class="body">
+        <ul>
+          <li>課程明文：學生<b>只須判別一個平面圖形是否軸對稱圖形</b>，<b>不要求</b>在判別時考慮圖形上的圖案（蝴蝶、窗花只可作引入，不可作考題）。</li>
+          <li>只教<b>軸對稱</b>；<b>旋轉對稱、點對稱屬初中</b>。</li>
+          <li>對稱軸要畫成<b>虛線</b>；圓有無限多條對稱軸（任何一條直徑）。</li>
+          <li>6S1 是小六「圖形與空間」的唯一單位，只有 4.5 節，不宜擴張。</li>
+        </ul>
+      </div></details>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="card">
+      <h2>小六 · 練習</h2>
+      <div id="p6-quiz"></div>
+    </div>
+  </div>
+</section>
+<!-- ============================== 延伸 ============================== -->
+<section class="page" id="x">
+  <h2 style="font-size:clamp(22px,3.6vw,29px)">延伸 · 表面面積與增潤</h2>
+  <p class="lede">這一頁<b>不在</b>課程文件的學習重點之內，是小學最常做的兩條延伸線：把小五的<b>摺紙圖樣（展開圖）</b>接去<b>表面面積</b>，以及課程指定的增潤課題 <b>5E1 立體圖形探究</b>。標明「增潤」的地方，老師可自行決定教不教。</p>
+  <div class="chips">
+    <span class="chip o">課程文件以外的延伸</span>
+    <span class="chip g"><b>5E1</b> 立體圖形探究（增潤）</span>
+    <span class="chip">先備：5S2 摺紙圖樣、5M2 面積</span>
+  </div>
+  <div class="subtabs">
+    <button type="button">① 表面面積</button>
+    <button type="button">② 5E1 增潤</button>
+  </div>
+
+  <div class="sub">
+    <div class="card">
+      <h2>表面面積＝展開圖的總面積　<span class="tag">把小五的展開圖接上去</span></h2>
+      <p class="hint">把立體<b>沿稜剪開攤平</b>，就得到展開圖；<b>展開圖的總面積就是表面面積</b>。拉動下面的滑桿改尺寸，每個面會自動標出它的面積。</p>
+      <div class="row">
+        <div class="netgrid" id="x-net" style="grid-template-columns:1fr;max-width:420px"></div>
+        <div class="panel">
+          <div class="ctl"><label>揀立體：</label><div class="pillrow" id="x-shape"></div></div>
+          <div id="x-dims" style="margin-top:4px"></div>
+          <div id="x-out" class="fb show"></div>
+          <details class="teacher" style="margin-top:10px"><summary>教學小提示</summary><div class="body">
+            <ul>
+              <li>課程文件<b>沒有</b>「表面面積」這個學習單位，但絕大多數課本在小六會教；用展開圖切入最不容易死記。</li>
+              <li>正方體：6 個全等正方形 → 6 × 稜長²。長方體：3 對相同的長方形 → 2 ×（長×闊 + 長×高 + 闊×高）。</li>
+              <li>關鍵一步是讓學生<b>用手指沿稜數</b>：邊長是 cm，面積就是 cm²，單位要平方。</li>
+            </ul>
+          </div></details>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="card">
+      <h2>5E1 立體圖形探究　<span class="tag">增潤 · 有興趣的學生先做</span></h2>
+      <p class="hint">課程文件把 5E1 列作<b>增潤課題</b>：用支架、模型和截面去「探究」立體圖形的結構。這裡把它做成兩件可以玩的工具。</p>
+      <div class="row">
+        <div class="stagewrap"><div class="stage" id="x-cut"></div></div>
+        <div class="panel">
+          <div class="ctl"><label>切法：</label><div class="pillrow" id="x-plane"></div></div>
+          <div class="ctl"><label>切刀位置：</label><input type="range" id="x-cutRange" min="2" max="98" value="50" style="flex:1;min-width:120px;accent-color:var(--base)"></div>
+          <div class="paperbox" id="x-cutPaper"><span class="ph">截面的真形</span></div>
+          <div id="x-cutout" class="fb show"></div>
+        </div>
+      </div>
+      <div class="tablewrap" style="margin-top:16px"><table class="count" id="x-euler"></table></div>
+      <div class="fb show" style="margin-top:8px">歐拉公式（增潤）：<b>頂點 − 稜 + 面 = 2</b>。小五課程<b>不要求</b>學生學這條公式，只作探究活動：讓學生用飲管和泥膠做支架，自己數、自己填表、自己發現。</div>
+    </div>
+  </div>
+</section>
+<!--MARK-->
+</main>
+
+<div id="wsWrap" class="wrap">
+  <div class="wsbar">
+    <b>工作紙</b>
+    <span class="muted" id="wsWhich"></span>
+    <span class="spacer" style="flex:1"></span>
+    <button class="btn primary sm" id="wsPrint" type="button">列印 / 儲存 PDF</button>
+    <button class="btn sm" id="wsAns" type="button">連答案</button>
+    <button class="btn sm" id="wsClose" type="button">返回</button>
+  </div>
+  <div id="wsBody"></div>
+</div>
+
+<script>
+/* ==========================================================================
+   立體圖形 P1–P6 —  3D 引擎（SVG，零依賴）
+   座標：x 右、y 上、z 向觀察者；相機在 +z。
+   ========================================================================== */
+'use strict';
+const NS = 'http://www.w3.org/2000/svg';
+let GID = 0;
+const TAU = Math.PI * 2;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const V = {
+  sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]],
+  cross: (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]],
+  dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2],
+  len: a => Math.hypot(a[0], a[1], a[2]),
+  unit: a => { const l = V.len(a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; },
+};
+function centroid(pts) {
+  let x = 0, y = 0, z = 0;
+  for (const p of pts) { x += p[0]; y += p[1]; z += p[2]; }
+  const n = pts.length || 1;
+  return [x / n, y / n, z / n];
+}
+function newell(pts) {
+  let n = [0, 0, 0];
+  for (let i = 0; i < pts.length; i++) {
+    const a = pts[i], b = pts[(i + 1) % pts.length];
+    n[0] += (a[1] - b[1]) * (a[2] + b[2]);
+    n[1] += (a[2] - b[2]) * (a[0] + b[0]);
+    n[2] += (a[0] - b[0]) * (a[1] + b[1]);
+  }
+  return V.unit(n);
+}
+/* 統一外向法線：對凸／星形立體以中心點判斷 */
+function fixWinding(model, c) {
+  const ctr = c || [0, 0, 0];
+  for (const f of model.faces) {
+    const pts = f.v.map(k => model.verts[k]);
+    const n = newell(pts);
+    if (V.dot(n, V.sub(centroid(pts), ctr)) < 0) f.v.reverse();
+  }
+  return model;
+}
+function rot3(p, rx, ry) {
+  const cy = Math.cos(ry), sy = Math.sin(ry);
+  const x1 = p[0] * cy - p[2] * sy;
+  const z1 = p[0] * sy + p[2] * cy;
+  const cx = Math.cos(rx), sx = Math.sin(rx);
+  const y1 = p[1] * cx - z1 * sx;
+  const z2 = p[1] * sx + z1 * cx;
+  return [x1, y1, z2];
+}
+function rotAxis(p, a, d, th) {
+  const v = V.sub(p, a);
+  const cd = Math.cos(th), sd = Math.sin(th);
+  const cr = V.cross(d, v);
+  const k = V.dot(d, v) * (1 - cd);
+  return [
+    a[0] + v[0] * cd + cr[0] * sd + d[0] * k,
+    a[1] + v[1] * cd + cr[1] * sd + d[1] * k,
+    a[2] + v[2] * cd + cr[2] * sd + d[2] * k,
+  ];
+}
+
+/* --------------------------------------------------------------------------
+   立體建構器：回傳 {verts, faces:[{v:[idx],kind}], edges?}
+   kind: 'base' 底 / 'top' 頂面 / 'side' 側面 / 'curved' 曲面
+   -------------------------------------------------------------------------- */
+function ring(n, r, y, phase) {
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    const a = phase + i * TAU / n;
+    out.push([r * Math.cos(a), y, r * Math.sin(a)]);
+  }
+  return out;
+}
+function frustum(n, rb, rt, h, o) {
+  o = o || {};
+  const phase = o.phase != null ? o.phase : Math.PI / 2 - Math.PI / n;
+  const verts = [], faces = [];
+  ring(n, rb, -h / 2, phase).forEach(v => verts.push(v));
+  let topI;
+  if (rt > 1e-6) {
+    topI = verts.length;
+    ring(n, rt, h / 2, phase).forEach(v => verts.push(v));
+    faces.push({ v: [...Array(n).keys()], kind: 'base' });
+    faces.push({ v: [...Array(n).keys()].map(i => topI + i), kind: 'top' });
+    for (let i = 0; i < n; i++) {
+      const j = (i + 1) % n;
+      faces.push({ v: [i, j, topI + j, topI + i], kind: o.curved ? 'curved' : 'side' });
+    }
+  } else {
+    topI = verts.length;
+    verts.push([0, h / 2, 0]);
+    faces.push({ v: [...Array(n).keys()], kind: 'base' });
+    for (let i = 0; i < n; i++) {
+      const j = (i + 1) % n;
+      faces.push({ v: [i, j, topI], kind: o.curved ? 'curved' : 'side' });
+    }
+  }
+  const m = { verts, faces, info: { n, rb, rt, h }, apex: rt > 1e-6 ? -1 : topI };
+  return fixWinding(m, [0, 0, 0]);
+}
+function box(a, b, c) {
+  const x = a / 2, y = b / 2, z = c / 2;
+  const verts = [
+    [-x, -y, z], [x, -y, z], [x, -y, -z], [-x, -y, -z],
+    [-x, y, z], [x, y, z], [x, y, -z], [-x, y, -z],
+  ];
+  const faces = [
+    { v: [0, 1, 2, 3], kind: 'base' },
+    { v: [4, 5, 6, 7], kind: 'top' },
+    { v: [0, 1, 5, 4], kind: 'side' },
+    { v: [1, 2, 6, 5], kind: 'side' },
+    { v: [2, 3, 7, 6], kind: 'side' },
+    { v: [3, 0, 4, 7], kind: 'side' },
+  ];
+  return fixWinding({ verts, faces, info: { a, b, c } }, [0, 0, 0]);
+}
+function boxAt(a, b, c, off) {
+  const m = box(a, b, c);
+  m.verts = m.verts.map(v => [v[0] + off[0], v[1] + off[1], v[2] + off[2]]);
+  return fixWinding(m, off);
+}
+function mergeModels(list) {
+  const verts = [], faces = [];
+  for (const m of list) {
+    const base = verts.length;
+    m.verts.forEach(v => verts.push(v));
+    m.faces.forEach(f => faces.push({ v: f.v.map(i => i + base), kind: f.kind }));
+  }
+  return { verts, faces, info: {} };
+}
+function sphere(r, seg, rings) {
+  seg = seg || 28; rings = rings || 15;
+  const verts = [], faces = [];
+  for (let j = 0; j <= rings; j++) {
+    const phi = Math.PI * j / rings;
+    for (let i = 0; i < seg; i++) {
+      const th = TAU * i / seg;
+      verts.push([r * Math.sin(phi) * Math.cos(th), r * Math.cos(phi), r * Math.sin(phi) * Math.sin(th)]);
+    }
+  }
+  const at = (j, i) => j * seg + (i % seg);
+  for (let j = 0; j < rings; j++) {
+    for (let i = 0; i < seg; i++) {
+      faces.push({ v: [at(j, i), at(j, i + 1), at(j + 1, i + 1), at(j + 1, i)], kind: 'curved' });
+    }
+  }
+  return fixWinding({ verts, faces, info: { r } }, [0, 0, 0]);
+}
+/* 不規則立體（排水法用）：星形，適合 fixWinding */
+function blob(r) {
+  const m = sphere(r, 26, 14);
+  m.verts = m.verts.map(p => {
+    const th = Math.atan2(p[2], p[0]), phi = Math.acos(clamp(p[1] / r, -1, 1));
+    const k = 1 + 0.16 * Math.sin(3 * th + 0.7) * Math.sin(2 * phi) + 0.08 * Math.cos(4 * phi);
+    return [p[0] * k * 1.05, p[1] * k * 0.86, p[2] * k];
+  });
+  return fixWinding(m, [0, 0, 0]);
+}
+/* 由單位立方體砌成的立體：cubes = [[ix,iy,iz],...]，s = 邊長 */
+function cubes(cells, s) {
+  s = s || 1;
+  const list = cells.map(([ix, iy, iz]) => boxAt(s, s, s, [ix * s, iy * s, iz * s]));
+  return mergeModels(list);
+}
+
+/* 邊線：從面推導，曲面內部的接縫不畫 */
+function buildEdges(model, opt) {
+  opt = opt || {};
+  const map = new Map();
+  model.faces.forEach((f, fi) => {
+    for (let k = 0; k < f.v.length; k++) {
+      const a = f.v[k], b = f.v[(k + 1) % f.v.length];
+      const key = Math.min(a, b) + '_' + Math.max(a, b);
+      if (!map.has(key)) map.set(key, { a: Math.min(a, b), b: Math.max(a, b), f: [] });
+      map.get(key).f.push(fi);
+    }
+  });
+  const out = [];
+  map.forEach(e => {
+    const fa = model.faces[e.f[0]], fb = e.f[1] != null ? model.faces[e.f[1]] : null;
+    if (fa.kind === 'curved' && fb && fb.kind === 'curved' && !opt.allSeams) return;
+    out.push(e);
+  });
+  return out;
+}
+/* 曲面立體的輪廓線（圓柱側面等）：補 4 條母線 */
+function silhouetteEdges(model, n, vertsPerRing) {
+  const out = [];
+  for (let k = 0; k < 4; k++) {
+    const i = Math.round(k * n / 4) % n;
+    const a = i, b = vertsPerRing ? i + vertsPerRing : null;
+    if (b != null) out.push({ a, b, f: [] });
+  }
+  return out;
+}
+/* 正交投影輪廓：凸包（用於「從這方向望，外形是甚麼」） */
+function convexHull(pts) {
+  const p = pts.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const lo = [], up = [];
+  for (const q of p) {
+    while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop();
+    lo.push(q);
+  }
+  for (let i = p.length - 1; i >= 0; i--) {
+    const q = p[i];
+    while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], q) <= 0) up.pop();
+    up.push(q);
+  }
+  lo.pop(); up.pop();
+  return lo.concat(up);
+}
+/* 立體在三種方向上的外形（'front' 沿 -z 望、'side' 沿 -x 望、'top' 由上往下望） */
+function silhouette(model, view) {
+  const pts = model.verts.map(v => {
+    if (view === 'top') return [v[0], v[2]];
+    if (view === 'side') return [v[2], v[1]];
+    return [v[0], v[1]];
+  });
+  return convexHull(pts);
+}
+
+/* --------------------------------------------------------------------------
+   Stage：可拖曳旋轉的 SVG 舞台
+   -------------------------------------------------------------------------- */
+let SPINNERS = new Set();
+let spinRAF = null;
+function runSpin() {
+  if (spinRAF) return;
+  const step = () => {
+    let live = false;
+    SPINNERS.forEach(s => { if (s.spin) { s.ry += s.spinSpeed || 0.006; s.render(); live = true; } });
+    if (live) spinRAF = requestAnimationFrame(step);
+    else spinRAF = null;
+  };
+  spinRAF = requestAnimationFrame(step);
+}
+class Stage {
+  constructor(host, model, opt) {
+    this.opt = Object.assign({
+      rx: 0.30, ry: 0.55, S: 104, C: 4.4, box: 320, boxH: null,
+      hidden: false, hue: 150, sat: 46, spin: false, spinSpeed: 0.006,
+      labels: null, showLabels: false,
+    }, opt || {});
+    this.host = host;
+    this.rx = this.opt.rx; this.ry = this.opt.ry;
+    this.spin = this.opt.spin;
+    this.highlight = null;
+    this.overlay = null;
+    this.setModel(model);
+    if (!this.opt.boxH) this.opt.boxH = this.opt.box;
+    const b = this.opt.box, bh = this.opt.boxH;
+    this.svg = document.createElementNS(NS, 'svg');
+    this.svg.setAttribute('viewBox', `${-b / 2} ${-bh / 2} ${b} ${bh}`);
+    this.svg.setAttribute('role', 'img');
+    this.svg.setAttribute('aria-label', this.opt.aria || '可旋轉的立體圖形');
+    this.gPlane = document.createElementNS(NS, 'g');
+    this.gFace = document.createElementNS(NS, 'g');
+    this.gEdge = document.createElementNS(NS, 'g');
+    this.gTop = document.createElementNS(NS, 'g');
+    this.svg.append(this.gPlane, this.gFace, this.gTop, this.gEdge);
+    host.appendChild(this.svg);
+    this.bindDrag();
+    if (this.spin) { SPINNERS.add(this); runSpin(); }
+    this.render();
+  }
+  /* 球：用径向漸層畫一個真嘅球体（分面明暗對球唔夠） */
+  ballGrad() {
+    const hue = this.opt.hue, sat = this.opt.sat;
+    if (this._ghue === hue && this.ballFill) return;
+    if (!this.defs) {
+      this.defs = document.createElementNS(NS, 'defs');
+      this.svg.insertBefore(this.defs, this.svg.firstChild);
+    }
+    const id = 'bg' + (++GID);
+    const gr = document.createElementNS(NS, 'radialGradient');
+    gr.setAttribute('id', id);
+    gr.setAttribute('cx', '36%'); gr.setAttribute('cy', '30%'); gr.setAttribute('r', '72%');
+    [[0, 92], [0.45, 74], [0.8, 52], [1, 34]].forEach(([of, l]) => {
+      const st = document.createElementNS(NS, 'stop');
+      st.setAttribute('offset', of);
+      st.setAttribute('stop-color', hsl(hue, sat, l));
+      gr.appendChild(st);
+    });
+    this.defs.innerHTML = '';
+    this.defs.appendChild(gr);
+    this.ballFill = `url(#${id})`;
+    this._ghue = hue;
+  }
+  setModel(m) {
+    this.model = m;
+    if (!m.edges) m.edges = buildEdges(m, this.opt);
+    for (const f of m.faces) {
+      const pts = f.v.map(k => m.verts[k]);
+      f._c = centroid(pts);
+      f._n = newell(pts);
+    }
+  }
+  setSpin(v) {
+    this.spin = v;
+    if (v) { SPINNERS.add(this); runSpin(); } else SPINNERS.delete(this);
+  }
+  resetView() { this.rx = this.opt.rx; this.ry = this.opt.ry; this.render(); }
+  bindDrag() {
+    let drag = false, lx = 0, ly = 0;
+    const down = e => {
+      drag = true; lx = e.clientX; ly = e.clientY;
+      this.setSpin(false);
+      if (this.svg.setPointerCapture && e.pointerId != null) { try { this.svg.setPointerCapture(e.pointerId); } catch (_) { } }
+    };
+    const move = e => {
+      if (!drag) return;
+      this.ry += (e.clientX - lx) * 0.011;
+      this.rx = clamp(this.rx - (e.clientY - ly) * 0.011, -1.45, 1.45);
+      lx = e.clientX; ly = e.clientY;
+      this.render();
+    };
+    const up = () => { drag = false; };
+    this.svg.addEventListener('pointerdown', down);
+    this.svg.addEventListener('pointermove', move);
+    this.svg.addEventListener('pointerup', up);
+    this.svg.addEventListener('pointercancel', up);
+    this.svg.addEventListener('pointerleave', up);
+  }
+  project(p) {
+    const f = this.opt.C / Math.max(0.35, this.opt.C - p[2]);
+    const k = this._k || 1;
+    return [p[0] * f * this.opt.S * k, -p[1] * f * this.opt.S * k];
+  }
+  /* 自動填滿畫框：量度多個角度下嘅最大投影範圍，定一個固定放大倍數（唔會轉到一半忽然縮放） */
+  fit(m) {
+    const o = this.opt;
+    this._k = 1;
+    this._fitModel = m; this._fitXf = this.xform; this._fitBox = o.box + 'x' + o.boxH;
+    if (!m || !m.verts || !m.verts.length) return;
+    let ex = 0, ey = 0;
+    for (let a = 0; a < 12; a++) {
+      const rx = -1.1 + a * 0.19, ry = a * 0.62;
+      for (const v of m.verts) {
+        const q = this.project(rot3(this.xform ? this.xform(v) : v, rx, ry));
+        ex = Math.max(ex, Math.abs(q[0]));
+        ey = Math.max(ey, Math.abs(q[1]));
+      }
+    }
+    if (ex > 0.001 && ey > 0.001) this._k = Math.min((o.box * 0.47) / ex, (o.boxH * 0.47) / ey);
+  }
+  render() {
+    const m = this.model, o = this.opt;
+    if (this._fitModel !== m || this._fitXf !== this.xform || this._fitBox !== o.box + 'x' + o.boxH) this.fit(m);
+    const R = m.verts.map(v => rot3(this.xform ? this.xform(v) : v, this.rx, this.ry));
+    const P = R.map(p => this.project(p));
+    const camPos = [0, 0, o.C];
+    const light = V.unit([-0.42, 0.78, 0.86]);
+    const items = [];
+    m.faces.forEach((f, fi) => {
+      const c = centroid(f.v.map(k => R[k]));
+      const n = newell(f.v.map(k => R[k]));
+      const toCam = V.sub(camPos, c);
+      const facing = V.dot(n, toCam) > 0;
+      items.push({ fi, f, c, n, facing, depth: c[2] + (f.bias || 0) });  /* bias：強制畫在最後（例如圓柱／圓錐的底圓） */
+    });
+    items.sort((a, b) => a.depth - b.depth);
+    const gF = this.gFace, gE = this.gEdge;
+    while (gF.firstChild) gF.removeChild(gF.firstChild);
+    while (gE.firstChild) gE.removeChild(gE.firstChild);
+
+    const facePts = i => m.faces[i].v.map(k => P[k]);
+    const pathOf = pts => pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(2) + ' ' + p[1].toFixed(2)).join('') + 'Z';
+
+    if (m.ball) {
+      this.ballGrad();
+      const hull = convexHull(P);
+      const bp = document.createElementNS(NS, 'path');
+      bp.setAttribute('d', pathOf(hull));
+      bp.setAttribute('fill', this.highlight != null ? hiColor(this.highlightColor || 'base') : this.ballFill);
+      bp.setAttribute('stroke', hsl(o.hue, o.sat, 34));
+      bp.setAttribute('stroke-width', '1.6');
+      gF.appendChild(bp);
+    }
+
+    for (const it of items) {
+      if (!it.facing && !o.noCull) continue;
+      if (m.ball) continue;
+      const pts = facePts(it.fi);
+      const p = document.createElementNS(NS, 'path');
+      p.setAttribute('d', pathOf(pts));
+      const isHi = this.highlight === it.fi;
+      const shade = clamp(0.55 + 0.55 * Math.max(0, V.dot(V.unit(it.n), light)), 0.5, 1.35);
+      const fh = it.f.hue != null ? it.f.hue : o.hue;
+      let fill, stroke, sw = 1.4;
+      if (isHi) {
+        fill = hiColor(this.highlightColor || 'base');
+        stroke = shadeHex(hiColor(this.highlightColor || 'base'), -26);
+        sw = 2.6;
+      } else {
+        fill = hsl(fh, o.sat, clamp(74 / shade, 30, 88));
+        /* 曲面不描邊，靠明暗連成平滑曲面 */
+        stroke = it.f.kind === 'curved' ? fill : hsl(fh, o.sat, clamp(40 / shade, 18, 55));
+      }
+      p.setAttribute('fill', fill);
+      p.setAttribute('stroke', stroke);
+      p.setAttribute('stroke-width', sw);
+      p.setAttribute('stroke-linejoin', 'round');
+      if (o.onFace) { p.style.cursor = 'pointer'; p.addEventListener('click', () => o.onFace(it.fi, this)); }
+      gF.appendChild(p);
+    }
+    /* 邊線（隱藏稜可虛線） */
+    const vis = new Set();
+    items.forEach(it => { if (it.facing) vis.add(it.fi); });
+    for (const e of m.edges) {
+      const adj = e.f || [];
+      const visible = adj.length === 0 ? true : adj.some(i => vis.has(i));
+      const A = P[e.a], B = P[e.b];
+      if (!A || !B) continue;
+      if (!visible && !o.hidden) continue;
+      const ln = document.createElementNS(NS, 'line');
+      ln.setAttribute('x1', A[0].toFixed(2)); ln.setAttribute('y1', A[1].toFixed(2));
+      ln.setAttribute('x2', B[0].toFixed(2)); ln.setAttribute('y2', B[1].toFixed(2));
+      ln.setAttribute('stroke', visible ? hsl(o.hue, 32, 26) : hsl(o.hue, 22, 62, 0.55));
+      ln.setAttribute('stroke-width', visible ? 1.5 : 1.2);
+      ln.setAttribute('stroke-linecap', 'round');
+      if (!visible) ln.setAttribute('stroke-dasharray', '4 4');
+      gE.appendChild(ln);
+    }
+    if (this.overlay) this.renderOverlay(P, R);
+  }
+  renderOverlay(P, R) {
+    const g = this.gTop;
+    while (g.firstChild) g.removeChild(g.firstChild);
+    this.overlay(g, { P, R, model: this.model, project: p => this.project(rot3(p, this.rx, this.ry)) });
+  }
+  /* 標出某個面 */
+  markFace(fi, color) {
+    this.highlight = fi; this.highlightColor = color || 'base'; this.render();
+  }
+  clearMark() { this.highlight = null; this.render(); }
+  destroy() { SPINNERS.delete(this); }
+}
+function hsl(h, s, l, a) {
+  return a == null ? `hsl(${h} ${s}% ${l}%)` : `hsl(${h} ${s}% ${l}% / ${a})`;
+}
+function hiColor(name) {
+  const cs = getComputedStyle(document.documentElement);
+  const map = { base: '--base', lat: '--lat', curv: '--curv', apex: '--apex', edge: '--edge', gold: '--gold' };
+  return cs.getPropertyValue(map[name] || '--base').trim() || '#2463a8';
+}
+function shadeHex(hex, amt) {
+  const c = hex.replace('#', '');
+  const v = [0, 2, 4].map(i => clamp(parseInt(c.substr(i, 2), 16) + amt, 0, 255));
+  return '#' + v.map(x => x.toString(16).padStart(2, '0')).join('');
+}
+
+/* --------------------------------------------------------------------------
+   平面切割：回傳截面多邊形（3D 點）
+   -------------------------------------------------------------------------- */
+function sectionPolygon(model, nrm, d) {
+  const N = V.unit(nrm);
+  const segs = [];
+  const inter = (a, b) => {
+    const da = V.dot(N, a) - d, db = V.dot(N, b) - d;
+    if ((da > 0 && db > 0) || (da < 0 && db < 0) || da === db) return null;
+    const t = da / (da - db);
+    return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+  };
+  for (const f of model.faces) {
+    const pts = f.v.map(k => model.verts[k]);
+    for (let i = 1; i < pts.length - 1; i++) {
+      const tri = [pts[0], pts[i], pts[i + 1]];
+      const cut = [];
+      for (let k = 0; k < 3; k++) {
+        const p = inter(tri[k], tri[(k + 1) % 3]);
+        if (p) cut.push(p);
+      }
+      if (cut.length === 2) segs.push(cut);
+    }
+  }
+  if (!segs.length) return [];
+  /* 串接線段成環 */
+  const key = p => p.map(x => x.toFixed(4)).join(',');
+  const adj = new Map();
+  segs.forEach(([a, b]) => {
+    if (!adj.has(key(a))) adj.set(key(a), { p: a, next: [] });
+    if (!adj.has(key(b))) adj.set(key(b), { p: b, next: [] });
+    adj.get(key(a)).next.push(key(b));
+    adj.get(key(b)).next.push(key(a));
+  });
+  const seen = new Set();
+  let start = segs[0][0];
+  const loop = [];
+  let cur = key(start), prev = null;
+  for (let guard = 0; guard < adj.size + 2; guard++) {
+    loop.push(adj.get(cur).p);
+    seen.add(cur);
+    const nxt = adj.get(cur).next.find(k => k !== prev && !seen.has(k));
+    if (!nxt) break;
+    prev = cur; cur = nxt;
+  }
+  if (loop.length < 3) return [];
+  /* 以平面基底排序，確保凸多邊形正確 */
+  const u = V.unit(Math.abs(N[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0]);
+  const e1 = V.unit(V.cross(u, N));
+  const e2 = V.cross(N, e1);
+  const c = centroid(loop);
+  return loop.slice().sort((a, b) => {
+    const A = V.sub(a, c), B = V.sub(b, c);
+    return Math.atan2(V.dot(A, e2), V.dot(A, e1)) - Math.atan2(V.dot(B, e2), V.dot(B, e1));
+  });
+}
+/* 截面的「真實形狀」2D 頂點（用於小圖） */
+function flattenSection(poly, nrm) {
+  const N = V.unit(nrm);
+  const u = V.unit(Math.abs(N[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0]);
+  const e1 = V.unit(V.cross(u, N));
+  const e2 = V.cross(N, e1);
+  const c = centroid(poly);
+  return poly.map(p => {
+    const v = V.sub(p, c);
+    return [V.dot(v, e1), V.dot(v, e2)];
+  });
+}
+
+/* --------------------------------------------------------------------------
+   摺紙圖樣：鏈式鉸鏈摺疊
+   面資料：{poly:[[u,v],...], chain:[{a:[u,v],b:[u,v]},...], kind}
+   -------------------------------------------------------------------------- */
+function foldNet(faces, theta, stagger) {
+  const verts = [], outFaces = [];
+  /* stagger：0=完全立體，1=完全攤平。逐條鉸鏈分階段，令展開／摺合可以一步一步做。
+     鉸鏈角度只取決於它離底面的距離，所以共用鉸鏈的面永遠貼在一起，唔會散開。 */
+  const D = Math.max(1, ...faces.map(f => (f.chain || []).length));
+  /* 鉸鏈分階段：最多 6 段。曲面有 36 條鉸鏈，如果逐條做，每條只分到 1/36 時間 → 會「跳格」。 */
+  const S = Math.min(D, 6);
+  const angOf = (j, h) => {
+    let st = D <= S ? j : Math.floor(j * S / D);
+    if (h && h.dly != null) st = Math.min(h.dly, S - 1);   /* 指定某條鉸鏈留到最後一段才摺（例如底面圓） */
+    return (stagger == null ? 1 : 1 - clamp(stagger * S - st, 0, 1))
+      * ((h && h.ang) || theta || Math.PI / 2);
+  };
+  const to3 = (p, chain, cen) => {
+    let q = [p[0], 0, p[1]];
+    for (let i = chain.length - 1; i >= 0; i--) {
+      const h = chain[i];
+      const a = [h.a[0], 0, h.a[1]];
+      const b = [h.b[0], 0, h.b[1]];
+      const d = V.unit(V.sub(b, a));
+      let sign = 1;
+      if (h.sign != null) sign = h.sign;         /* 由建立展開圖時一次算好，同一塊面永遠一致 */
+      else {
+        const mid = [ (h.a[0] + h.b[0]) / 2, 0, (h.a[1] + h.b[1]) / 2 ];
+        sign = V.cross(d, V.sub([cen[0], 0, cen[1]], mid))[1] >= 0 ? 1 : -1;
+      }
+      q = rotAxis(q, a, d, sign * angOf(i, h));
+    }
+    return q;
+  };
+  for (const f of faces) {
+    const base = verts.length;
+    let cx = 0, cy = 0;
+    f.poly.forEach(p => { cx += p[0]; cy += p[1]; });
+    const cen = [cx / f.poly.length, cy / f.poly.length];
+    f.poly.forEach(p => verts.push(to3(p, f.chain || [], cen)));
+    outFaces.push({ v: f.poly.map((_, i) => base + i), kind: f.kind || 'side', fid: f.id, hue: f.hue });
+  }
+  return { verts, faces: outFaces, info: {} };
+}
+
+
+/* --------------------------------------------------------------------------
+   展開圖生成器：多格骨牌 → 正方體／長方體展開圖；正 n 角柱展開圖
+   -------------------------------------------------------------------------- */
+const r3v = n => n.map(v => Math.round(v));
+function faceNormal(pts) {
+  let n = [0, 0, 0];
+  for (let i = 0; i < pts.length; i++) {
+    const a = pts[i], b = pts[(i + 1) % pts.length];
+    n[0] += (a[1] - b[1]) * (a[2] + b[2]);
+    n[1] += (a[2] - b[2]) * (a[0] + b[0]);
+    n[2] += (a[0] - b[0]) * (a[1] + b[1]);
+  }
+  return V.unit(n);
+}
+function polyCanon(cells) {
+  const keys = [];
+  for (let r = 0; r < 4; r++) for (let f = 0; f < 2; f++) {
+    const t = cells.map(([x, y]) => {
+      let X = x, Y = y;
+      for (let k = 0; k < r; k++) { const z = X; X = -Y; Y = z; }
+      if (f) X = -X;
+      return [X, Y];
+    });
+    const mx = Math.min(...t.map(p => p[0])), my = Math.min(...t.map(p => p[1]));
+    keys.push(t.map(p => (p[0] - mx) + ',' + (p[1] - my)).sort().join(';'));
+  }
+  return keys.sort()[0];
+}
+function polyominoes(n) {
+  let cur = [[[0, 0]]];
+  for (let k = 1; k < n; k++) {
+    const seen = new Set(), next = [];
+    cur.forEach(c => {
+      const has = new Set(c.map(p => p.join(',')));
+      c.forEach(([x, y]) => [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(d => {
+        const p = [x + d[0], y + d[1]];
+        if (has.has(p.join(','))) return;
+        const nc = c.concat([p]), key = polyCanon(nc);
+        if (seen.has(key)) return;
+        seen.add(key); next.push(nc);
+      }));
+    });
+    cur = next;
+  }
+  return cur;
+}
+/* 鉸鏈方向：由子面的重心決定，令每塊面都向紙的正面摺起 */
+function hsign(a, b, c) {
+  const du = b[0] - a[0], dv = b[1] - a[1];
+  const mu = (a[0] + b[0]) / 2, mv = (a[1] + b[1]) / 2;
+  return (dv * (c[0] - mu) - du * (c[1] - mv)) >= 0 ? 1 : -1;
+}
+function netFromCells(cells) {
+  const key = p => p[0] + ',' + p[1];
+  const has = new Set(cells.map(key));
+  const order = [cells[0]], par = new Map([[key(cells[0]), null]]);
+  for (let i = 0; i < order.length; i++) {
+    const [x, y] = order[i];
+    [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(d => {
+      const p = [x + d[0], y + d[1]];
+      if (!has.has(key(p)) || par.has(key(p))) return;
+      par.set(key(p), { cell: [x, y], dir: d });
+      order.push(p);
+    });
+  }
+  const hinge0 = (p, d) => d[0] === 1 ? { a: [p[0] + 1, p[1]], b: [p[0] + 1, p[1] + 1] }
+    : d[0] === -1 ? { a: [p[0], p[1]], b: [p[0], p[1] + 1] }
+      : d[1] === 1 ? { a: [p[0], p[1] + 1], b: [p[0] + 1, p[1] + 1] }
+        : { a: [p[0], p[1]], b: [p[0] + 1, p[1]] };
+  const faces = [];
+  order.forEach(cell => {
+    const p = par.get(key(cell));
+    let chain = [];
+    if (p) {
+      const h = hinge0(p.cell, p.dir);
+      h.sign = hsign(h.a, h.b, [cell[0] + .5, cell[1] + .5]);
+      chain = faces.find(f => f.cell[0] === p.cell[0] && f.cell[1] === p.cell[1]).chain.concat([h]);
+    }
+    faces.push({
+      cell, pcell: p ? p.cell : null, chain,
+      poly: [[cell[0], cell[1]], [cell[0] + 1, cell[1]], [cell[0] + 1, cell[1] + 1], [cell[0], cell[1] + 1]]
+    });
+  });
+  return faces;
+}
+/* 同一個骨牌換成長方體（每塊面按展開後的法向決定長闊） */
+function rectNet(cells, abc) {
+  const unit = netFromCells(cells);
+  const m = foldNet(unit, Math.PI / 2, null);
+  const dims = m.faces.map(f => {
+    const n = r3v(faceNormal(f.v.map(i => m.verts[i])));
+    if (n[2]) return [abc[0], abc[1]];
+    if (n[1]) return [abc[0], abc[2]];
+    return [abc[1], abc[2]];
+  });
+  const key = c => c.join(',');
+  const box = new Map(), faces = [];
+  const rp = r => [[r.x, r.y], [r.x + r.w, r.y], [r.x + r.w, r.y + r.h], [r.x, r.y + r.h]];
+  unit.forEach((u, i) => {
+    const [uu, vv] = dims[i];
+    if (!u.pcell) {
+      const r = { x: 0, y: 0, w: uu, h: vv };
+      box.set(key(u.cell), { r, chain: [] });
+      faces.push({ cell: u.cell, poly: rp(r), chain: [] });
+      return;
+    }
+    const P = box.get(key(u.pcell));
+    const d = [u.cell[0] - u.pcell[0], u.cell[1] - u.pcell[1]];
+    const L = d[0] ? P.r.h : P.r.w;
+    const other = Math.abs(uu - L) < 1e-9 ? vv : uu;
+    let r, hg;
+    if (d[0] === 1) { r = { x: P.r.x + P.r.w, y: P.r.y, w: other, h: L }; hg = { a: [r.x, r.y], b: [r.x, r.y + L] }; }
+    else if (d[0] === -1) { r = { x: P.r.x - other, y: P.r.y, w: other, h: L }; hg = { a: [r.x + other, r.y], b: [r.x + other, r.y + L] }; }
+    else if (d[1] === 1) { r = { x: P.r.x, y: P.r.y + P.r.h, w: L, h: other }; hg = { a: [r.x, r.y], b: [r.x + L, r.y] }; }
+    else { r = { x: P.r.x, y: P.r.y - other, w: L, h: other }; hg = { a: [r.x, r.y + other], b: [r.x + L, r.y + other] }; }
+    hg.sign = hsign(hg.a, hg.b, [r.x + r.w / 2, r.y + r.h / 2]);
+    const chain = P.chain.concat([hg]);
+    box.set(key(u.cell), { r, chain });
+    faces.push({ cell: u.cell, poly: rp(r), chain });
+  });
+  return faces;
+}
+/* 正 n 角柱：n 個長方形一排 ＋ 上下兩個多邊形 */
+function regularPoly(n, e) {
+  const R = e / (2 * Math.sin(Math.PI / n));
+  let P = [];
+  for (let k = 0; k < n; k++) { const a = k * 2 * Math.PI / n; P.push([R * Math.cos(a), R * Math.sin(a)]); }
+  const ang = Math.atan2(P[1][1] - P[0][1], P[1][0] - P[0][0]);
+  const c = Math.cos(-ang), s2 = Math.sin(-ang), x0 = P[0][0], y0 = P[0][1];
+  P = P.map(([x, y]) => { const X = x - x0, Y = y - y0; return [X * c - Y * s2, X * s2 + Y * c]; });
+  if (Math.max(...P.map(q => q[1])) > 1e-9) P = P.map(q => [q[0], -q[1]]);
+  return P;
+}
+function prismNet(n, e, h) {
+  const turn = Math.PI - (n - 2) * Math.PI / n;
+  const faces = [];
+  for (let i = 0; i < n; i++) {
+    let chain = [];
+    if (i > 0) {
+      const hg = { a: [i * e, 0], b: [i * e, h], ang: turn };
+      hg.sign = hsign(hg.a, hg.b, [i * e + e / 2, h / 2]);
+      chain = faces[i - 1].chain.concat([hg]);
+    }
+    faces.push({ kind: i === 0 ? 'base' : 'side', chain, idx: i, poly: [[i * e, 0], [(i + 1) * e, 0], [(i + 1) * e, h], [i * e, h]] });
+  }
+  const bot = regularPoly(n, e), ce = (a) => [a.reduce((t, q) => t + q[0], 0) / a.length, a.reduce((t, q) => t + q[1], 0) / a.length];
+  const hb = { a: [0, 0], b: [e, 0] };
+  hb.sign = hsign(hb.a, hb.b, ce(bot));
+  faces.push({ kind: 'base', poly: bot, chain: [hb], idx: n });
+  const topP = regularPoly(n, e).map(q => [q[0] + (n - 1) * e, h - q[1]]);
+  const ht = { a: [(n - 1) * e, h], b: [n * e, h] };
+  ht.sign = hsign(ht.a, ht.b, ce(topP));
+  faces.push({ kind: 'top', poly: topP, chain: faces[n - 1].chain.concat([ht]), idx: n + 1 });
+  return faces;
+}
+function pyrNet(n, e, H) {
+  const base = regularPoly(n, e);
+  const cx = base.reduce((t, q) => t + q[0], 0) / n, cy = base.reduce((t, q) => t + q[1], 0) / n;
+  const ap = e / (2 * Math.tan(Math.PI / n));   /* 邊心距 */
+  const L = Math.sqrt(H * H + ap * ap);          /* 斜高 = 側面三角形的高 */
+  /* 摺起角度：側面要「摺過頭」落在底面的正上方（錐頂在中心），
+     所以水平分量是 −ap 而不是 +ap，角度 = atan2(H, −ap)。 */
+  const ang = Math.atan2(H, -ap);
+  const faces = [{ kind: 'base', chain: [], poly: base }];
+  for (let i = 0; i < n; i++) {
+    const a = base[i], b = base[(i + 1) % n];
+    const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+    let nx = mx - cx, ny = my - cy;
+    const nl = Math.hypot(nx, ny) || 1; nx /= nl; ny /= nl;
+    const apex = [mx + nx * L, my + ny * L];
+    const hg = { a, b, ang };
+    hg.sign = hsign(a, b, apex);
+    faces.push({ kind: 'side', chain: [hg], poly: [a, b, apex] });
+  }
+  return faces;
+}
+function isCubeNet(faces) {
+  const m = foldNet(faces, Math.PI / 2, null);
+  const ns = m.faces.map(f => r3v(faceNormal(f.v.map(i => m.verts[i]))));
+  if (new Set(ns.map(n => n.join(','))).size !== 6) return false;
+  return ns.every(n => { const nz = n.filter(v => v); return nz.length === 1 && Math.abs(nz[0]) === 1; });
+}
+
+/* --------------------------------------------------------------------------
+   DOM 小工具
+   -------------------------------------------------------------------------- */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => [...(r || document).querySelectorAll(s)];
+function mk(tag, cls, html) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (html != null) e.innerHTML = html;
+  return e;
+}
+const LEVELS = {};
+let BOOTED = false;
+
+function setTheme(v) {
+  document.documentElement.setAttribute('data-theme', v);
+  try { localStorage.setItem('solid-theme', v); } catch (_) { }
+  const b = $('#themeBtn');
+  if (b) b.textContent = v === 'dark' ? '淺色' : '深色';
+}
+window.addEventListener('load', () => {
+  if (BOOTED) return;
+  BOOTED = true;
+  try {
+    const t = localStorage.getItem('solid-theme');
+    if (t) setTheme(t);
+  } catch (_) { }
+  Object.keys(LEVELS).forEach(k => { try { LEVELS[k].init && LEVELS[k].init(); } catch (e) { console.error('level ' + k, e); } });
+  route();
+  window.addEventListener('hashchange', route);
+});
+function route() {
+  const h = (location.hash || '#home').replace('#', '');
+  const lv = h.split('-')[0];
+  const target = document.getElementById(lv) ? lv : 'home';
+  $$('.page').forEach(p => p.classList.toggle('on', p.id === target));
+  $$('#lvTabs a').forEach(a => a.setAttribute('aria-current', a.dataset.lv === target ? 'true' : 'false'));
+  activateSub(target, h.includes('-') ? h.split('-')[1] : 0);
+  window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+  window.dispatchEvent(new CustomEvent('pagechange', { detail: target }));
+}
+function activateSub(lv, idx) {
+  const page = document.getElementById(lv);
+  if (!page) return;
+  const btns = $$('.subtabs button', page);
+  const subs = $$('.sub', page);
+  if (!btns.length) return;
+  const i = Math.min(btns.length - 1, Math.max(0, parseInt(idx, 10) || 0));
+  btns.forEach((b, k) => b.setAttribute('aria-pressed', k === i ? 'true' : 'false'));
+  subs.forEach((s, k) => s.classList.toggle('on', k === i));
+  page.dispatchEvent(new CustomEvent('subchange', { detail: i }));
+}
+function initSubtabs(lv) {
+  const page = document.getElementById(lv);
+  if (!page) return;
+  const btns = $$('.subtabs button', page);
+  btns.forEach((b, i) => {
+    b.addEventListener('click', () => {
+      history.replaceState(null, '', '#' + lv + '-' + i);
+      activateSub(lv, i);
+      window.dispatchEvent(new Event('resize'));
+    });
+  });
+}
+/* 練習題共用 */
+function makeQuiz(host, gens, opt) {
+  opt = opt || {};
+  host._gens = gens;
+  let cur = null, right = 0, total = 0, locked = false;
+  const head = mk('div', 'qhead');
+  const score = mk('span', 'score');
+  const body = mk('div');
+  const fb = mk('div', 'fb');
+  const nextB = mk('button', 'btn primary sm', '下一題 →');
+  nextB.type = 'button';
+  head.append(mk('span', '', opt.title || '練習'), score);
+  host.append(head, body, fb);
+  const bar = mk('div', 'ctl');
+  bar.style.marginTop = '12px';
+  bar.append(nextB);
+  host.append(bar);
+  function paintScore() {
+    score.innerHTML = `答對 <b>${right}</b> / 共 <b>${total}</b>` + (total ? ` · ${Math.round(right / total * 100)}%` : '');
+  }
+  function pick() {
+    total++; paintScore();
+    cur = gens[Math.floor(Math.random() * gens.length)]();
+    locked = false;
+    body.innerHTML = '';
+    fb.textContent = '';
+    fb.className = 'fb';
+    const q = mk('p', 'qtext', cur.q);
+    body.append(q);
+    if (cur.options) {
+      const opts = mk('div', 'opts');
+      cur.options.forEach(o => {
+        const b = mk('button', 'opt', o);
+        b.type = 'button';
+        b.addEventListener('click', () => {
+          if (locked) return;
+          locked = true;
+          const correct = o === cur.answer;
+          if (correct) right++;
+          paintScore();
+          $$('.opt', opts).forEach(x => {
+            if (x.textContent === cur.answer) x.classList.add('right');
+          });
+          if (!correct) b.classList.add('wrong');
+          fb.className = 'fb ' + (correct ? 'caption okc' : 'caption badc');
+          fb.innerHTML = (correct ? '✔ 答對。' : '✘ 正確答案：<b>' + cur.answer + '</b>。') + ' ' + (cur.why || '');
+        });
+        opts.append(b);
+      });
+      body.append(opts);
+    } else {
+      const row = mk('div', 'ans');
+      const inp = document.createElement('input');
+      inp.type = 'text'; inp.inputMode = cur.numeric === false ? 'text' : 'decimal';
+      inp.setAttribute('aria-label', '答案');
+      const ok = mk('button', 'btn primary sm', '核對');
+      ok.type = 'button';
+      const check = () => {
+        if (locked) return;
+        const val = String(inp.value || '').trim();
+        if (!val) return;
+        locked = true;
+        const correct = cur.test ? cur.test(val) : normNum(val) === normNum(cur.answer);
+        if (correct) right++;
+        paintScore();
+        fb.className = 'fb ' + (correct ? 'caption okc' : 'caption badc');
+        fb.innerHTML = (correct ? '✔ 答對。' : '✘ 正確答案：<b>' + cur.answer + '</b>。') + ' ' + (cur.why || '');
+      };
+      ok.addEventListener('click', check);
+      inp.addEventListener('keydown', e => { if (e.key === 'Enter') check(); });
+      row.append(inp, ok);
+      body.append(row);
+      setTimeout(() => inp.focus({ preventScroll: true }), 30);
+    }
+  }
+  nextB.addEventListener('click', pick);
+  pick();
+  return { next: pick };
+}
+function normNum(s) {
+  return String(s).replace(/[，,]/g, '').replace(/\s/g, '').replace(/^0+(?=\d)/, '').replace(/\.0+$/, '').replace(/(\.\d*?)0+$/, '$1');
+}
+/* 小工具：隨機 */
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pickOne = a => a[Math.floor(Math.random() * a.length)];
+</script>
+<script>
+/* ======================================================================
+   二、共用立體庫（P1–P6 都共用）
+   ====================================================================== */
+const HUE = { prism: 150, pyr: 24, sph: 192 };
+const SOLIDS = {
+  prism4: () => frustum(4, .62, .62, 1.15),
+  prism3: () => frustum(3, .74, .74, 1.15),
+  cyl: () => frustum(30, .58, .58, 1.2, { curved: true }),
+  pyr4: () => frustum(4, .80, 0, 1.32),
+  cone: () => frustum(30, .66, 0, 1.32, { curved: true }),
+  ball: () => { const m = sphere(.62, 26, 14); m.ball = true; return m; },
+  cube: () => box(1.03, 1.03, 1.03),
+  cuboid: () => box(1.3, .74, .96),
+};
+const FAMILY = { prism4: 'prism', prism3: 'prism', cyl: 'prism', cube: 'prism', cuboid: 'prism', pyr4: 'pyr', cone: 'pyr', ball: 'sph' };
+const CNAME = { prism4: '四角柱', prism3: '三角柱', cyl: '圓柱', cube: '正方體', cuboid: '長方體', pyr4: '四角錐', cone: '圓錐', ball: '球' };
+const P1NAME = { prism4: '角柱', prism3: '角柱', cyl: '圓柱', pyr4: '角錐', cone: '圓錐', ball: '球' };
+const GROUND = -0.95;
+const FLATTOP = { prism4: 1, prism3: 1, cyl: 1, cube: 1, cuboid: 1 };
+
+const hOf = k => HUE[FAMILY[k]];
+function tint(m, k) { const h = hOf(k); m.faces.forEach(f => f.hue = h); return m; }
+function bbox(m) {
+  const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9];
+  m.verts.forEach(v => { for (let i = 0; i < 3; i++) { if (v[i] < lo[i]) lo[i] = v[i]; if (v[i] > hi[i]) hi[i] = v[i]; } });
+  return { lo, hi, h: [hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]] };
+}
+function move(m, d) { m.verts = m.verts.map(v => [v[0] + d[0], v[1] + d[1], v[2] + d[2]]); return m; }
+const rotX = (p, a) => { const c = Math.cos(a), s = Math.sin(a); return [p[0], p[1] * c - p[2] * s, p[1] * s + p[2] * c]; };
+const rotY = (p, a) => { const c = Math.cos(a), s = Math.sin(a); return [p[0] * c + p[2] * s, p[1], -p[0] * s + p[2] * c]; };
+const rotZ = (p, a) => { const c = Math.cos(a), s = Math.sin(a); return [p[0] * c - p[1] * s, p[0] * s + p[1] * c, p[2]]; };
+const shuffled = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(v => v[1]);
+function minYOf(m, fn) { let mn = 1e9; m.verts.forEach(v => { const q = fn(v); if (q[1] < mn) mn = q[1]; }); return mn; }
+
+/* ======================================================================
+   三、小一 P1 【1S1 立體圖形（一）】
+   ====================================================================== */
+LEVELS.p1 = {
+  init() {
+    initSubtabs('p1');
+
+    /* ---------- ① 五個朋友 ---------- */
+    const GAL = [
+      ['prism4', '角柱', HUE.prism, '每個面都係平嘅，企得好穩。'],
+      ['cyl', '圓柱', HUE.prism, '上下兩個圓面，側面係彎嘅。'],
+      ['pyr4', '角錐', HUE.pyr, '平嘅底，上面收成一個尖。'],
+      ['cone', '圓錐', HUE.pyr, '圓形嘅底，向上收成一個尖。'],
+      ['ball', '球', HUE.sph, '全身都係彎嘅，冇一個平面。'],
+    ];
+    const gal = $('#p1-gal');
+    gal.innerHTML = '';
+    GAL.forEach(([k, nm, h, say], i) => {
+      const cell = mk('div', 'gcell'), host = mk('div', 'stage');
+      cell.append(host, mk('b', '', nm), mk('small', '', say));
+      gal.append(cell);
+      new Stage(host, SOLIDS[k](), { hue: h, spin: true, spinSpeed: 0.0038 + i * 0.0006, S: 122, box: 300 });
+    });
+
+    /* ---------- ① 日常物件大搜查 ---------- */
+    const OBJ = [
+      ['🧻', '廁紙筒', '圓柱'], ['🍦', '雪糕筒', '圓錐'], ['⚽', '足球', '球'],
+      ['🎲', '骰仔', '角柱'], ['🏔️', '金字塔模型', '角錐'], ['📦', '紙箱', '角柱'],
+    ];
+    const NAMES5 = ['角柱', '圓柱', '角錐', '圓錐', '球'];
+    const objBox = $('#p1-obj');
+    objBox.innerHTML = '';
+    OBJ.forEach(([em, nm, ans]) => {
+      const row = mk('div', 'objrow');
+      row.append(mk('div', 'objname', '<i>' + em + '</i>' + nm));
+      let done = false;
+      NAMES5.forEach(n => {
+        const b = mk('button', 'pill tiny', n);
+        b.type = 'button';
+        b.onclick = () => {
+          if (done) return;
+          if (n === ans) { b.classList.add('right'); done = true; }
+          else { b.classList.add('wrong'); setTimeout(() => b.classList.remove('wrong'), 900); }
+        };
+        row.append(b);
+      });
+      objBox.append(row);
+    });
+
+    /* ---------- ② 疊得高 ---------- */
+    const SK = ['prism4', 'cyl', 'pyr4', 'cone', 'ball'];
+    let sA = 'prism4', sB = 'cyl';
+    let stackStage = null;
+    const stackOut = $('#p1-stackout');
+
+    function stackScene(kA, kB) {
+      const mA = tint(SOLIDS[kA](), kA), mB = tint(SOLIDS[kB](), kB);
+      move(mA, [0, GROUND - bbox(mA).lo[1], 0]);
+      const A = bbox(mA), bB = bbox(mB);
+      const topA = !!FLATTOP[kA], botB = kB !== 'ball';
+      if (!topA) move(mB, [A.h[0] / 2 + bB.h[0] / 2 + 0.05, GROUND - bB.lo[1], 0]);
+      else if (!botB) move(mB, [A.h[0] / 2 - 0.10, A.hi[1] - bB.lo[1], 0]);
+      else move(mB, [0, A.hi[1] - bB.lo[1], 0]);
+      return { model: mergeModels([mA, mB]), ok: topA && botB, topA, botB };
+    }
+    function stackDraw() {
+      const sc = stackScene(sA, sB);
+      if (!stackStage) {
+        stackStage = new Stage($('#p1-stack'), sc.model, { S: 96, box: 520, boxH: 360, rx: 0.16, ry: 0.55, hue: HUE.prism });
+        stackStage.overlay = tableEdge;
+      } else stackStage.setModel(sc.model);
+      stackStage.render();
+      const nm = k => P1NAME[k];
+      let t, cls;
+      if (sc.ok) {
+        cls = 'caption okc';
+        t = `✔ 疊得穩！<b>${nm(sA)}</b> 嘅上面係一個平面，<b>${nm(sB)}</b> 嘅底又係平面，平面貼平面，穩。`;
+      } else if (!sc.topA && !sc.botB) {
+        cls = 'caption badc';
+        t = `✘ 兩邊都唔得：<b>${nm(sA)}</b> 上面冇平面，<b>${nm(sB)}</b> 又冇平面嘅底。`;
+      } else if (!sc.topA) {
+        cls = 'caption badc';
+        t = `✘ 疊唔到：<b>${nm(sA)}</b> 嘅上面係一個尖，冇平面可以托住 <b>${nm(sB)}</b>，佢就跌咗落枱。`;
+      } else {
+        cls = 'caption badc';
+        t = `✘ 疊唔穩：<b>${nm(sB)}</b> 冇平面嘅底（全身係曲面），一放就滾走。`;
+      }
+      stackOut.className = 'fb ' + cls;
+      stackOut.innerHTML = t + ' <span class="hint">（提示：睇吓兩件接觸嘅位，係平面定係一個尖／曲面。）</span>';
+    }
+    function stackPills(box, cur, on) {
+      box.innerHTML = '';
+      SK.forEach(k => {
+        const b = mk('button', 'pill' + (k === cur ? ' on' : ''), P1NAME[k]);
+        b.type = 'button';
+        b.onclick = () => on(k);
+        box.append(b);
+      });
+    }
+    function repaintStack() {
+      stackPills($('#p1-stackA'), sA, k => { sA = k; repaintStack(); });
+      stackPills($('#p1-stackB'), sB, k => { sB = k; repaintStack(); });
+      stackDraw();
+    }
+    repaintStack();
+
+    /* ---------- ③ 滾得遠 ---------- */
+    const RK = ['ball', 'cyl', 'cone', 'prism4', 'pyr4'];
+    let rk = 'cyl', rpose = 'side', rraf = null, rt = 0;
+    let rollStage = null;
+    const rollOut = $('#p1-rollout');
+    const POSE_LB = {
+      ball: { any: '放手就試' },
+      cyl: { up: '企直放', side: '打側放' },
+      cone: { up: '企直放', side: '打側放' },
+      prism4: { up: '企喺枱面', side: '打側放' },
+      pyr4: { up: '底面貼枱', side: '側面貼枱' },
+    };
+    const posesOf = k => (k === 'ball' ? ['any'] : ['up', 'side']);
+
+    function rollFn(t) {
+      /* 回傳 {fn(v), lift} */
+      if (rk === 'ball') {
+        const spi = -t * TAU * 1.5;
+        return { fn: v => rotZ(v, spi), dx: -spi * .62 * 0.92 };
+      }
+      if (rk === 'cyl') {
+        if (rpose === 'up') return { fn: v => v };
+        const spi = -t * TAU * 1.25;
+        return { fn: v => rotZ(rotX(v, Math.PI / 2), spi), dx: -spi * .58 * 0.92 };
+      }
+      if (rk === 'cone') {
+        if (rpose === 'up') return { fn: v => v };
+        const th = -t * TAU * 0.85;
+        const TILT = 1.30, ap = rotX([0, .66, 0], TILT);
+        return { fn: v => rotY(V.sub(rotX(v, TILT), ap), th), dx: 0, orbit: true };
+      }
+      if (rpose === 'side') {
+        const d = 0.34 * (1 - Math.pow(1 - t, 2));
+        return { fn: v => rotX(v, Math.PI / 2), dx: d };
+      }
+      const d = 0.26 * (1 - Math.pow(1 - t, 2));
+      return { fn: v => v, dx: d };
+    }
+    function rollApply(t) {
+      const r = rollFn(t);
+      const lift = GROUND - minYOf(rollStage.model, r.fn);
+      rollStage.xform = v => { const q = r.fn(v); return [q[0] + (r.dx || 0), q[1] + lift, q[2]]; };
+      rollStage.render();
+    }
+    function rollStop() { if (rraf) { cancelAnimationFrame(rraf); rraf = null; } }
+    function rollFrame() {
+      rt = Math.min(1, rt + 0.013);
+      rollApply(rt);
+      if (rt < 1) rraf = requestAnimationFrame(rollFrame); else { rraf = null; }
+    }
+    function rollVerdict() {
+      let cls = 'caption okc', t = '';
+      if (rk === 'ball') {
+        t = '✔ <b>球</b>全身都係曲面，任何方向都滾得，而且滾得最順。';
+      } else if (rk === 'cyl' && rpose === 'side') {
+        t = '✔ 打側放：彎嘅側面貼住枱面，所以<b>會滾</b>。';
+      } else if (rk === 'cyl' && rpose === 'up') {
+        t = '✔ 企直放：成個圓形嘅<b>平面</b>貼住枱面，所以<b>唔會滾</b>（只會在原地轉）。';
+        cls = 'caption badc';
+      } else if (rk === 'cone' && rpose === 'side') {
+        t = '✔ 打側放會滾，但唔係直去——佢會<b>圍住個尖兜圈</b>。';
+      } else if (rk === 'cone' && rpose === 'up') {
+        t = '✔ 企直放：圓形底面成塊貼住枱面，<b>唔會滾</b>。';
+        cls = 'caption badc';
+      } else {
+        t = '✔ <b>' + P1NAME[rk] + '</b>嘅面全部係平面，冇曲面貼住枱面，所以<b>唔會滾</b>，只會滑一段就停。';
+        cls = 'caption badc';
+      }
+      rollOut.className = 'fb ' + cls;
+      rollOut.innerHTML = t;
+    }
+    function rollReset() {
+      rollStop(); rt = 0;
+      rollStage.setModel(tint(SOLIDS[rk](), rk));
+      rollStage.opt.hue = hOf(rk);
+      rollStage.xform = null;
+      rollStage.render();
+      rollOut.className = 'fb'; rollOut.textContent = '揀好之後撳「放手」。';
+      rollPills();
+    }
+    function rollPills() {
+      const b1 = $('#p1-rollShape'), b2 = $('#p1-rollPose');
+      b1.innerHTML = '';
+      RK.forEach(k => {
+        const b = mk('button', 'pill' + (k === rk ? ' on' : ''), P1NAME[k]);
+        b.type = 'button';
+        b.onclick = () => { rk = k; rpose = posesOf(k)[0]; rollReset(); };
+        b1.append(b);
+      });
+      b2.innerHTML = '';
+      posesOf(rk).forEach(p => {
+        const b = mk('button', 'pill' + (p === rpose ? ' on' : ''), POSE_LB[rk][p]);
+        b.type = 'button';
+        b.onclick = () => { rpose = p; rollReset(); };
+        b2.append(b);
+      });
+    }
+    rollStage = new Stage($('#p1-roll'), tint(SOLIDS[rk](), rk), { S: 96, box: 520, boxH: 360, rx: 0.20, ry: 0.6, hue: hOf(rk) });
+    rollStage.overlay = tableEdge;
+    $('#p1-rollGo').onclick = () => { rollStop(); rt = 0; rollOut.className = 'fb'; rollOut.textContent = ''; rraf = requestAnimationFrame(rollFrame); rollVerdict(); };
+    $('#p1-rollReset').onclick = rollReset;
+    rollPills();
+
+    /* ---------- ④ 望落去 ---------- */
+    const VIEWS = [
+      { k: 'front', lb: '由前面望', rx: 0, ry: 0 },
+      { k: 'side', lb: '由右邊望', rx: 0, ry: Math.PI / 2 },
+      { k: 'top', lb: '由上面望', rx: Math.PI / 2, ry: 0 },
+    ];
+    const SVK = ['prism4', 'cyl', 'pyr4', 'cone', 'ball'];
+    let silStage = null, silQ = null, silLock = false, sTween = null, tweenRAF = null;
+    const silOut = $('#p1-silout');
+
+    function polySVG(poly) {
+      const xs = poly.map(p => p[0]), ys = poly.map(p => p[1]);
+      const x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs);
+      const y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
+      const w = (x1 - x0) || 1, h = (y1 - y0) || 1, s = Math.min(84 / w, 84 / h);
+      const ox = 50 - (x0 + x1) / 2 * s, oy = 50 + (y0 + y1) / 2 * s;
+      const d = poly.map((p, i) => (i ? 'L' : 'M') + (ox + p[0] * s).toFixed(1) + ' ' + (oy - p[1] * s).toFixed(1)).join('') + 'Z';
+      return `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="${d}" fill="currentColor" fill-opacity=".2" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>`;
+    }
+    function sigOf(poly) {
+      const xs = poly.map(p => p[0]), ys = poly.map(p => p[1]);
+      const w = Math.max.apply(null, xs) - Math.min.apply(null, xs);
+      const h = Math.max.apply(null, ys) - Math.min.apply(null, ys);
+      let per = 0;
+      for (let i = 0; i < poly.length; i++) {
+        const a = poly[i], b = poly[(i + 1) % poly.length];
+        per += Math.hypot(b[0] - a[0], b[1] - a[1]);
+      }
+      let ar = 0;
+      for (let i = 0; i < poly.length; i++) {
+        const a = poly[i], b = poly[(i + 1) % poly.length];
+        ar += a[0] * b[1] - b[0] * a[1];
+      }
+      ar = Math.abs(ar) / 2;
+      return { q: per ? ar / (per * per) : 0, asp: Math.log(((w || 1) / (h || 1))) };
+    }
+    const tooClose = (a, b) => Math.abs(a.q - b.q) < 0.006 && Math.abs(a.asp - b.asp) < 0.18;
+
+    function silNew() {
+      rollStop();
+      silLock = false;
+      const sv = pickOne(VIEWS), sk = pickOne(SVK);
+      const ans = silhouette(SOLIDS[sk](), sv.k);
+      const pool = [];
+      SVK.forEach(k2 => VIEWS.forEach(v2 => {
+        if (k2 === sk && v2.k === sv.k) return;
+        pool.push(silhouette(SOLIDS[k2](), v2.k));
+      }));
+      const opts = [{ poly: ans, ok: true }];
+      for (const p of shuffled(pool)) {
+        if (opts.length >= 4) break;
+        if (opts.some(o => tooClose(sigOf(o.poly), sigOf(p)))) continue;
+        opts.push({ poly: p, ok: false });
+      }
+      for (const p of shuffled(pool)) {
+        if (opts.length >= 4) break;
+        if (opts.some(o => o.poly === p)) continue;
+        opts.push({ poly: p, ok: false });
+      }
+      silQ = { sk, sv };
+      $('#p1-silq').innerHTML = `呢個係一個 <b>${P1NAME[sk]}</b>。<br>${sv.lb}，外形係邊一個平面圖形？`;
+      const box = $('#p1-silopts');
+      box.innerHTML = '';
+      shuffled(opts).forEach(o => {
+        const b = mk('div', 'silbox', polySVG(o.poly));
+        b.onclick = () => silPick(b, o);
+        box.append(b);
+      });
+      silOut.className = 'fb';
+      silOut.textContent = '';
+      if (silStage) { silStage.xform = null; silStage.setModel(SOLIDS[sk]()); silStage.opt.hue = hOf(sk); silStage.rx = 0.38; silStage.ry = 0.6; silStage.render(); }
+      else silStage = new Stage($('#p1-sil'), SOLIDS[sk](), { S: 100, box: 520, boxH: 360, rx: 0.38, ry: 0.6, hue: hOf(sk) });
+    }
+    function silPick(el, o) {
+      if (silLock) return;
+      silLock = true;
+      el.classList.add(o.ok ? 'right' : 'wrong');
+      $$('.silbox', $('#p1-silopts')).forEach(b => b.classList.add('done'));
+      const tgt = silQ.sv;
+      sTween = { rx1: tgt.rx, ry1: tgt.ry, t: 0 };
+      if (tweenRAF) cancelAnimationFrame(tweenRAF);
+      tweenRAF = requestAnimationFrame(tweenStep);
+      silOut.className = 'fb ' + (o.ok ? 'caption okc' : 'caption badc');
+      silOut.innerHTML = (o.ok ? '✔ 答對。' : '✘ 唔同呀。') +
+        `睇住個立體轉到「${tgt.lb}」嘅位置——佢嘅輪廓就係答案。`;
+    }
+    function tweenStep() {
+      if (!sTween) { tweenRAF = null; return; }
+      sTween.t = Math.min(1, sTween.t + 0.06);
+      silStage.rx = silStage.rx + (sTween.rx1 - silStage.rx) * 0.22;
+      silStage.ry = silStage.ry + (sTween.ry1 - silStage.ry) * 0.22;
+      silStage.render();
+      if (sTween.t < 1) tweenRAF = requestAnimationFrame(tweenStep);
+      else { silStage.rx = sTween.rx1; silStage.ry = sTween.ry1; silStage.render(); sTween = null; tweenRAF = null; }
+    }
+    $('#p1-silNext').onclick = silNew;
+    silNew();
+
+    /* ---------- ⑤ 練習 ---------- */
+    const g = (q, answer, options, why) => () => ({ q, answer, options, why });
+    makeQuiz($('#p1-quiz'), [
+      g('邊個立體<b>任何方向都滾得</b>？', '球', ['角柱', '圓柱', '角錐', '球'], '球全身都係曲面，所以邊個方向都滾。'),
+      g('邊個立體有<b>兩個圓形平面</b>？', '圓柱', ['角柱', '圓柱', '圓錐', '球'], '圓柱上下各有一個圓形平面。'),
+      g('邊個立體嘅底係圓形，上面收成一個尖？', '圓錐', ['角柱', '圓柱', '圓錐', '球'], '圓錐＝圓形底＋一個尖。'),
+      g('邊個立體<b>全身都係曲面</b>，冇一個平面？', '球', ['角柱', '圓柱', '角錐', '球'], '球只有一個連續嘅曲面。'),
+      g('角柱上面<b>有冇</b>曲面？', '冇', ['有', '冇'], '角柱每個面都係平面。'),
+      g('由<b>上面</b>望圓柱，外形係？', '圓形', ['長方形', '圓形', '三角形'], '圓柱由上望落去就係佢嘅圓形頂面。'),
+      g('由<b>前面</b>望圓錐，外形最似？', '三角形', ['圓形', '三角形', '長方形'], '圓錐前面望落去收窄到一個尖，睇落似三角形。'),
+      g('邊個立體<b>唔可以</b>疊高放第二件喺上面？', '球', ['角柱', '圓柱', '球'], '球冇平面嘅頂，放唔到嘢上去。'),
+    ], { title: '小一練習' });
+  }
+};
+
+/* 枱面：在立體前面畫一條枱邊線 */
+function tableEdge(gEl, ctx) {
+  const a = ctx.project([-1.85, GROUND, 0.75]), b = ctx.project([1.85, GROUND, 0.75]);
+  const l = document.createElementNS(NS, 'line');
+  l.setAttribute('x1', a[0].toFixed(1)); l.setAttribute('y1', a[1].toFixed(1));
+  l.setAttribute('x2', b[0].toFixed(1)); l.setAttribute('y2', b[1].toFixed(1));
+  l.setAttribute('stroke', 'currentColor');
+  l.setAttribute('stroke-opacity', '.22');
+  l.setAttribute('stroke-width', '2.5');
+  l.setAttribute('stroke-linecap', 'round');
+  gEl.appendChild(l);
+}
+</script>
+<script>
+/* ============================== 總覽 ============================== */
+LEVELS.home = {
+  init() {
+    const specs = [
+      { el: '#home-h1', k: 'prism4', sp: 0.0030, ry: 0.55 },
+      { el: '#home-h2', k: 'pyr4', sp: -0.0036, ry: 0.7 },
+      { el: '#home-h3', k: 'ball', sp: 0.0024, ry: 0.3 }
+    ];
+    specs.forEach(s => {
+      const m = tint(SOLIDS[s.k](), s.k);
+      const st = new Stage($(s.el), m, { S: 125, box: 190, rx: 0.24, ry: s.ry, hue: hOf(s.k), spin: true, spinSpeed: s.sp });
+      st.overlay = (g, ctx) => {
+        const a = ctx.project([-0.95, GROUND, 0.55]), b = ctx.project([0.95, GROUND, 0.55]);
+        const l = document.createElementNS(NS, 'line');
+        l.setAttribute('x1', a[0].toFixed(1)); l.setAttribute('y1', a[1].toFixed(1));
+        l.setAttribute('x2', b[0].toFixed(1)); l.setAttribute('y2', b[1].toFixed(1));
+        l.setAttribute('stroke', 'currentColor'); l.setAttribute('stroke-opacity', '.22');
+        l.setAttribute('stroke-width', '2.5'); l.setAttribute('stroke-linecap', 'round');
+        g.appendChild(l);
+      };
+    });
+  }
+};
+</script>
+<script>
+/* ======================================================================
+   四、面的共用工具（P2 以後共用）
+   ====================================================================== */
+const FL = { base: '底', top: '頂面', side: '側面', curved: '曲面' };
+const POLY = { 3: '三角形', 4: '四邊形', 5: '五邊形', 6: '六邊形', 7: '七邊形', 8: '八邊形', 9: '九邊形', 10: '十邊形' };
+/* 把彎面歸成一塊邏輯上的面（圓柱側面雖然由很多小四邊形組成，但只算一個面） */
+function groupFaces(m) {
+  let next = 0, curvedId = -1;
+  m.faces.forEach(f => {
+    if (f.kind === 'curved') { if (curvedId < 0) curvedId = next++; f.gf = curvedId; }
+    else f.gf = next++;
+  });
+  m.gfCount = next;
+  return m;
+}
+/* 面的真形：投影到該面自己的平面上，回傳 200×200 圖框內的 2D 點 */
+function face2D(m, f) {
+  const pts = f.v.map(i => m.verts[i]);
+  const nw = newell(pts);
+  const nl = Math.hypot(nw[0], nw[1], nw[2]) || 1;
+  const n = nw.map(c => c / nl);
+  let u = [pts[1][0] - pts[0][0], pts[1][1] - pts[0][1], pts[1][2] - pts[0][2]];
+  const ul = Math.hypot(u[0], u[1], u[2]) || 1;
+  u = u.map(c => c / ul);
+  const w = [n[1] * u[2] - n[2] * u[1], n[2] * u[0] - n[0] * u[2], n[0] * u[1] - n[1] * u[0]];
+  const q = pts.map(p => {
+    const d = [p[0] - pts[0][0], p[1] - pts[0][1], p[2] - pts[0][2]];
+    return [d[0] * u[0] + d[1] * u[1] + d[2] * u[2], d[0] * w[0] + d[1] * w[1] + d[2] * w[2]];
+  });
+  const xs = q.map(p => p[0]), ys = q.map(p => p[1]);
+  const mx = (Math.min(...xs) + Math.max(...xs)) / 2, my = (Math.min(...ys) + Math.max(...ys)) / 2;
+  const sc = 140 / Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys), .01);
+  return q.map(p => [(p[0] - mx) * sc + 100, -(p[1] - my) * sc + 100]);
+}
+function polySVG2(pts, vb) {
+  vb = vb || 200;
+  const d = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('') + 'Z';
+  return `<svg viewBox="0 0 ${vb} ${vb}" role="img" aria-label="平面圖形"><path d="${d}" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/></svg>`;
+}
+function shapeName(f) { return f.v.length > 12 ? '圓形' : (POLY[f.v.length] || f.v.length + ' 邊形'); }
+function baseIndex(m) {
+  const i = m.faces.findIndex(f => f.kind === 'base');
+  return i < 0 ? 0 : i;
+}
+</script>
+<script>
+/* ============================== P2 ============================== */
+(function () {
+  /* 補齊 P2 需要的立體 */
+  Object.assign(SOLIDS, {
+    prism5: () => frustum(5, .66, .66, 1.15),
+    prism6: () => frustum(6, .70, .70, 1.15),
+    pyr3: () => frustum(3, .90, 0, 1.32),
+    pyr5: () => frustum(5, .86, 0, 1.32),
+    pyr6: () => frustum(6, .88, 0, 1.32)
+  });
+  Object.assign(CNAME, { prism5: '五角柱', prism6: '六角柱', pyr3: '三角錐', pyr5: '五角錐', pyr6: '六角錐' });
+  ['prism5', 'prism6', 'pyr3', 'pyr5', 'pyr6'].forEach(k => { FAMILY[k] = k.indexOf('prism') === 0 ? 'prism' : 'pyr'; });
+
+  const MARK = 344;
+
+  /* ---------- ① 拓印 ---------- */
+  const STAMP = ['prism4', 'prism3', 'prism6', 'pyr3', 'pyr4', 'cyl', 'cone', 'ball'];
+  let stS = null, stKey = 'prism4';
+  function stampBuild(key) {
+    stKey = key;
+    const m = tint(groupFaces(SOLIDS[key]()), key);
+    const paper = $('#p2-paper'), out = $('#p2-stampout');
+    paper.innerHTML = '<span class="ph">白紙<br>撳立體上的一個面</span>';
+    out.className = 'fb'; out.textContent = '';
+    const onFace = fi => {
+      const f = m.faces[fi];
+      if (f.kind === 'curved') {
+        paper.innerHTML = '<span class="ph" style="color:var(--curv);font-weight:600">曲面<br>印不出平面圖形</span>';
+        out.className = 'fb bad';
+        out.innerHTML = key === 'cyl' ? '呢一面係<b>曲面</b>——圓柱嘅側面係彎嘅，所以拓印唔到平面圖形。' :
+          key === 'cone' ? '呢一面係<b>曲面</b>——圓錐嘅側面係彎嘅，所以拓印唔到平面圖形。' :
+          key === 'ball' ? '球成個都係<b>曲面</b>，所以球印唔到任何平面圖形。' :
+            '呢一面係<b>曲面</b>，印唔到平面圖形。';
+        return;
+      }
+      paper.innerHTML = polySVG2(face2D(m, f));
+      out.className = 'fb ok';
+      out.innerHTML = `呢一面係<b>${FL[f.kind] || '平面'}</b>，印出來係一個<b>${shapeName(f)}</b>。`;
+    };
+    if (stS) { stS.setModel(m); stS.opt.hue = hOf(key); stS.opt.onFace = onFace; stS.xform = null; stS.rx = 0.3; stS.ry = 0.62; stS.render(); }
+    else { stS = new Stage($('#p2-stamp'), m, { S: 165, box: 520, boxH: 360, rx: 0.3, ry: 0.62, hue: hOf(key), onFace }); }
+    const pr = $('#p2-stampShape');
+    pr.innerHTML = '';
+    STAMP.forEach(k => {
+      const b = mk('button', 'pill' + (k === key ? ' on' : ''), CNAME[k]);
+      b.type = 'button';
+      b.onclick = () => stampBuild(k);
+      pr.append(b);
+    });
+    const f0 = m.faces.findIndex(f => f.kind !== 'curved');
+    if (f0 >= 0) onFace(f0);
+  }
+
+  /* ---------- ② 命名工房 ---------- */
+  const NAME_POOL = ['prism3', 'prism4', 'prism5', 'prism6', 'pyr3', 'pyr4', 'pyr5', 'pyr6'];
+  const CURVED_POOL = ['cyl', 'cone', 'ball'];
+  let nmS = null, nmLock = false;
+  function nameNext() {
+    nmLock = false;
+    const curved = Math.random() < 0.28;
+    const key = curved ? pickOne(CURVED_POOL) : pickOne(NAME_POOL);
+    const m = tint(groupFaces(SOLIDS[key]()), key);
+    const bi = baseIndex(m);
+    if (nmS) { nmS.setModel(m); nmS.opt.hue = hOf(key); nmS.xform = null; nmS.rx = 0.3; nmS.ry = 0.6; nmS.render(); }
+    else nmS = new Stage($('#p2-name'), m, { S: 165, box: 520, boxH: 360, rx: 0.3, ry: 0.6, hue: hOf(key) });
+    nmS.markFace(bi, 'base');
+    const ans = CNAME[key];
+    const others = (curved ? ['角柱', '圓柱', '圓錐', '球'] : NAME_POOL.map(k => CNAME[k])).filter(x => x !== ans);
+    let opts = [ans];
+    shuffled(others).forEach(x => { if (opts.length < 4 && opts.indexOf(x) < 0) opts.push(x); });
+    $('#p2-nameq').innerHTML = curved
+      ? '呢個立體叫咩名？<span style="font-size:15px;color:var(--ink2);display:block;margin-top:4px">（睇吓它的面係平面定曲面）</span>'
+      : '呢個立體叫咩名？<span style="font-size:15px;color:var(--ink2);display:block;margin-top:4px">（藍色的是它的底）</span>';
+    const box = $('#p2-nameopts');
+    box.innerHTML = '';
+    box.style.gridTemplateColumns = 'repeat(2,minmax(0,1fr))';
+    shuffled(opts).forEach(x => {
+      const b = mk('button', 'btn', x);
+      b.type = 'button';
+      b.onclick = () => {
+        if (nmLock) return;
+        nmLock = true;
+        $$('button', box).forEach(o => { o.disabled = true; if (o.textContent === ans) o.style.borderColor = 'var(--ok)'; });
+        const out = $('#p2-nameout');
+        out.className = 'fb ' + (x === ans ? 'ok' : 'bad');
+        out.innerHTML = (x === ans ? '✔ 對了。' : `✘ 正確答案：<b>${ans}</b>。`) + (curved
+          ? (key === 'ball' ? '球只有一個曲面，沒有平面。' : `${ans}有圓形的平面底，也有曲面。`)
+          : `它的底是<b>${shapeName(m.faces[bi])}</b>，所以叫「${ans}」。`);
+      };
+      box.append(b);
+    });
+    $('#p2-nameout').className = 'fb';
+    $('#p2-nameout').textContent = '';
+  }
+
+  /* ---------- ③ 數面偵探 ---------- */
+  const COUNT = ['prism3', 'prism4', 'prism6', 'pyr3', 'pyr4', 'pyr6', 'cyl', 'cone', 'ball'];
+  let ctS = null, ctM = null, ctKey = 'prism4';
+  function countBuild(key) {
+    ctKey = key;
+    const m = tint(groupFaces(SOLIDS[key]()), key);
+    ctM = m;
+    const repaint = () => {
+      m.faces.forEach(f => { f.hue = f.marked ? MARK : hOf(key); });
+      ctS.render();
+      let n = 0, seen = {};
+      m.faces.forEach(f => { if (f.marked && !seen[f.gf]) { seen[f.gf] = 1; n++; } });
+      $('#p2-countN').textContent = n;
+    };
+    const onFace = fi => {
+      const f = m.faces[fi];
+      const on = !f.marked;
+      m.faces.forEach(g => { if (g.gf === f.gf) g.marked = on; });
+      repaint();
+      $('#p2-countout').className = 'fb';
+      $('#p2-countout').textContent = '';
+    };
+    if (ctS) { ctS.setModel(m); ctS.opt.hue = hOf(key); ctS.opt.onFace = onFace; ctS.xform = null; ctS.rx = 0.3; ctS.ry = 0.6; ctS.render(); }
+    else ctS = new Stage($('#p2-count'), m, { S: 165, box: 520, boxH: 360, rx: 0.3, ry: 0.6, hue: hOf(key), onFace });
+    repaint();
+    const pr = $('#p2-countShape');
+    pr.innerHTML = '';
+    COUNT.forEach(k => {
+      const b = mk('button', 'pill' + (k === key ? ' on' : ''), CNAME[k]);
+      b.type = 'button';
+      b.onclick = () => countBuild(k);
+      pr.append(b);
+    });
+    $('#p2-countout').className = 'fb';
+    $('#p2-countout').textContent = '';
+  }
+  function countCheck() {
+    if (!ctM) return;
+    let n = 0, seen = {};
+    ctM.faces.forEach(f => { if (f.marked && !seen[f.gf]) { seen[f.gf] = 1; n++; } });
+    const out = $('#p2-countout');
+    const total = ctM.gfCount;
+    const all = ctM.faces.every(f => f.marked);
+    if (all && n === total) {
+      out.className = 'fb ok';
+      out.innerHTML = `✔ 全中！一共有 <b>${total}</b> 個面。` + (ctM.faces.some(f => f.kind === 'curved') ? '　曲面只算<b>一個</b>面，不要數成一塊一塊。' : '');
+    } else {
+      out.className = 'fb bad';
+      out.innerHTML = n < total
+        ? `✘ 你數到 <b>${n}</b> 個，還有面未撳。每個面都要撳到變色。`
+        : `✘ 你數到 <b>${n}</b> 個——同一塊面重複計了？曲面由很多小塊組成，但仍然是<b>一塊面</b>。`;
+    }
+  }
+
+  LEVELS.p2 = {
+    init() {
+      initSubtabs('p2');
+      stampBuild('prism4');
+      nameNext();
+      countBuild('prism4');
+      $('#p2-nameNext').onclick = nameNext;
+      $('#p2-countReset').onclick = () => countBuild(ctKey);
+      $('#p2-countCheck').onclick = countCheck;
+
+      makeQuiz($('#p2-quiz'), [
+        () => {
+          const key = pickOne(NAME_POOL);
+          const ans = CNAME[key];
+          const opts = shuffled(NAME_POOL.map(k => CNAME[k]).filter(x => x !== ans)).slice(0, 3).concat(ans);
+          return {
+            q: `一個角柱，它的底是<b>${shapeName(SOLIDS[key]().faces.find(f => f.kind === 'base') || { v: [0, 0, 0] })}</b>，它叫甚麼名字？`.replace('一個角柱', key.indexOf('pyr') === 0 ? '一個角錐' : '一個角柱'),
+            options: shuffled(opts), answer: ans,
+            why: '命名只看底的形狀。'
+          };
+        },
+        () => ({
+          q: '為甚麼三角柱上有三角形，但它<u>不是</u>叫「三角形」？',
+          options: shuffled(['因為它是立體，三角形是平面圖形', '因為它的底是三角形，而它是柱', '因為它有三個面', '因為它可以滾動']),
+          answer: '因為它的底是三角形，而它是柱',
+          why: '三角柱的底是三角形，所以叫「三角柱」；三角形只是它的面之一。'
+        }),
+        () => {
+          const key = pickOne(['cyl', 'cone', 'ball', 'prism4', 'pyr4']);
+          return {
+            q: `<b>${CNAME[key]}</b> 有甚麼面？`,
+            options: shuffled(['只有平面', '只有曲面', '有平面，也有曲面']),
+            answer: key === 'ball' ? '只有曲面' : (key === 'cyl' || key === 'cone' ? '有平面，也有曲面' : '只有平面'),
+            why: key === 'ball' ? '球整個都是曲面。' : (key === 'cyl' || key === 'cone' ? '圓柱和圓錐都有一個圓形平面和一個曲面。' : '角柱和角錐的每一個面都是平面。')
+          };
+        },
+        () => {
+          const key = pickOne(['cyl', 'cone', 'ball', 'prism3', 'pyr3', 'prism6']);
+          const n = groupFaces(SOLIDS[key]()).gfCount;
+          return { q: `<b>${CNAME[key]}</b> 有幾個面？`, answer: String(n), numeric: true, why: n === 1 ? '球只有一個曲面。' : (key === 'cyl' ? '1 個曲面 + 2 個圓形平面 = 3。' : key === 'cone' ? '1 個曲面 + 1 個圓形平面 = 2。' : '不要只數看得到的幾個。') };
+        },
+        () => {
+          const k = pickOne(['prism4', 'prism6', 'pyr4']);
+          const m = groupFaces(SOLIDS[k]());
+          const bi = baseIndex(m);
+          const ans = shapeName(m.faces[bi]);
+          return { q: `<b>${CNAME[k]}</b> 的底是甚麼形狀？`, options: shuffled([ans, '三角形', '圓形', '六邊形', '五邊形'].filter((x, i, a) => a.indexOf(x) === i).slice(0, 4)), answer: ans, why: '底是幾邊形，就叫幾角柱／幾角錐。' };
+        },
+        () => ({
+          q: '把立體的一面印在白紙上，這個動作叫甚麼？',
+          options: shuffled(['拓印', '摺紙', '滾動', '堆疊']),
+          answer: '拓印',
+          why: '課程要求用拓印認識立體的面。'
+        })
+      ], { title: '小二 · 立體圖形(二) · 練習' });
+    }
+  };
+})();
+</script>
+<script>
+/* ============================== P3 ============================== */
+(function () {
+  /* ---------- ① 印面認圖 ---------- */
+  const host = $('#p3-stamp'), paper = $('#p3-paper'), out = $('#p3-stampout');
+  const list = ['prism4', 'pyr4', 'prism6', 'prism3', 'cyl'];
+  const LBL = { prism4: '四角柱', pyr4: '四角錐', prism6: '六角柱', prism3: '三角柱', cyl: '圓柱' };
+  let st = null, m = null, key = '';
+
+  function area2(q) {
+    let a = 0;
+    for (let i = 0; i < q.length; i++) { const p = q[i], r = q[(i + 1) % q.length]; a += p[0] * r[1] - r[0] * p[1]; }
+    return Math.abs(a) / 2;
+  }
+  function rectSVG() {
+    return '<svg viewBox="0 0 200 200" role="img" aria-label="長方形"><rect x="18" y="52" width="164" height="96" rx="2" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="5"/></svg>';
+  }
+  function stamp(fi) {
+    const f = m.faces[fi];
+    if (f.kind === 'curved') {
+      paper.innerHTML = '<div class="stampface">' + rectSVG() + '</div><div class="stampcap">曲面印不到</div>';
+      out.className = 'fb show';
+      out.innerHTML = '<b>曲面印唔到。</b>把它沿高切開、攤平，就會得到一個<b>長方形</b>——這件事到小六計「表面面積」會再用。';
+      return;
+    }
+    const q = face2D(m, f), nm = shapeName(f);
+    paper.innerHTML = '<div class="stampface">' + polySVG2(q) + '</div><div class="stampcap">印出來的圖形</div>';
+    const a = area2(q).toFixed(2);
+    let same = 0;
+    m.faces.forEach(g => {
+      if (g.kind === 'curved') return;
+      if (shapeName(g) === nm && area2(face2D(m, g)).toFixed(2) === a) same++;
+    });
+    let note;
+    if (nm === '正方形') note = '小三 3S1：<b>正方形也是長方形，也是平行四邊形</b>——同一塊面，三個名都對。';
+    else if (nm === '長方形') note = '兩組對邊分別平行 → 它也是<b>平行四邊形</b>（3S1）。';
+    else if (nm === '等邊三角形') note = '三邊相等 → 等邊三角形；它<b>也是等腰三角形</b>（3S2）。';
+    else if (nm === '等腰三角形') note = '兩條腰相等 → <b>等腰三角形</b>（3S2）。';
+    else if (nm === '圓形') note = '圓形沒有直邊、沒有頂點，是 P1–P2 唯一會見到的曲面印出來的圖形。';
+    else note = '多邊形：數一數它有幾條邊、幾個頂點。';
+    out.className = 'fb show';
+    out.innerHTML = '這一面印出來是 <b>' + nm + '</b>。這個立體<b>共有 ' + same + ' 個面</b>印出同樣、同樣大的圖形。<br><span class="muted">' + note + '</span>';
+  }
+  function build(k) {
+    key = k;
+    m = groupFaces(tint(SOLIDS[k](), k));
+    if (st) st.destroy();
+    st = new Stage(host, m, { S: 185, box: 520, boxH: 360, rx: 0.3, ry: 0.62, hue: hOf(k), onFace: stamp });
+    out.className = 'fb'; out.innerHTML = '';
+    $$('#p3-stampShape button').forEach(b => b.classList.toggle('on', b.dataset.k === k));
+    const f0 = m.faces.findIndex(f => f.kind !== 'curved');
+    if (f0 >= 0) stamp(f0);
+  }
+  const row = $('#p3-stampShape');
+  list.forEach(k => {
+    const b = mk('button', '', LBL[k]);
+    b.dataset.k = k;
+    b.onclick = () => build(k);
+    row.appendChild(b);
+  });
+  build('prism4');
+
+  /* ---------- ② 接駁練習 ---------- */
+  makeQuiz($('#p3-quiz'), [
+    () => ({ q: '一個面印出來是正方形。它是不是平行四邊形？', options: ['是', '不是'], answer: '是',
+      why: '3S1：兩組對邊分別平行就是平行四邊形，正方形符合。' }),
+    () => ({ q: '所有等邊三角形都是等腰三角形。', options: ['對', '錯'], answer: '對',
+      why: '3S2 的包含關係：等邊三角形三邊相等，當然也兩邊相等。' }),
+    () => ({ q: '四角錐的側面印出來是甚麼圖形？', options: shuffled(['等腰三角形', '正方形', '長方形', '圓形']), answer: '等腰三角形',
+      why: '四個側面由頂點斜落到邊，兩腰相等。' }),
+    () => ({ q: '四角柱的四個側面有甚麼特性？', options: shuffled(['四個面全等', '只有兩個面全等', '四個面都不同', '側面是曲面']), answer: '四個面全等',
+      why: '小二：立體圖形的面可以由全等的圖形組成。' }),
+    () => ({ q: '小三這個學習階段的重點是甚麼圖形？', options: shuffled(['平面圖形', '立體圖形', '對稱圖形', '方向和位置']), answer: '平面圖形',
+      why: '三 S1、三 S2 全部是平面圖形；立體的重點在小二（2S1）與小五（5S2）。' })
+  ], { title: '小三 · 接駁練習' });
+  initSubtabs('p3');
+})();
+LEVELS.p3 = { init() { initSubtabs('p3'); } };
+</script>
+<script>
+/* ============================== P4 ============================== */
+(function () {
+  /* ---------- ① 摺得成嗎 ---------- */
+  const S = 40;
+  function netSVG(cells) {
+    const xs = cells.map(c => c[0]), ys = cells.map(c => c[1]);
+    const x0 = Math.min.apply(null, xs), y0 = Math.min.apply(null, ys);
+    const w = (Math.max.apply(null, xs) - x0 + 1) * S, h = (Math.max.apply(null, ys) - y0 + 1) * S;
+    const rs = cells.map(([x, y]) => '<rect x="' + (x - x0) * S + '" y="' + (y - y0) * S + '" width="' + S + '" height="' + S +
+      '" fill="currentColor" fill-opacity=".13" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>').join('');
+    return '<svg viewBox="-3 -3 ' + (w + 6) + ' ' + (h + 6) + '" role="img" aria-label="展開圖">' + rs + '</svg>';
+  }
+  const CANDS = [
+    { id: 'A', cells: [[1, 0], [0, 1], [1, 1], [2, 1], [1, 2], [1, 3]], ok: true },
+    { id: 'B', cells: [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0]], ok: false },
+    { id: 'C', cells: [[0, 0], [1, 0], [0, 1], [1, 1], [0, 2], [1, 2]], ok: false },
+    { id: 'D', cells: [[0, 0], [1, 0], [2, 0], [3, 0], [0, 1], [3, 1]], ok: false }
+  ];
+  const WHY = {
+    A: '十字形（1-4-1）摺起來：中間四個圍成側面，上下兩片成為頂面和底面。✓',
+    B: '六個正方形排成一條直線：摺起來四個圍成一圈，剩下兩個會<b>互相重疊</b>，底面空了。',
+    C: '2×3 的長方形：摺起來有四個面疊在一起，同樣<b>蓋不住六面</b>。',
+    D: '四個排成一列可以圍住四邊，但兩片都接在<b>同一邊的上方</b>，摺起後都變成頂面——重疊，底面空白。'
+  };
+  const host = $('#p4-nets'), out = $('#p4-netout');
+  let answered = false;
+  CANDS.forEach(c => {
+    const d = mk('div', 'netbox', netSVG(c.cells));
+    d.dataset.id = c.id;
+    d.onclick = () => {
+      if (answered) return;
+      answered = true;
+      $$('.netbox', host).forEach(e => {
+        e.classList.add('done');
+        const cc = CANDS.find(x => x.id === e.dataset.id);
+        if (cc.ok) e.classList.add('right');
+      });
+      if (!c.ok) d.classList.add('wrong');
+      out.className = 'fb show ' + (c.ok ? 'ok' : 'bad');
+      out.innerHTML = (c.ok ? '<b>答對了！</b> ' : '<b>不是這一張。</b> ') + WHY[c.id] +
+        (c.ok ? '' : '<br><span class="muted">正確答案是 <b>A</b>（十字形）。</span>');
+    };
+    host.appendChild(d);
+  });
+
+  /* ---------- ② 由小正方體砌成（等軸測靜態圖，清楚過線框） ---------- */
+  const cbHost = $('#p4-cubes');
+  const W = Math.cos(Math.PI / 6), H = .5, U = 40;
+  const P = (x, y, z) => [(x - z) * W * U, ((x + z) * H - y) * U];
+  const poly = pts => 'M' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L') + 'Z';
+  function isoBlock(n) {
+    let tops = '', rights = '', lefts = '';
+    for (let x = 0; x < n; x++) for (let y = 0; y < n; y++) for (let z = 0; z < n; z++) {
+      if (y === n - 1) tops += '<path d="' + poly([P(x, y + 1, z), P(x + 1, y + 1, z), P(x + 1, y + 1, z + 1), P(x, y + 1, z + 1)]) + '"/>';
+      if (x === n - 1) rights += '<path d="' + poly([P(x + 1, y, z), P(x + 1, y + 1, z), P(x + 1, y + 1, z + 1), P(x + 1, y, z + 1)]) + '"/>';
+      if (z === n - 1) lefts += '<path d="' + poly([P(x, y, z + 1), P(x, y + 1, z + 1), P(x + 1, y + 1, z + 1), P(x + 1, y, z + 1)]) + '"/>';
+    }
+    const xs = [], ys = [];
+    [[0, 0, 0], [n, 0, 0], [0, n, 0], [0, 0, n], [n, 0, n], [0, n, n], [n, n, 0], [n, n, n]].forEach(c => { const q = P(c[0], c[1], c[2]); xs.push(q[0]); ys.push(q[1]); });
+    const x0 = Math.min.apply(null, xs) - 6, y0 = Math.min.apply(null, ys) - 6;
+    const vb = x0 + ' ' + y0 + ' ' + (Math.max.apply(null, xs) - x0 + 6) + ' ' + (Math.max.apply(null, ys) - y0 + 6);
+    return '<svg viewBox="' + vb + '" role="img" aria-label="' + n + '×' + n + '×' + n + ' 的正方體" style="overflow:visible">' +
+      '<g fill="currentColor" fill-opacity=".10" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">' +
+      tops + '<g fill-opacity=".16">' + rights + '</g><g fill-opacity=".06">' + lefts + '</g></g></svg>';
+  }
+  [[2, '2×2×2 ＝ 8 個'], [3, '3×3×3 ＝ 27 個']].forEach(([n, label]) => {
+    const d = mk('div', 'netbox done', isoBlock(n) + '<div class="stampcap" style="margin-top:2px">' + label + '</div>');
+    d.style.cursor = 'default';
+    cbHost.appendChild(d);
+  });
+  $('#p4-cubesout').innerHTML = '同樣一個大正方體，用<b>小</b>正方體砌，要 8 個；邊長大一倍，就要 8 倍；邊長大兩倍，就要 <b>27</b> 倍。';
+
+  /* ---------- ③ 練習 ---------- */
+  makeQuiz($('#p4-quiz'), [
+    () => ({ q: '正方體的展開圖，一定由多少個正方形組成？', options: shuffled(['6', '4', '8', '5']), answer: '6',
+      why: '正方體有 6 個面，展開圖也要 6 個正方形。' }),
+    () => ({ q: '把一個正方形沿一條對角線剪開，剪出來的是甚麼？', options: shuffled(['兩個三角形', '兩個正方形', '兩個圓形', '一個三角形一個正方形']), answer: '兩個三角形',
+      why: '4S2 的分割：沿對角剪就是兩個等腰直角三角形。' }),
+    () => ({ q: '六個正方形排成一條直線，摺得成正方體嗎？', options: ['摺得成', '摺唔成'], answer: '摺唔成',
+      why: '四個圍成一圈，剩下兩個重疊，空了一面。' }),
+    () => ({ q: '展開圖上一個正方形，摺起後會變成甚麼？', options: shuffled(['正方體的一個面', '正方體的一條邊', '正方體的一個頂點', '整個正方體']), answer: '正方體的一個面',
+      why: '面 → 面，邊 → 邊，頂點 → 頂點。' }),
+    () => ({ q: '兩個完全一樣的等腰直角三角形，可以拼成甚麼？', options: shuffled(['正方形', '三角形', '圓形', '球']), answer: '正方形',
+      why: '4S2：兩個等腰直角三角形沿斜邊拼起來就是正方形。' })
+  ], { title: '小四 · 接駁練習' });
+  initSubtabs('p4');
+})();
+LEVELS.p4 = { init() { initSubtabs('p4'); } };
+</script>
+<script>
+/* ============================== P5 ============================== */
+(function () {
+  function fit2(q, R) {
+    R = R || 140;
+    const xs = q.map(p => p[0]), ys = q.map(p => p[1]);
+    const mn = a => Math.min.apply(null, a), mx = a => Math.max.apply(null, a);
+    const cx = (mn(xs) + mx(xs)) / 2, cy = (mn(ys) + mx(ys)) / 2;
+    const sc = R / Math.max(mx(xs) - mn(xs), mx(ys) - mn(ys), .01);
+    return q.map(p => [(p[0] - cx) * sc + 100, -(p[1] - cy) * sc + 100]);
+  }
+  function drawPoly(g, st, pts, opt) {
+    opt = opt || {};
+    if (pts.length < 3) return;
+    const d = pts.map((p, i) => (i ? 'L' : 'M') + st.project(rot3(p, st.rx, st.ry)).map(v => v.toFixed(1)).join(' ')).join('') + 'Z';
+    const pa = document.createElementNS(NS, 'path');
+    pa.setAttribute('d', d);
+    pa.setAttribute('fill', opt.fill || 'none');
+    pa.setAttribute('fill-opacity', opt.fillOpacity != null ? opt.fillOpacity : 1);
+    pa.setAttribute('stroke', opt.stroke || 'currentColor');
+    pa.setAttribute('stroke-width', opt.w || 3);
+    if (opt.dash) pa.setAttribute('stroke-dasharray', opt.dash);
+    pa.setAttribute('stroke-linejoin', 'round');
+    g.appendChild(pa);
+  }
+  function shapeOf(n) { return n > 12 ? '圓形' : (POLY[n] || n + ' 邊形'); }
+  /* 截面點會有共線多餘點，先合併，才數得出真正邊數 */
+  function simplifyRing(q) {
+    if (q.length < 4) return q;
+    const N = newell(q);
+    let w = 0;
+    for (let i = 1; i < 3; i++) if (Math.abs(N[i]) > Math.abs(N[w])) w = i;
+    const u = (w + 1) % 3, v = (w + 2) % 3;
+    const out = [];
+    for (let i = 0; i < q.length; i++) {
+      const a = q[(i - 1 + q.length) % q.length], b = q[i], c = q[(i + 1) % q.length];
+      const cross = (b[u] - a[u]) * (c[v] - a[v]) - (b[v] - a[v]) * (c[u] - a[u]);
+      const len = Math.hypot(c[u] - a[u], c[v] - a[v]) || 1;
+      if (Math.abs(cross) / len > 1e-3) out.push(b);
+    }
+    return out.length >= 3 ? out : q;
+  }
+
+  /* ---------- ① 截面 ---------- */
+  const SEC = ['prism4', 'cyl', 'prism6', 'pyr4', 'cone'];
+  const SECL = { prism4: '四角柱', cyl: '圓柱', prism6: '六角柱', pyr4: '四角錐', cone: '圓錐' };
+  const secHost = $('#p5-sec'), secPaper = $('#p5-secPaper'), secOut = $('#p5-secout');
+  let sk = 'prism4', sm = null, ss = null;
+
+  function secPaint() {
+    const t = +$('#p5-secRange').value / 100;
+    const bb = bbox(sm);
+    const d = bb.lo[1] + bb.h[1] * t;
+    const poly = simplifyRing(sectionPolygon(sm, [0, 1, 0], d));
+    const r = Math.max(bb.h[0], bb.h[2]) / 2 + .16;
+    ss.overlay = g => {
+      drawPoly(g, ss, [[r, d, r], [-r, d, r], [-r, d, -r], [r, d, -r]], { dash: '6 6', w: 1.6, stroke: 'currentColor' });
+      if (poly.length >= 3) drawPoly(g, ss, poly, { fill: 'currentColor', fillOpacity: .5, w: 4 });
+    };
+    ss.render();
+    const isPyr = FAMILY[sk] === 'pyr';
+    if (poly.length < 3) {
+      secPaper.innerHTML = '<span class="ph">切到尖頂了<br>沒有截面</span>';
+    } else {
+      secPaper.innerHTML = '<div class="stampface">' + polySVG2(fit2(flattenSection(poly, [0, 1, 0]))) + '</div><div class="stampcap">截面的真形</div>';
+    }
+    secOut.className = 'fb show';
+    secOut.innerHTML = poly.length < 3 ? '刀已經高過頂點，沒有截面。' :
+      '截面是 <b>' + shapeOf(poly.length) + '</b>。' + (isPyr
+        ? '錐的截面：形狀與底相同，但<b>大小不同</b>——越接近頂點越細。'
+        : '柱的截面：<b>形狀和大小都與底相同</b>，切在哪個高度都一樣。');
+  }
+  function secBuild(k) {
+    sk = k;
+    sm = tint(SOLIDS[k](), k);
+    if (ss) { ss.setModel(sm); ss.opt.hue = hOf(k); ss.xform = null; ss.rx = .6; ss.ry = .62; }
+    else ss = new Stage(secHost, sm, { S: 175, box: 520, boxH: 360, rx: .6, ry: .62, hue: hOf(k) });
+    $$('#p5-secShape button').forEach(b => b.classList.toggle('on', b.dataset.k === k));
+    secPaint();
+  }
+  SEC.forEach(k => {
+    const b = mk('button', 'pill', SECL[k]);
+    b.dataset.k = k;
+    b.onclick = () => secBuild(k);
+    $('#p5-secShape').appendChild(b);
+  });
+  $('#p5-secRange').addEventListener('input', secPaint);
+  secBuild('prism4');
+
+  /* ---------- ② 頂點·稜·面 ---------- */
+  const VEF = ['cube', 'cuboid', 'prism4', 'prism3', 'prism6', 'pyr4', 'pyr3', 'cyl', 'cone', 'ball'];
+  const VEFL = { cube: '正方體', cuboid: '長方體', prism4: '四角柱', prism3: '三角柱', prism6: '六角柱', pyr4: '四角錐', pyr3: '三角錐', cyl: '圓柱', cone: '圓錐', ball: '球' };
+  const CURVED_C = { cyl: { F: 3, E: 2, V: 0 }, cone: { F: 2, E: 1, V: 1 }, ball: { F: 1, E: 0, V: 0 } };
+  function counts(k) {
+    if (CURVED_C[k]) return CURVED_C[k];
+    const m = SOLIDS[k]();
+    const Vn = m.verts.length, E = buildEdges(m).length;
+    groupFaces(m);
+    return { F: m.gfCount, E, V: Vn };
+  }
+  const tbl = $('#p5-vefTable');
+  tbl.innerHTML = '<thead><tr><th>立體</th><th>面</th><th>稜</th><th>頂點</th></tr></thead><tbody></tbody>';
+  const tbody = $('tbody', tbl);
+  let vefS = null, vefK = 'cube';
+  function vefPick(k) {
+    vefK = k;
+    const m = tint(SOLIDS[k](), k);
+    if (vefS) { vefS.setModel(m); vefS.opt.hue = hOf(k); vefS.xform = null; vefS.rx = .3; vefS.ry = .62; vefS.render(); }
+    else vefS = new Stage($('#p5-vef'), m, { S: 175, box: 520, boxH: 360, rx: .3, ry: .62, hue: hOf(k) });
+    $$('tr', tbody).forEach(tr => tr.classList.toggle('on', tr.dataset.k === k));
+  }
+  VEF.forEach(k => {
+    const c = counts(k);
+    const tr = mk('tr');
+    tr.dataset.k = k;
+    tr.innerHTML = '<td>' + VEFL[k] + '</td><td>' + c.F + '</td><td>' + c.E + '</td><td>' + c.V + '</td>';
+    tr.onclick = () => vefPick(k);
+    tbody.appendChild(tr);
+  });
+  vefPick('cube');
+
+  /* ---------- ③ 摺紙圖樣（全部） ---------- */
+  const POLY6 = polyominoes(6).filter(c => isCubeNet(netFromCells(c)));
+  const CUB_D = [3, 2, 1];
+  const NETNAME = { p3: '三角柱', p5: '五角柱', p6: '六角柱', cyl: '圓柱', cone: '圓錐', tetra: '三角錐', pyr4: '四角錐' };
+  const NET_HUE = { cube: 150, cuboid: 150, p3: 168, p5: 132, p6: 118, cyl: 192, cone: 24, tetra: 40, pyr4: 40 };
+  /* ── 圓柱的真實摺紙圖樣：長方形（總長 = 圓周）+ 上下兩個圓 ──────────
+     側面分成 n 塊窄長方形，每塊闊 = 圓周 ÷ n，所以總長 = 2πr 完全等於圓周；
+     摺起後外接半徑 R = s / (2 sin(π/n))，兩個圓就用同一個 R，所以剛好套住。 */
+  function cylNet(r, h, n) {
+    n = n || 36;
+    const s = 2 * Math.PI * r / n, R = s / (2 * Math.sin(Math.PI / n)), turn = 2 * Math.PI / n;
+    const faces = [];
+    for (let i = 0; i < n; i++) {
+      let chain = [];
+      if (i > 0) {
+        const hg = { a: [i * s, 0], b: [i * s, h], ang: turn };
+        hg.sign = hsign(hg.a, hg.b, [i * s + s / 2, h / 2]);
+        chain = faces[i - 1].chain.concat([hg]);
+      }
+      faces.push({ kind: 'curved', chain, hue: 192, poly: [[i * s, 0], [(i + 1) * s, 0], [(i + 1) * s, h], [i * s, h]] });
+    }
+    const m = Math.floor(n / 2), cx = (m + .5) * s;
+    const cap = (cy, road) => {
+      const poly = [];
+      for (let k = 0; k < n; k++) {
+        const t = 2 * Math.PI * k / n + Math.PI / n;
+        poly.push([cx + R * Math.cos(t), cy + R * Math.sin(t)]);
+      }
+      const hg = { a: [m * s, road], b: [(m + 1) * s, road], ang: Math.PI / 2, dly: 5 };
+      hg.sign = hsign(hg.a, hg.b, [cx, cy]);
+      return { kind: road === 0 ? 'base' : 'top', hue: 40, poly, chain: faces[m].chain.concat([hg]), late: true };
+    };
+    faces.push(cap(-R, 0));
+    faces.push(cap(h + R, h));
+    return faces;
+  }
+  /* ── 圓錐的真實摺紙圖樣：一個扇形 + 一個圓 ──────────────────────
+     側面分成 n 塊窄三角形，一齊以錐頂為中心，每塊底邊 = 圓周 ÷ n。
+     摺起時每條徑向稜線的摺角由錐面幾何決定：cos γ = (sin²β + cos d(1+cos²β)) / (2cos²β + sin²β(1+cos d))，
+     β = asin(R/斜高)、d = 2π/n。用這個角度，n 塊三角形就會剛好圍成錐面。 */
+  function coneNet(r, h, n) {
+    n = n || 36;
+    const s = 2 * Math.PI * r / n, R = s / (2 * Math.sin(Math.PI / n));
+    const L = Math.hypot(R, h), al = Math.asin((s / 2) / L);
+    const P = j => [L * Math.cos(2 * j * al), L * Math.sin(2 * j * al)];
+    const be = Math.asin(R / L), d = 2 * Math.PI / n;
+    const s2 = Math.sin(be) ** 2, c2 = Math.cos(be) ** 2;
+    const ang = Math.acos((s2 + Math.cos(d) * (1 + c2)) / (2 * c2 + s2 * (1 + Math.cos(d))));
+    const O = [0, 0], faces = [];
+    for (let i = 0; i < n; i++) {
+      let chain = [];
+      if (i > 0) {
+        const hg = { a: O, b: P(i), ang };
+        hg.sign = hsign(hg.a, hg.b, [L * Math.cos(2 * i * al + al), L * Math.sin(2 * i * al + al)]);
+        chain = faces[i - 1].chain.concat([hg]);
+      }
+      faces.push({ kind: 'curved', chain, hue: 24, poly: [O, P(i), P(i + 1)] });
+    }
+    /* 底面圓：貼在扇形中央那塊的底邊上，摺角 = 側面與底面的夾角 */
+    const m = Math.floor(n / 2);
+    const mx = (P(m)[0] + P(m + 1)[0]) / 2, my = (P(m)[1] + P(m + 1)[1]) / 2;
+    const ml = Math.hypot(mx, my) || 1;
+    const k = (L + R) / ml, cx = mx * k, cy = my * k;  /* 圓心距錐頂 = L + R → 與扇形弧線相切 */
+    const poly = [];
+    for (let k = 0; k < n; k++) {
+      const t = 2 * Math.PI * k / n + Math.PI / n + Math.atan2(my, mx);
+      poly.push([cx + R * Math.cos(t), cy + R * Math.sin(t)]);
+    }
+    const ap = R * Math.cos(Math.PI / n);
+    const hg = { a: P(m), b: P(m + 1), ang: Math.PI - Math.atan2(h, ap), dly: 5 };
+    hg.sign = hsign(hg.a, hg.b, [cx, cy]);
+    faces.push({ kind: 'base', hue: 196, poly, chain: faces[m].chain.concat([hg]), late: true });
+    return faces;
+  }
+  const FOLDABLE = {
+    cube: POLY6.map(c => netFromCells(c)),
+    cuboid: POLY6.map(c => rectNet(c, CUB_D)),
+    p3: [prismNet(3, 1, 1.1)],
+    p5: [prismNet(5, 1, 1.1)],
+    p6: [prismNet(6, 1, 1.1)],
+    tetra: [pyrNet(3, 1.25, 1.25 * Math.sqrt(2 / 3))],
+    pyr4: [pyrNet(4, 1.35, 1.25)],
+    cyl: [cylNet(1, 1.7)],
+    cone: [coneNet(1, 1.6)]
+  };
+  const cylSVG = () => {
+    const r = 10, w = 2 * Math.PI * r, h = 22, cx = w / 2;
+    return '<svg viewBox="-4 -4 ' + (w + 8) + ' ' + (4 * r + h + 8) + '" aria-hidden="true">' +
+      '<circle class="nf" cx="' + cx + '" cy="' + r + '" r="' + r + '"/>' +
+      '<rect class="nf" x="0" y="' + (2 * r) + '" width="' + w + '" height="' + h + '"/>' +
+      '<circle class="nf" cx="' + cx + '" cy="' + (2 * r + h + r) + '" r="' + r + '"/></svg>';
+  };
+  const coneSVG = () => {
+    const r = 10, R = 26, a = 2 * Math.PI * r / R, cx = R + 6, cy = R + 6;
+    const pt = t => (cx + R * Math.cos(t)).toFixed(1) + ' ' + (cy + R * Math.sin(t)).toFixed(1);
+    return '<svg viewBox="0 0 ' + (2 * R + 12) + ' ' + (2 * R + 12 + 2 * r + 10) + '" aria-hidden="true">' +
+      '<path class="nf" d="M' + cx + ' ' + cy + ' L' + pt(-Math.PI / 2 - a / 2) + ' A' + R + ' ' + R + ' 0 ' + (a > Math.PI ? 1 : 0) + ' 1 ' + pt(-Math.PI / 2 + a / 2) + ' Z"/>' +
+      '<circle class="nf" cx="' + cx + '" cy="' + (2 * R + 6 + r + 6) + '" r="' + r + '"/></svg>';
+  };
+  const tetraSVG = () => {
+    const e = 20, hh = e * Math.sqrt(3) / 2;
+    const A = [0, hh], B = [e / 2, 0], C = [e, hh], M = [e / 2, hh], N = [e * 3 / 4, hh / 2], Q = [e / 4, hh / 2];
+    const P2 = p => p[0].toFixed(1) + ' ' + p[1].toFixed(1);
+    return '<svg viewBox="-4 -4 ' + (e + 8) + ' ' + (hh + 8) + '" aria-hidden="true">' +
+      '<path class="nf" d="M' + P2(A) + ' L' + P2(B) + ' L' + P2(C) + ' Z"/>' +
+      '<path d="M' + P2(M) + ' L' + P2(Q) + ' L' + P2(N) + ' Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
+  };
+  const pyrSVG = () => {
+    const s2 = 16, t = 12, P2 = p => p.toFixed(1);
+    return '<svg viewBox="-4 -4 ' + (s2 + t * 2 + 8) + ' ' + (s2 + t * 2 + 8) + '" aria-hidden="true">' +
+      '<rect class="nf" x="' + (t + 4) + '" y="' + (t + 4) + '" width="' + s2 + '" height="' + s2 + '"/>' +
+      '<path class="nf" d="M' + (t + 4) + ' ' + (t + 4) + ' L' + (t + 4 + s2) + ' ' + (t + 4) + ' L' + (t + 4 + s2 / 2) + ' ' + 4 + ' Z"/>' +
+      '<path class="nf" d="M' + (t + 4) + ' ' + (t + 4 + s2) + ' L' + (t + 4 + s2) + ' ' + (t + 4 + s2) + ' L' + (t + 4 + s2 / 2) + ' ' + (t + 4 + s2 + t) + ' Z"/>' +
+      '<path class="nf" d="M' + (t + 4) + ' ' + (t + 4) + ' L' + (t + 4) + ' ' + (t + 4 + s2) + ' L4 ' + (t + 4 + s2 / 2) + ' Z"/>' +
+      '<path class="nf" d="M' + (t + 4 + s2) + ' ' + (t + 4) + ' L' + (t + 4 + s2) + ' ' + (t + 4 + s2) + ' L' + (t + 8 + s2) + ' ' + (t + 4 + s2 / 2) + ' Z"/></svg>';
+  };
+  const STATIC_NET = { cyl: cylSVG, cone: coneSVG, tetra: tetraSVG, pyr4: pyrSVG };
+  function netSVG(faces) {
+    const all = [];
+    faces.forEach(f => f.poly.forEach(p => all.push(p)));
+    const xs = all.map(p => p[0]), ys = all.map(p => p[1]);
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    const w = Math.max(x1 - x0, .01), h = Math.max(y1 - y0, .01), U = 100 / Math.max(w, h);
+    const d = faces.map((f, i) => { const h = f.hue != null ? f.hue : netHue(i); return '<path class="nf" style="fill:hsl(' + h + ',' + NET_SAT + '%,74%);fill-opacity:.92;stroke:hsl(' + h + ',' + NET_SAT + '%,42%)" d="' + 'M' + f.poly.map(p => ((p[0] - x0) * U).toFixed(1) + ' ' + ((y1 - p[1]) * U).toFixed(1)).join('L') + 'Z' + '" />'; }).join('');
+    return '<svg viewBox="-4 -4 ' + (w * U + 8).toFixed(1) + ' ' + (h * U + 8).toFixed(1) + '" aria-hidden="true">' + d + '</svg>';
+  }
+  /* 每塊面一個顏色：摺起之後，學生可以追蹤「這塊面去了邊個位置」 */
+  const NET_HUES = [4, 38, 52, 148, 196, 268];
+  const NET_SAT = 58;
+  const netHue = i => NET_HUES[i % NET_HUES.length];
+  let netP = 0, netRAF = null, netStage = null, sel = { g: 'cube', i: 0 };
+  const CURSRC = () => FOLDABLE[sel.g] ? FOLDABLE[sel.g][sel.i] : null;
+  const NETD = () => Math.min(6, Math.max(1, ...CURSRC().map(f => (f.chain || []).length)));
+  function netTitle() {
+    if (sel.g === 'cube') return '正方體 · 第 ' + (sel.i + 1) + ' 種';
+    if (sel.g === 'cuboid') return '長方體 3×2×1 · 第 ' + (sel.i + 1) + ' 種';
+    return NETNAME[sel.g];
+  }
+  function netText() {
+    if (sel.g === 'cube') return '正方體的展開圖由 <b>6 個全等的正方形</b>組成。沿稜剪開攤平就是這張圖；反過來沿摺線摺起，其中 2 塊就成為<b>頂面和底面</b>。';
+    if (sel.g === 'cuboid') return '長方體的展開圖由 <b>6 個長方形</b>組成，<b>三對完全相同</b>（上下一對、前後一對、左右一對）。';
+    if (sel.g === 'cyl') return '圓柱 = <b>1 個長方形 ＋ 2 個圓</b>。長方形的長 = 圓的<b>圓周</b>，闊 = 圓柱的<b>高</b>。真實的側面是連續曲面，這裡把側面分成 <b>36 條窄長方形</b>逐條摺起（36 塊合起來的長度 <b>剛好等於圓周</b>），圍起來就成圓筒（課程只要求<b>認識</b>）。';
+    if (sel.g === 'cone') return '圓錐 = <b>1 個扇形 ＋ 1 個圓</b>。扇形的弧長 = 圓的<b>圓周</b>。真實的側面是連續曲面，這裡用 <b>36 塊窄三角形</b>近似（每塊底邊 = 圓周 ÷ 36），一摺就攏成錐面。';
+    if (sel.g === 'tetra') return '三角錐 = <b>1 個三角形底 ＋ 3 個三角形側面</b>。三塊側面一齊沿底邊摺起，就攏成一個尖。';
+    if (sel.g === 'pyr4') return '四角錐 = <b>1 個正方形 ＋ 4 個三角形</b>。';
+    const n = +sel.g.slice(1);
+    return '正 ' + n + ' 角柱 = <b>' + n + ' 個長方形側面 ＋ 2 個' + (POLY[n] || '多邊形') + '底面</b>。側面之間的摺角 = ' + (360 / n) + '°，所以圍起來剛好閉合。';
+  }
+  function netPlayBtn() {
+    $('#p5-netPlay').textContent = netRAF ? '⏸ 暫停' : (netP > .999 ? '▶ 自動摺起' : '▶ 自動展開');
+  }
+  function netPos() {
+    const n = NETD() + 1, st = Math.round(netP * n);
+    $('#p5-netPos').textContent = netP > .999 ? '已完全攤平（' + n + '/' + n + '）'
+      : netP < .001 ? '立體狀態（0/' + n + '）' : '第 ' + st + '/' + n + ' 步';
+  }
+  function netPaint() {
+    $('#p5-netcap').textContent = netTitle();
+    $('#p5-netout').innerHTML = netText();
+    const src = CURSRC();
+    const host = $('#p5-net');
+    if (!src) {
+      netStage = null;
+      $('#p5-nectl').style.display = 'none';
+      host.style.maxWidth = '420px';
+      host.style.color = 'var(--base)';
+      host.innerHTML = STATIC_NET[sel.g]();
+      host.querySelectorAll('svg *').forEach(e => e.setAttribute('vector-effect', 'non-scaling-stroke'));
+      return;
+    }
+    $('#p5-nectl').style.display = '';
+    host.style.maxWidth = '';
+    host.style.color = '';
+    $('#p5-netRange').value = Math.round(netP * 100);
+    $('#p5-netVal').textContent = Math.round(netP * 100) + '%';
+    const m = foldNet(src, null, netP);
+    const c = [0, 0, 0];
+    m.verts.forEach(v => { c[0] += v[0]; c[1] += v[1]; c[2] += v[2]; });
+    c.forEach((_, i) => c[i] /= m.verts.length);
+    move(m, [-c[0], -c[1], -c[2]]);
+    tint(m, sel.g === 'cuboid' ? 'cuboid' : 'cube');
+    /* tint() 會把每塊面都寫成同一色，所以用生成圖樣時帶落來的 hue（曲面／底面）覆寫返；
+       其餘立體（正方體、長方體、角柱、角錐）就每塊面一個顏色。 */
+    m.faces.forEach((f, i) => { f.hue = (src[i] && src[i].hue != null) ? src[i].hue : netHue(i); if (src[i] && src[i].late) f.bias = -1e3; });
+    const bb2 = bbox(m), ext = Math.max(bb2.h[0], bb2.h[2], bb2.h[1], .3);
+    const SS = Math.min(180, 230 / ext);
+    /* 攤平後鏡頭轉正面（rx=ry=0），展開圖才會係紙上面真正的形狀，唔會被斜視壓扁 */
+    const rx = .34 + (Math.PI / 2 - .34) * netP, ry = .58 * (1 - netP);
+    if (netStage) { netStage.setModel(m); netStage.opt.hue = NET_HUE[sel.g]; netStage.opt.sat = NET_SAT; netStage.opt.noCull = true; netStage.opt.S = SS; netStage.rx = rx; netStage.ry = ry; netStage.render(); }
+    else { host.innerHTML = ''; netStage = new Stage(host, m, { S: SS, box: 520, boxH: 360, rx: rx, ry: ry, hue: NET_HUE[sel.g], sat: NET_SAT, noCull: true }); }
+    netPos();
+  }
+  function netStop() { if (netRAF) { cancelAnimationFrame(netRAF); netRAF = null; } netPlayBtn(); }
+  function netPlay() {
+    if (netRAF) { netStop(); return; }
+    const from = netP, to = netP > .999 ? 0 : 1, dur = Math.max(600, 2600 * Math.abs(to - from));
+    let t0 = null;
+    netRAF = 1; netPlayBtn();
+    const step = ts => {
+      if (t0 == null) t0 = ts;
+      const k = Math.min(1, (ts - t0) / dur);
+      netP = from + (to - from) * k;
+      netPaint();
+      if (k < 1) netRAF = requestAnimationFrame(step);
+      else { netRAF = null; netPlayBtn(); }
+    };
+    netRAF = requestAnimationFrame(step);
+  }
+  function netStep(d) {
+    netStop();
+    const n = NETD() + 1;
+    netP = clamp((Math.round(netP * n) + d) / n, 0, 1);
+    netPaint();
+  }
+  function netPick(g, i) {
+    sel = { g, i };
+    netStop(); netP = 0;
+    $$('.netbox').forEach(e => e.classList.toggle('on', e.dataset.k === g + ':' + i));
+    netPaint();
+  }
+  function netCard(g, i, svg, label) {
+    const d = mk('div', 'netbox', svg + '<div class="stampcap" style="margin-top:2px">' + label + '</div>');
+    d.dataset.k = g + ':' + i;
+    d.onclick = () => netPick(g, i);
+    return d;
+  }
+  {
+    const g1 = $('#p5-nets-cube'), g2 = $('#p5-nets-cuboid'), g3 = $('#p5-nets-other');
+    FOLDABLE.cube.forEach((f, i) => g1.appendChild(netCard('cube', i, netSVG(f), '第 ' + (i + 1) + ' 種')));
+    FOLDABLE.cuboid.forEach((f, i) => g2.appendChild(netCard('cuboid', i, netSVG(f), '第 ' + (i + 1) + ' 種')));
+    ['p3', 'p5', 'p6'].forEach(k => g3.appendChild(netCard(k, 0, netSVG(FOLDABLE[k][0]), NETNAME[k])));
+    ['cyl', 'cone', 'tetra', 'pyr4'].forEach(k => g3.appendChild(netCard(k, 0, netSVG(FOLDABLE[k][0]), NETNAME[k])));
+  }
+  $('#p5-netRange').addEventListener('input', () => { netStop(); netP = +$('#p5-netRange').value / 100; netPaint(); });
+  $('#p5-netPlay').onclick = netPlay;
+  $('#p5-netPrev').onclick = () => { if (CURSRC()) netStep(-1); };
+  $('#p5-netNext').onclick = () => { if (CURSRC()) netStep(1); };
+  netPick('cube', 0);
+
+  /* ---------- ④ 球 ---------- */
+  const ballM = tint(SOLIDS.ball(), 'ball');
+  const ballS = new Stage($('#p5-ball'), ballM, { S: 150, box: 520, boxH: 360, rx: .5, ry: .5, hue: HUE.sph });
+  function ballPaint() {
+    const t = +$('#p5-ballRange').value / 100;
+    const bb = bbox(ballM);
+    const d = bb.lo[1] + bb.h[1] * t;
+    const poly = sectionPolygon(ballM, [0, 1, 0], d);
+    ballS.overlay = g => {
+      drawPoly(g, ballS, [[.95, d, .95], [-.95, d, .95], [-.95, d, -.95], [.95, d, -.95]], { dash: '6 6', w: 1.6 });
+      if (poly.length >= 3) drawPoly(g, ballS, poly, { fill: 'currentColor', fillOpacity: .5, w: 3.5 });
+    };
+    ballS.render();
+    $('#p5-ballPaper').innerHTML = poly.length >= 3
+      ? '<div class="stampface">' + polySVG2(fit2(flattenSection(poly, [0, 1, 0]))) + '</div><div class="stampcap">截面：圓形</div>'
+      : '<span class="ph">切不到球</span>';
+    $('#p5-ballout').innerHTML = '切在這個高度，截面是一個<b>圓</b>（半徑比球半徑小）。切在任何位置都是圓，只是<b>圓的大小不同</b>——課程<b>不要求</b>學生學「最大截面」。';
+  }
+  $('#p5-ballRange').addEventListener('input', ballPaint);
+  ballPaint();
+
+  /* ---------- ⑤ 練習 ---------- */
+  makeQuiz($('#p5-quiz'), [
+    () => ({ q: '平行於圓柱的底切一刀，截面是甚麼？', options: shuffled(['圓形', '長方形', '橢圓形', '三角形']), answer: '圓形',
+      why: '柱的截面與底形狀、大小都相同，圓柱的底是圓。' }),
+    () => ({ q: '平行於圓錐的底切一刀，越接近頂點，截面會怎樣？', options: shuffled(['越小', '越大', '不變', '變成正方形']), answer: '越小',
+      why: '錐的截面形狀與底相同，但大小不同，越近頂點越細。' }),
+    () => ({ q: '圓柱有幾個面、幾條稜、幾個頂點？', options: shuffled(['3 面 2 稜 0 頂點', '4 面 4 稜 0 頂點', '3 面 0 稜 0 頂點', '2 面 2 稜 2 頂點']), answer: '3 面 2 稜 0 頂點',
+      why: '上下兩個圓面加一個曲面；上下兩個圓的邊就是稜；曲面沒有頂點。' }),
+    () => ({ q: '正方體有幾條稜？', options: shuffled(['12', '8', '6', '16']), answer: '12',
+      why: '6 個面、8 個頂點、12 條稜。' }),
+    () => ({ q: '球的所有截面都是甚麼圖形？', options: shuffled(['圓', '橢圓', '半圓', '視乎切在哪裡']), answer: '圓',
+      why: '5S2 原文：球的所有截面都是圓。' }),
+    () => ({ q: '圓柱的摺紙圖樣由甚麼組成？', options: shuffled(['1 個長方形 + 2 個圓', '6 個長方形', '3 個長方形 + 1 個圓', '6 個正方形']), answer: '1 個長方形 + 2 個圓',
+      why: '側面攤平是長方形，加上下兩個圓。' }),
+    () => ({ q: '課程規定，闡述長方體時應該用哪一種例子？', options: shuffled(['非正方體的長方體', '正方體', '立方體', '任何都可以']), answer: '非正方體的長方體',
+      why: '原文避免學生把「長方體」與正方體混淆，所以要用明顯不是正方體的長方體。' })
+  ], { title: '小五 · 立體圖形(三) · 練習' });
+
+  initSubtabs('p5');
+})();
+LEVELS.p5 = { init() { initSubtabs('p5'); } };
+</script>
+<script>
+/* ============================== P6 ============================== */
+(function () {
+  /* ---------- ① 容量 ↔ 體積 ---------- */
+  const FAC = { cm3: 1, mL: 1, L: 1000, m3: 1000000 };
+  const UNITS = [['cm³', 'cm3'], ['mL', 'mL'], ['L', 'L'], ['m³', 'm3']];
+  function fmtNum(v) {
+    if (!isFinite(v)) return '—';
+    const r = Math.round(v * 1e8) / 1e8;
+    return String(r);
+  }
+  function convPaint() {
+    const raw = parseFloat($('#p6-convIn').value);
+    const f = +$('#p6-convUnit').value;
+    const mL = isFinite(raw) ? raw * f : NaN;
+    const tbl = $('#p6-convTable');
+    tbl.innerHTML = '<thead><tr><th>單位</th><th>數值</th></tr></thead><tbody>' +
+      UNITS.map(([lb, k]) => '<tr' + (FAC[k] === f ? ' class="on"' : '') + '><td>' + lb + '</td><td><b>' + fmtNum(mL / FAC[k]) + '</b></td></tr>').join('') +
+      '</tbody>';
+    $('#p6-convout').className = 'fb show';
+    $('#p6-convout').innerHTML = '1 立方厘米 = 1 毫升；1 立方米 = 1000 升。立方厘米、立方米、升、毫升<b>既是體積單位，也是容量單位</b>。';
+  }
+  $('#p6-convIn').addEventListener('input', convPaint);
+  $('#p6-convUnit').addEventListener('change', convPaint);
+
+  function isoCube(sz, fill, stroke) {
+    const a = sz * .42, d = sz * .3;
+    return '<g stroke="' + stroke + '" stroke-width="2.4" stroke-linejoin="round" fill="' + fill + '" fill-opacity=".22">' +
+      '<path d="M0 0H' + sz + 'V' + sz + 'H0Z"/>' +
+      '<path d="M0 0L' + a + ' ' + (-d) + 'H' + (sz + a) + 'L' + sz + ' 0Z"/>' +
+      '<path d="M' + sz + ' ' + sz + 'L' + (sz + a) + ' ' + (sz - d) + 'V' + (-d) + 'L' + (sz + a) + ' ' + (-d).toString().replace('-', '-') + '"/>' +
+      '</g>';
+  }
+  const eqBox = $('#p6-eq');
+  [['邊長 1 cm', '1 cm³ = 1 mL', 26], ['邊長 10 cm', '1000 cm³ = 1 L', 54], ['邊長 1 m', '1 m³ = 1000 L', 82]].forEach(([t1, t2, sz]) => {
+    const d = mk('div', 'netbox');
+    d.style.cursor = 'default';
+    d.style.minHeight = '0';
+    const a = sz * .42, dd = sz * .3;
+    d.innerHTML = '<svg viewBox="0 0 190 158" role="img" aria-label="' + t1 + ' ' + t2 + '">' +
+      '<g transform="translate(95,116) translate(' + (-(sz + a) / 2).toFixed(1) + ',' + (-sz) + ')">' + isoCube(sz, 'currentColor', 'currentColor') + '</g>' +
+      '<text x="95" y="134" text-anchor="middle" font-size="14.5" font-weight="700" fill="currentColor">' + t1 + '</text>' +
+      '<text x="95" y="151" text-anchor="middle" font-size="13.5" fill="currentColor" opacity=".82">' + t2 + '</text>' +
+      '</svg>';
+    eqBox.appendChild(d);
+  });
+  convPaint();
+
+  /* ---------- ② 排水法 ---------- */
+  const CAP = 500, START = 300, BX = 34, BW = 152, BY = 30, BH = 240;
+  const OBJ = [
+    { k: 'stone', n: '石頭', V: 120, level: 420, ok: 1,
+      note: '石頭完全沉入水中，水位由 300 mL 升到 420 mL。<br>體積 = 420 − 300 = <b>120 cm³</b>。' },
+    { k: 'wood', n: '木塊', V: 180, level: 372, float: 1,
+      note: '木塊<b>浮</b>在水面，只有一部分浸在水中，水位只升了 72 mL。<br>72 cm³ <b>不是</b>木塊的體積——排水法不適用於會浮的物件。' },
+    { k: 'sugar', n: '方糖', V: 40, level: 334, dissolve: 1,
+      note: '方糖<b>溶於水</b>，水位會繼續慢慢上升，讀數不穩定。<br>排水法不適用於會溶於水的物件。' },
+    { k: 'ball', n: '大鐵球', V: 600, level: CAP, over: 1,
+      note: '鐵球體積 600 cm³，但量杯只盛得下 500 mL。<br>水<b>溢出</b>，量不到正確的讀數——物件必須<b>完全被水覆蓋</b>，而且不能溢出。' }
+  ];
+  function lvlY(v) { return BY + BH - v / CAP * BH; }
+  function beakerSVG(o) {
+    const wy = lvlY(o.level), wh = BY + BH - wy;
+    let obj = '';
+    if (o.k === 'ball') {
+      obj = '<circle cx="' + (BX + BW / 2) + '" cy="' + (BY + BH - 42) + '" r="40" fill="#9aa4ad" fill-opacity=".85" stroke="#5f6a73" stroke-width="2"/>';
+    } else if (o.k === 'wood') {
+      obj = '<rect x="' + (BX + BW / 2 - 34) + '" y="' + (wy - 6) + '" width="68" height="46" rx="4" fill="#d7b98a" fill-opacity=".95" stroke="#a98a5c" stroke-width="2"/>' +
+        '<line x1="' + (BX + BW / 2 - 34) + '" y1="' + (wy + 18) + '" x2="' + (BX + BW / 2 + 34) + '" y2="' + (wy + 18) + '" stroke="#7d9fc0" stroke-width="2" stroke-dasharray="5 4"/>';
+    } else if (o.k === 'sugar') {
+      obj = '<rect x="' + (BX + BW / 2 - 18) + '" y="' + (BY + BH - 30) + '" width="36" height="26" rx="3" fill="#e8e2d5" stroke="#bdb4a3" stroke-width="2" stroke-dasharray="6 4"/>';
+    } else {
+      obj = '<path d="M' + (BX + BW / 2 - 30) + ' ' + (BY + BH - 22) + 'l14 -26 16 8 12 -14 18 32Z" fill="#9aa4ad" fill-opacity=".85" stroke="#5f6a73" stroke-width="2"/>';
+    }
+    let ticks = '';
+    for (let v = 100; v <= CAP; v += 100) {
+      const y = lvlY(v);
+      ticks += '<line x1="' + (BX + BW) + '" y1="' + y + '" x2="' + (BX + BW + 7) + '" y2="' + y + '" stroke="currentColor" stroke-width="1.2" opacity=".5"/>' +
+        '<text x="' + (BX + BW + 10) + '" y="' + (y + 3.5) + '" font-size="9" fill="currentColor" opacity=".55">' + v + '</text>';
+    }
+    const drops = o.over ? '<path d="M' + (BX + BW + 2) + ' ' + BY + 'q10 14 0 22q-10 -8 0 -22" fill="#7d9fc0" opacity=".8"/><path d="M' + (BX + BW + 2) + ' ' + (BY + 30) + 'q8 12 0 18q-8 -6 0 -18" fill="#7d9fc0" opacity=".6"/>' : '';
+    return '<svg viewBox="0 0 220 300" role="img" aria-label="量杯">' +
+      '<rect x="' + BX + '" y="' + BY + '" width="' + BW + '" height="' + BH + '" rx="8" fill="currentColor" fill-opacity=".03" stroke="currentColor" stroke-width="2.6"/>' +
+      '<rect x="' + (BX + 4) + '" y="' + wy + '" width="' + (BW - 8) + '" height="' + Math.max(0, wh - 2) + '" rx="4" fill="#7d9fc0" fill-opacity=".55" style="transition:y .8s ease,height .8s ease"/>' +
+      '<line x1="' + (BX + 4) + '" y1="' + wy + '" x2="' + (BX + BW - 4) + '" y2="' + wy + '" stroke="#4a7fa8" stroke-width="2"/>' +
+      obj + ticks + drops +
+      '<text x="' + (BX + BW - 6) + '" y="' + (wy - 7) + '" text-anchor="end" font-size="12" font-weight="700" fill="#3f6f93">' + o.level + ' mL</text>' +
+      '<text x="' + (BX - 6) + '" y="' + (BY + BH + 22) + '" font-size="10" fill="currentColor" opacity=".6">量杯 500 mL</text>' +
+      '</svg>';
+  }
+  let objK = 'stone';
+  function objPaint() {
+    const o = OBJ.find(x => x.k === objK);
+    $('#p6-beaker').innerHTML = beakerSVG(o);
+    $('#p6-beakerout').className = 'fb show' + (o.ok ? '' : ' warn');
+    $('#p6-beakerout').innerHTML = o.note;
+    $$('#p6-objs button').forEach(b => b.classList.toggle('on', b.dataset.k === objK));
+  }
+  OBJ.forEach(o => {
+    const b = mk('button', 'pill', o.n);
+    b.dataset.k = o.k;
+    b.onclick = () => { objK = o.k; objPaint(); };
+    $('#p6-objs').appendChild(b);
+  });
+  objPaint();
+
+  /* ---------- ③ 對稱 ---------- */
+  const SYM = [
+    { k: 'sq', n: '正方形', ax: 4, poly: [[-1, -1], [1, -1], [1, 1], [-1, 1]] },
+    { k: 'rect', n: '長方形', ax: 2, poly: [[-1.35, -.82], [1.35, -.82], [1.35, .82], [-1.35, .82]] },
+    { k: 'iso', n: '等腰三角形', ax: 1, poly: [[-1.15, .9], [1.15, .9], [0, -1.25]] },
+    { k: 'eq', n: '等邊三角形', ax: 3, poly: [[-1, .85], [1, .85], [0, -1.15]] },
+    { k: 'rho', n: '菱形', ax: 2, poly: [[0, -1.25], [1, 0], [0, 1.25], [-1, 0]] },
+    { k: 'cir', n: '圓', ax: '∞', poly: null }
+  ];
+  const UNIT = 96;
+  function symPath(poly, r) {
+    return 'M' + poly.map(p => (p[0] * r).toFixed(1) + ' ' + (p[1] * r).toFixed(1)).join('L') + 'Z';
+  }
+  let curSym = 'sq';
+  function symPick(k) {
+    curSym = k;
+    const s = SYM.find(x => x.k === k);
+    $$('#p6-sym .netbox').forEach(b => b.classList.toggle('on', b.dataset.k === k));
+    $$('#p6-symTable tbody tr').forEach(tr => tr.classList.toggle('on', tr.dataset.k === k));
+    const t = +$('#p6-foldRange').value / 100;
+    const sx = 1 - 2 * t;
+    const g = $('#p6-fold');
+    if (!s.poly) {
+      g.innerHTML = '<svg viewBox="-150 -150 300 300" role="img" aria-label="圓"><circle r="' + UNIT + '" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="3"' + (t ? ' style="transform:scaleX(' + sx.toFixed(2) + ')"' : '') + '/>' +
+        '<line x1="0" y1="-125" x2="0" y2="125" stroke="#c0392b" stroke-width="2" stroke-dasharray="7 6"/>' +
+        '<line x1="-125" y1="0" x2="125" y2="0" stroke="#c0392b" stroke-width="2" stroke-dasharray="7 6" opacity=".45"/></svg>';
+    } else {
+      const d = symPath(s.poly, UNIT);
+      g.innerHTML = '<svg viewBox="-150 -150 300 300" role="img" aria-label="' + s.n + '">' +
+        '<clipPath id="p6cL"><rect x="-150" y="-150" width="150" height="300"/></clipPath>' +
+        '<clipPath id="p6cR"><rect x="0" y="-150" width="150" height="300"/></clipPath>' +
+        '<line x1="0" y1="-140" x2="0" y2="140" stroke="#c0392b" stroke-width="2" stroke-dasharray="7 6"/>' +
+        '<path d="' + d + '" fill="currentColor" fill-opacity=".13" stroke="currentColor" stroke-width="3" clip-path="url(#p6cL)"/>' +
+        '<g' + (t ? ' transform="translate(' + (0) + ',0) scale(' + sx.toFixed(3) + ',1)"' : '') + '>' +
+        '<path d="' + d + '" fill="currentColor" fill-opacity=".28" stroke="currentColor" stroke-width="3" clip-path="url(#p6cR)"/>' +
+        '</g></svg>';
+    }
+    $('#p6-symout').className = 'fb show';
+    $('#p6-symout').innerHTML = s.k === 'cir'
+      ? '圓有<b>無限多條</b>對稱軸——任何一條直徑都是對稱軸。'
+      : s.n + '有 <b>' + s.ax + ' 條</b>對稱軸。' + (t >= .999 ? '兩邊<b>完全重合</b>，所以是軸對稱圖形。' : (t ? '繼續拉到 100%，睇吓兩邊會唔會完全重合。' : '沿紅色虛線（對稱軸）對摺，睇吓兩邊會唔會重合。'));
+  }
+  const sybox = $('#p6-sym');
+  SYM.forEach(s => {
+    const d = mk('div', 'netbox');
+    d.dataset.k = s.k;
+    d.innerHTML = '<svg viewBox="-130 -130 260 260" role="img" aria-label="' + s.n + '">' +
+      (s.poly ? '<path d="' + symPath(s.poly, 88) + '" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="3"/>'
+        : '<circle r="88" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="3"/>') +
+      '</svg><div class="stampcap" style="margin-top:2px">' + s.n + '</div>';
+    d.onclick = () => symPick(s.k);
+    sybox.appendChild(d);
+  });
+  const stbl = $('#p6-symTable');
+  stbl.innerHTML = '<thead><tr><th>圖形</th><th>對稱軸數目</th></tr></thead><tbody>' +
+    SYM.map(s => '<tr data-k="' + s.k + '"><td>' + s.n + '</td><td><b>' + s.ax + '</b></td></tr>').join('') + '</tbody>';
+  $$('#p6-symTable tbody tr').forEach(tr => { tr.onclick = () => symPick(tr.dataset.k); });
+  $('#p6-foldRange').addEventListener('input', () => symPick(curSym));
+  symPick('sq');
+
+  /* ---------- ④ 練習 ---------- */
+  makeQuiz($('#p6-quiz'), [
+    () => ({ q: '1 立方厘米等於多少毫升？', options: shuffled(['1 毫升', '10 毫升', '100 毫升', '1000 毫升']), answer: '1 毫升',
+      why: '1 cm³ = 1 mL，這是 6M2 的第一個學習重點。' }),
+    () => ({ q: '1 立方米等於多少升？', options: shuffled(['1000 升', '100 升', '10 升', '10000 升']), answer: '1000 升',
+      why: '1 m³ = 1000 L（邊長 1 m 的箱 = 10 dm × 10 dm × 10 dm）。' }),
+    () => ({ q: '量杯原有 300 mL 水，放入石頭後升到 420 mL。石頭的體積是多少？', options: shuffled(['120 cm³', '420 cm³', '720 cm³', '300 cm³']), answer: '120 cm³',
+      why: '體積 = 終刻度 − 初刻度 = 420 − 300 = 120 cm³。' }),
+    () => ({ q: '以下哪一件物件<b>不適宜</b>用排水法求體積？', options: shuffled(['會浮在水面的木塊', '會沉的小石子', '金屬鎖匙', '玻璃彈珠']), answer: '會浮在水面的木塊',
+      why: '排水法不適用於會浮於水上或會溶於水中的物件。' }),
+    () => ({ q: '正方形有幾條對稱軸？', options: shuffled(['4', '2', '1', '8']), answer: '4',
+      why: '兩條中線 + 兩條對角線，共 4 條。' }),
+    () => ({ q: '哪一個圖形有無限多條對稱軸？', options: shuffled(['圓', '正方形', '等邊三角形', '菱形']), answer: '圓',
+      why: '圓的任何一條直徑都是對稱軸。' }),
+    () => ({ q: '把 2.5 升水倒入容器，即是多少立方厘米？', options: shuffled(['2500 cm³', '250 cm³', '25000 cm³', '2.5 cm³']), answer: '2500 cm³',
+      why: '1 L = 1000 cm³，所以 2.5 L = 2500 cm³。' }),
+    () => ({ q: '菱形有幾條對稱軸？', options: shuffled(['2', '4', '1', '0']), answer: '2',
+      why: '菱形的兩條對角線都是對稱軸（邊不是軸，除非它是正方形）。' })
+  ], { title: '小六 · 體積(二)・對稱 · 練習' });
+
+  initSubtabs('p6');
+})();
+LEVELS.p6 = { init() { initSubtabs('p6'); } };
+</script>
+<script>
+/* ============================== 延伸 ============================== */
+(function () {
+  /* ---------- ① 表面面積 = 展開圖總面積 ---------- */
+  let xKind = 'cube', s_ = 4, L_ = 5, W_ = 3, H_ = 2;
+
+  function netRect(x, y, w, h, a, U) {
+    return '<g><rect x="' + (x * U).toFixed(1) + '" y="' + (y * U).toFixed(1) + '" width="' + (w * U).toFixed(1) + '" height="' + (h * U).toFixed(1) + '" fill="currentColor" fill-opacity=".13" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<text x="' + ((x + w / 2) * U).toFixed(1) + '" y="' + ((y + h / 2) * U).toFixed(1) + '" text-anchor="middle" dominant-baseline="central" font-size="' + Math.min(19, U * .55) + '" font-weight="700" fill="currentColor">' + a + '</text></g>';
+  }
+  function netBoxSVG(l, w, h) {
+    const faces = [
+      [0, 0, l, h, l * h], [l, 0, w, h, w * h], [l + w, 0, l, h, l * h], [2 * l + w, 0, w, h, w * h],
+      [0, -w, l, w, l * w], [0, h, l, w, l * w]
+    ];
+    const TW = 2 * l + 2 * w, TH = h + 2 * w;
+    const U = Math.min(400 / TW, 250 / TH) * .92;
+    const ox = (400 - TW * U) / 2, oy = (250 - TH * U) / 2 + w * U;
+    return '<svg viewBox="0 0 400 260" style="width:100%;height:auto;display:block" role="img" aria-label="展開圖，每格寫上該面面積">' +
+      '<g transform="translate(' + ox.toFixed(1) + ',' + oy.toFixed(1) + ')">' +
+      faces.map(f => netRect(f[0], f[1], f[2], f[3], f[4], U)).join('') + '</g></svg>';
+  }
+  function dimsUI() {
+    const box = $('#x-dims');
+    box.innerHTML = '';
+    if (xKind === 'cube') {
+      box.appendChild(slider('稜長', s_, 1, 9, v => { s_ = v; paint(); }));
+    } else {
+      box.appendChild(slider('長', L_, 1, 9, v => { L_ = v; paint(); }));
+      box.appendChild(slider('闊', W_, 1, 9, v => { W_ = v; paint(); }));
+      box.appendChild(slider('高', H_, 1, 9, v => { H_ = v; paint(); }));
+    }
+  }
+  function slider(lb, v, lo, hi, on) {
+    const d = mk('div', 'ctl');
+    d.innerHTML = '<label style="min-width:42px">' + lb + '</label>';
+    const r = document.createElement('input');
+    r.type = 'range'; r.min = lo; r.max = hi; r.value = v; r.step = 1;
+    r.style.cssText = 'flex:1;min-width:110px;accent-color:var(--base)';
+    const out = mk('span', 'muted', v + ' cm');
+    out.style.minWidth = '52px';
+    r.oninput = () => { out.textContent = r.value + ' cm'; on(+r.value); };
+    d.append(r, out);
+    return d;
+  }
+  function paint() {
+    const l = xKind === 'cube' ? s_ : L_, w = xKind === 'cube' ? s_ : W_, h = xKind === 'cube' ? s_ : H_;
+    $('#x-net').innerHTML = '<div class="netbox" style="cursor:default;padding:6px;width:100%">' + netBoxSVG(l, w, h) +
+      '<div class="stampcap">' + (xKind === 'cube' ? '正方體' : '長方體') + ' 的展開圖</div></div>';
+    const o = $('#x-out');
+    o.className = 'fb show';
+    if (xKind === 'cube') {
+      o.innerHTML = '6 個面都是邊長 ' + s_ + ' cm 的正方形：<br>' +
+        '表面面積 = 6 × ' + s_ + '² = 6 × ' + (s_ * s_) + ' = <b>' + (6 * s_ * s_) + ' cm²</b><br>' +
+        '（順便對照：體積 = ' + s_ + '³ = ' + (s_ * s_ * s_) + ' cm³ —— 面積是平方，體積是立方。）';
+    } else {
+      const a1 = l * w, a2 = l * h, a3 = w * h;
+      o.innerHTML = '三對相同的面：上下 ' + l + '×' + w + ' = ' + a1 + '，前後 ' + l + '×' + h + ' = ' + a2 + '，左右 ' + w + '×' + h + ' = ' + a3 + '。<br>' +
+        '表面面積 = 2 × (' + a1 + ' + ' + a2 + ' + ' + a3 + ') = 2 × ' + (a1 + a2 + a3) + ' = <b>' + (2 * (a1 + a2 + a3)) + ' cm²</b><br>' +
+        '（體積 = ' + l + '×' + w + '×' + h + ' = ' + (l * w * h) + ' cm³。）';
+    }
+  }
+  [['cube', '正方體'], ['cuboid', '長方體']].forEach(([k, lb]) => {
+    const b = mk('button', 'pill', lb);
+    b.dataset.k = k;
+    b.onclick = () => { xKind = k; $$('#x-shape button').forEach(x => x.classList.toggle('on', x.dataset.k === k)); dimsUI(); paint(); };
+    $('#x-shape').appendChild(b);
+  });
+  $$('#x-shape button')[0].classList.add('on');
+  dimsUI(); paint();
+
+  /* ---------- ② 5E1：截面切法 + 歐拉公式 ---------- */
+  const cm = tint(SOLIDS.cube(1.15), 'cube');
+  const cS = new Stage($('#x-cut'), cm, { S: 165, box: 520, boxH: 360, rx: .42, ry: .62, hue: hOf('cube') });
+  const PLANES = {
+    flat: { n: [0, 1, 0], lb: '平行於底' },
+    diag: { n: [.45, .85, .5], lb: '斜切（唔同角度）' },
+    vert: { n: [1, .16, .3], lb: '豎切（斜住落）' }
+  };
+  let pKey = 'diag';
+  function cutPaint() {
+    const P = PLANES[pKey], n = V.unit(P.n);
+    const ds = cm.verts.map(v => V.dot(v, n));
+    const lo = Math.min.apply(null, ds), hi = Math.max.apply(null, ds);
+    const t = +$('#x-cutRange').value / 100;
+    /* 切刀剛好穿過頂點時截面會退化，微調避開 */
+    const d = lo + (hi - lo) * t + (hi - lo) * 1e-3;
+    const poly = simplifyRing(sectionPolygon(cm, n, d));
+    cS.overlay = g => { if (poly.length >= 3) drawPolyX(g, cS, poly, { fill: 'currentColor', fillOpacity: .5, w: 4 }); };
+    cS.render();
+    const n_ = poly.length;
+    $('#x-cutPaper').innerHTML = n_ >= 3
+      ? '<div class="stampface">' + polySVG2(fit2x(flattenSection(poly, n))) + '</div><div class="stampcap">截面：' + (POLY[n_] || n_ + ' 邊形') + '</div>'
+      : '<span class="ph">切不到</span>';
+    $('#x-cutout').className = 'fb show';
+    $('#x-cutout').innerHTML = pKey === 'flat'
+      ? '平行於底切：截面永遠是<b>正方形</b>，與底完全相同。（這是 5S2 的要求）'
+      : '斜切或豎切：截面可以是<b>三角形、長方形、五邊形、六邊形</b>——同一個正方體，切法不同，截面就不同。<br>這些<b>不在</b>小五課程要求內，用來引起動機就夠。';
+  }
+  function fit2x(q, R) {
+    R = R || 140;
+    const xs = q.map(p => p[0]), ys = q.map(p => p[1]);
+    const mn = a => Math.min.apply(null, a), mx = a => Math.max.apply(null, a);
+    const cx = (mn(xs) + mx(xs)) / 2, cy = (mn(ys) + mx(ys)) / 2;
+    const sc = R / Math.max(mx(xs) - mn(xs), mx(ys) - mn(ys), .01);
+    return q.map(p => [(p[0] - cx) * sc + 100, -(p[1] - cy) * sc + 100]);
+  }
+  function drawPolyX(g, st, pts, opt) {
+    const d = pts.map((p, i) => (i ? 'L' : 'M') + st.project(rot3(p, st.rx, st.ry)).map(v => v.toFixed(1)).join(' ')).join('') + 'Z';
+    const pa = document.createElementNS(NS, 'path');
+    pa.setAttribute('d', d);
+    pa.setAttribute('fill', opt.fill); pa.setAttribute('fill-opacity', opt.fillOpacity);
+    pa.setAttribute('stroke', 'currentColor'); pa.setAttribute('stroke-width', opt.w);
+    pa.setAttribute('stroke-linejoin', 'round');
+    g.appendChild(pa);
+  }
+  function simplifyRing(q) {
+    if (q.length < 4) return q;
+    const N = newell(q);
+    let w = 0;
+    for (let i = 1; i < 3; i++) if (Math.abs(N[i]) > Math.abs(N[w])) w = i;
+    const u = (w + 1) % 3, v = (w + 2) % 3, out = [];
+    for (let i = 0; i < q.length; i++) {
+      const a = q[(i - 1 + q.length) % q.length], b = q[i], c = q[(i + 1) % q.length];
+      const cr = (b[u] - a[u]) * (c[v] - a[v]) - (b[v] - a[v]) * (c[u] - a[u]);
+      const ln = Math.hypot(c[u] - a[u], c[v] - a[v]) || 1;
+      if (Math.abs(cr) / ln > 1e-3) out.push(b);
+    }
+    return out.length >= 3 ? out : q;
+  }
+  Object.keys(PLANES).forEach(k => {
+    const b = mk('button', 'pill', PLANES[k].lb);
+    b.dataset.k = k;
+    b.onclick = () => { pKey = k; $$('#x-plane button').forEach(x => x.classList.toggle('on', x.dataset.k === k)); cutPaint(); };
+    $('#x-plane').appendChild(b);
+  });
+  $$('#x-plane button').forEach(b => b.classList.toggle('on', b.dataset.k === pKey));
+  $('#x-cutRange').addEventListener('input', cutPaint);
+  cutPaint();
+
+  const et = $('#x-euler');
+  let rows = '<thead><tr><th>立體</th><th>面 F</th><th>稜 E</th><th>頂點 V</th><th>V − E + F</th></tr></thead><tbody>';
+  for (let n = 3; n <= 8; n++) {
+    rows += '<tr><td>' + n + ' 角柱</td><td>' + (n + 2) + '</td><td>' + (3 * n) + '</td><td>' + (2 * n) + '</td><td><b>2</b></td></tr>';
+  }
+  for (let n = 3; n <= 8; n++) {
+    rows += '<tr><td>' + n + ' 角錐</td><td>' + (n + 1) + '</td><td>' + (2 * n) + '</td><td>' + (n + 1) + '</td><td><b>2</b></td></tr>';
+  }
+  et.innerHTML = rows + '</tbody>';
+
+  initSubtabs('x');
+})();
+LEVELS.x = { init() { initSubtabs('x'); } };
+</script>
+<script>
+/* ==========================================================================
+   工作紙：由各級練習題庫自動生成，可列印或存成 PDF
+   ========================================================================== */
+(function () {
+  const LVNAME = {
+    p1: '小一 · 立體圖形(一)', p2: '小二 · 立體圖形(二)', p3: '小三 · 四邊形與三角形',
+    p4: '小四 · 圖形分割與拼砌', p5: '小五 · 立體圖形(三)', p6: '小六 · 體積(二)・對稱'
+  };
+  const AB = ['A', 'B', 'C', 'D'];
+  let wsWithAns = false, wsLv = 'p1';
+
+  function paperFor(lv) {
+    const host = document.getElementById(lv + '-quiz');
+    if (!host || !host._gens) return '';
+    const gens = host._gens;
+    let qs = '', ans = '';
+    gens.forEach((g, i) => {
+      let q;
+      try { q = g(); } catch (e) { return; }
+      qs += '<div class="wsq">' + (i + 1) + '. ' + q.q + '</div>' +
+        '<div class="wsopt">' + q.options.map((o, k) => AB[k] + '. ' + o).join('　　') + '　　（　　　　）</div>' +
+        '<div class="wsline"></div>';
+      ans += '<div>' + (i + 1) + '. ' + q.answer + (q.why ? '　—　' + q.why : '') + '</div>';
+    });
+    return '<div class="wspaper"><h2>' + (LVNAME[lv] || lv) + ' · 工作紙</h2>' +
+      '<div class="wsmeta"><span>姓名：____________</span><span>班別：__________</span><span>日期：______________</span><span>分數：________</span></div>' +
+      qs + (wsWithAns ? '<div class="wsans"><b>答案</b>' + ans + '</div>' : '') + '</div>';
+  }
+  function build() {
+    const lvs = wsLv === 'all' ? ['p1', 'p2', 'p3', 'p4', 'p5', 'p6'] : [wsLv];
+    $('#wsBody').innerHTML = lvs.map(paperFor).join('') || '<div class="wspaper">這一頁未有練習題。</div>';
+    $('#wsWhich').textContent = wsLv === 'all' ? '全六級' : (LVNAME[wsLv] || wsLv);
+  }
+  function open() {
+    const cur = ($('.page.on') || {}).id || 'home';
+    wsLv = ['p1', 'p2', 'p3', 'p4', 'p5', 'p6'].indexOf(cur) >= 0 ? cur : 'all';
+    document.body.classList.add('wsmode');
+    build();
+    window.scrollTo({ top: 0 });
+  }
+  function close() { document.body.classList.remove('wsmode'); }
+  $('#wsBtn').addEventListener('click', open);
+  $('#wsClose').addEventListener('click', close);
+  $('#wsPrint').addEventListener('click', () => window.print());
+  $('#wsAns').addEventListener('click', () => {
+    wsWithAns = !wsWithAns;
+    $('#wsAns').textContent = wsWithAns ? '隱藏答案' : '連答案';
+    $('#wsAns').setAttribute('aria-pressed', wsWithAns ? 'true' : 'false');
+    build();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && document.body.classList.contains('wsmode')) close();
+  });
+})();
+</script>
+<!--MARK-->
+</body>
+</html>
