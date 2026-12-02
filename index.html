@@ -2924,7 +2924,7 @@ LEVELS.p4 = { init() { initSubtabs('p4'); } };
       verts.push(mix(Pcon(a0, 0), Pnet(a0, 0)), mix(Pcon(a0, 1), Pnet(a0, 1)), mix(Pcon(a1, 1), Pnet(a1, 1)));
       faces.push({ v: [base, base + 1, base + 2], kind: 'curved', hue: NET_HUES[i % NET_HUES.length] });
     }
-    /* 底面圓：0 = 贴在錐體底部，1 = 扇形下方的正面圖 */
+    /* 底面圓：0 = 貼在錐體底部；最後 30% 才移到扇形下方相切（中途震在錐底，不會消失） */
     const sd = clamp((s - 0.7) / 0.3, 0, 1);
     const m = Math.floor(n / 2), psiM = (m + 0.5) * th / n;
     const cx = (L + r) * Math.cos(psiM - th / 2), cz = (L + r) * Math.sin(psiM - th / 2);
