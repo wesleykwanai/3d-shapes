@@ -66,6 +66,7 @@
 html{-webkit-text-size-adjust:100%}
 body{
   margin:0; color:var(--ink); font-family:var(--body); font-size:18px; line-height:1.62;
+  touch-action:manipulation; -webkit-tap-highlight-color:transparent;
   background-color:var(--bg);
   background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
   background-size:28px 28px;
@@ -119,7 +120,7 @@ header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 8
 .row{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
 .col{flex:1 1 260px;min-width:0}
 .stage{width:100%;margin:0 auto}
-.stage svg{display:block;width:100%;height:auto;touch-action:none;cursor:grab}
+.stage svg{display:block;width:100%;height:auto;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
 .stage svg:active{cursor:grabbing}
 .stagewrap{flex:1 1 100%;width:100%;min-width:0}
 .hero3{display:flex;gap:6px;flex:1 1 320px;justify-content:center;align-items:flex-end}
@@ -220,7 +221,7 @@ td.num{font-family:var(--num);font-variant-numeric:tabular-nums}
 .gcell{background:var(--line2);border-radius:14px;padding:8px 6px 10px;text-align:center}
 .gcell .stage{max-width:100%;margin:0 auto}
 #p1-gal{grid-template-columns:repeat(5,minmax(0,1fr))}
-@media (max-width:1080px){#p1-gal{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){#p1-gal{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:640px){#p1-gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .gcell b{display:block;font-family:var(--display);font-size:19px;margin-top:4px}
 .gcell small{display:block;color:var(--ink2);font-size:13.5px;line-height:1.45;padding:0 6px}
@@ -302,6 +303,17 @@ body.wsmode>header,body.wsmode>main{display:none}
   .stage,.stagewrap{max-width:300px;width:auto}
   .card > h2{margin-bottom:6pt}
   .printonly{display:block}
+}
+@media (hover:none){
+  /* iPad / 觸控：按鈕最小 46px 高，方便手指；同時加大滑桿 */
+  .iconbtn{padding:12px 15px;font-size:15px;min-height:46px}
+  .pill{padding:11px 18px;min-height:46px;font-size:16px}
+  .btn{padding:12px 18px;min-height:46px}
+  .btn.sm{padding:10px 14px;min-height:42px}
+  .subtabs button{padding:12px 18px;min-height:46px;font-size:16px}
+  .lvtabs a{padding:12px 16px}
+  input[type=range]{height:38px}
+  .chip{font-size:14px;padding:7px 13px}
 }
 @media (max-width:640px){
   .card{padding:16px;border-radius:15px}
