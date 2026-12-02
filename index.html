@@ -1442,7 +1442,11 @@ class Stage {
     this.highlight = fi; this.highlightColor = color || 'base'; this.render();
   }
   clearMark() { this.highlight = null; this.render(); }
-  destroy() { SPINNERS.delete(this); }
+  destroy() {
+    SPINNERS.delete(this);
+    if (this.svg && this.svg.parentNode) this.svg.parentNode.removeChild(this.svg);
+    this.svg = null;
+  }
 }
 function hsl(h, s, l, a) {
   return a == null ? `hsl(${h} ${s}% ${l}%)` : `hsl(${h} ${s}% ${l}% / ${a})`;
