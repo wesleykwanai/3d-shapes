@@ -2935,7 +2935,7 @@ LEVELS.p4 = { init() { initSubtabs('p4'); } };
       const ax = cx + r * Math.cos(t), az = cz + r * Math.sin(t);
       verts.push([bx + (ax - bx) * sd, 0, bz + (az - bz) * sd]);
     }
-    faces.push({ v: Array.from({ length: n }, (_, k) => b0 + k), kind: 'base', hue: 196 });
+    faces.push({ v: Array.from({ length: n }, (_, k) => b0 + k), kind: 'base', hue: 196, bias: 1e3 });
     return { verts, faces, info: {} };
   }
   const FOLDABLE = {
@@ -3056,7 +3056,7 @@ LEVELS.p4 = { init() { initSubtabs('p4'); } };
     const e = netP <= .6 ? 0 : (netP - .6) / .4;
     const ee = e * e * (3 - 2 * e);
     const rx = rx0 + (Math.PI / 2 - rx0) * ee, ry = .58 * (1 - netP);
-    if (netStage) { netStage.setModel(m); netStage.opt.hue = NET_HUE[sel.g]; netStage.opt.sat = NET_SAT; netStage.opt.noCull = netP > .55; netStage.opt.S = SS; netStage.rx = rx; netStage.ry = ry; netStage.render(); }
+    if (netStage) { netStage.setModel(m); netStage.opt.hue = NET_HUE[sel.g]; netStage.opt.sat = NET_SAT; netStage.opt.noCull = true;   /* 展開途中兩面都要畫，否則面會突然消失 */ netStage.opt.S = SS; netStage.rx = rx; netStage.ry = ry; netStage.render(); }
     else { host.innerHTML = ''; netStage = new Stage(host, m, { S: SS, box: 520, boxH: 292, rx: rx, ry: ry, hue: NET_HUE[sel.g], sat: NET_SAT, noCull: true }); }
     netPos();
   }
