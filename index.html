@@ -1325,26 +1325,23 @@ class Stage {
     const k = this._k || 1;
     return [p[0] * f * this.opt.S * k, -p[1] * f * this.opt.S * k];
   }
-  /* 自動填滿畫框：量度多個角度下嘅最大投影範圍，定一個固定放大倍數（唔會轉到一半忽然縮放） */
+  /* 自動填滿畫框：按「目前角度」量投影範圍，再定放大倍數（任何角度都貼滿） */
   fit(m) {
     const o = this.opt;
     this._k = 1;
     this._fitModel = m; this._fitXf = this.xform; this._fitBox = o.box + 'x' + o.boxH;
     if (!m || !m.verts || !m.verts.length) return;
     let ex = 0, ey = 0;
-    for (let a = 0; a < 12; a++) {
-      const rx = -1.1 + a * 0.19, ry = a * 0.62;
-      for (const v of m.verts) {
-        const q = this.project(rot3(this.xform ? this.xform(v) : v, rx, ry));
-        ex = Math.max(ex, Math.abs(q[0]));
-        ey = Math.max(ey, Math.abs(q[1]));
-      }
+    for (const v of m.verts) {
+      const q = this.project(rot3(this.xform ? this.xform(v) : v, this.rx, this.ry));
+      ex = Math.max(ex, Math.abs(q[0]));
+      ey = Math.max(ey, Math.abs(q[1]));
     }
     if (ex > 0.001 && ey > 0.001) this._k = Math.min((o.box * 0.47) / ex, (o.boxH * 0.47) / ey);
   }
   render() {
     const m = this.model, o = this.opt;
-    if (this._fitModel !== m || this._fitXf !== this.xform || this._fitBox !== o.box + 'x' + o.boxH) this.fit(m);
+    this.fit(m);
     const R = m.verts.map(v => rot3(this.xform ? this.xform(v) : v, this.rx, this.ry));
     const P = R.map(p => this.project(p));
     const camPos = [0, 0, o.C];
@@ -1999,7 +1996,7 @@ LEVELS.p1 = {
     function stackDraw() {
       const sc = stackScene(sA, sB);
       if (!stackStage) {
-        stackStage = new Stage($('#p1-stack'), sc.model, { S: 96, box: 520, boxH: 360, rx: 0.16, ry: 0.55, hue: HUE.prism });
+        stackStage = new Stage($('#p1-stack'), sc.model, { S: 96, box: 520, boxH: 292, rx: 0.16, ry: 0.55, hue: HUE.prism });
         stackStage.overlay = tableEdge;
       } else stackStage.setModel(sc.model);
       stackStage.render();
@@ -2134,7 +2131,7 @@ LEVELS.p1 = {
         b2.append(b);
       });
     }
-    rollStage = new Stage($('#p1-roll'), tint(SOLIDS[rk](), rk), { S: 96, box: 520, boxH: 360, rx: 0.20, ry: 0.6, hue: hOf(rk) });
+    rollStage = new Stage($('#p1-roll'), tint(SOLIDS[rk](), rk), { S: 96, box: 520, boxH: 292, rx: 0.20, ry: 0.6, hue: hOf(rk) });
     rollStage.overlay = tableEdge;
     $('#p1-rollGo').onclick = () => { rollStop(); rt = 0; rollOut.className = 'fb'; rollOut.textContent = ''; rraf = requestAnimationFrame(rollFrame); rollVerdict(); };
     $('#p1-rollReset').onclick = rollReset;
@@ -2211,7 +2208,7 @@ LEVELS.p1 = {
       silOut.className = 'fb';
       silOut.textContent = '';
       if (silStage) { silStage.xform = null; silStage.setModel(SOLIDS[sk]()); silStage.opt.hue = hOf(sk); silStage.rx = 0.38; silStage.ry = 0.6; silStage.render(); }
-      else silStage = new Stage($('#p1-sil'), SOLIDS[sk](), { S: 100, box: 520, boxH: 360, rx: 0.38, ry: 0.6, hue: hOf(sk) });
+      else silStage = new Stage($('#p1-sil'), SOLIDS[sk](), { S: 100, box: 520, boxH: 292, rx: 0.38, ry: 0.6, hue: hOf(sk) });
     }
     function silPick(el, o) {
       if (silLock) return;
@@ -2378,7 +2375,7 @@ function baseIndex(m) {
       out.innerHTML = `呢一面係<b>${FL[f.kind] || '平面'}</b>，印出來係一個<b>${shapeName(f)}</b>。`;
     };
     if (stS) { stS.setModel(m); stS.opt.hue = hOf(key); stS.opt.onFace = onFace; stS.xform = null; stS.rx = 0.3; stS.ry = 0.62; stS.render(); }
-    else { stS = new Stage($('#p2-stamp'), m, { S: 165, box: 520, boxH: 360, rx: 0.3, ry: 0.62, hue: hOf(key), onFace }); }
+    else { stS = new Stage($('#p2-stamp'), m, { S: 165, box: 520, boxH: 292, rx: 0.3, ry: 0.62, hue: hOf(key), onFace }); }
     const pr = $('#p2-stampShape');
     pr.innerHTML = '';
     STAMP.forEach(k => {
@@ -2402,7 +2399,7 @@ function baseIndex(m) {
     const m = tint(groupFaces(SOLIDS[key]()), key);
     const bi = baseIndex(m);
     if (nmS) { nmS.setModel(m); nmS.opt.hue = hOf(key); nmS.xform = null; nmS.rx = 0.3; nmS.ry = 0.6; nmS.render(); }
-    else nmS = new Stage($('#p2-name'), m, { S: 165, box: 520, boxH: 360, rx: 0.3, ry: 0.6, hue: hOf(key) });
+    else nmS = new Stage($('#p2-name'), m, { S: 165, box: 520, boxH: 292, rx: 0.3, ry: 0.6, hue: hOf(key) });
     nmS.markFace(bi, 'base');
     const ans = CNAME[key];
     const others = (curved ? ['角柱', '圓柱', '圓錐', '球'] : NAME_POOL.map(k => CNAME[k])).filter(x => x !== ans);
@@ -2456,7 +2453,7 @@ function baseIndex(m) {
       $('#p2-countout').textContent = '';
     };
     if (ctS) { ctS.setModel(m); ctS.opt.hue = hOf(key); ctS.opt.onFace = onFace; ctS.xform = null; ctS.rx = 0.3; ctS.ry = 0.6; ctS.render(); }
-    else ctS = new Stage($('#p2-count'), m, { S: 165, box: 520, boxH: 360, rx: 0.3, ry: 0.6, hue: hOf(key), onFace });
+    else ctS = new Stage($('#p2-count'), m, { S: 165, box: 520, boxH: 292, rx: 0.3, ry: 0.6, hue: hOf(key), onFace });
     repaint();
     const pr = $('#p2-countShape');
     pr.innerHTML = '';
@@ -2593,7 +2590,7 @@ function baseIndex(m) {
     key = k;
     m = groupFaces(tint(SOLIDS[k](), k));
     if (st) st.destroy();
-    st = new Stage(host, m, { S: 185, box: 520, boxH: 360, rx: 0.3, ry: 0.62, hue: hOf(k), onFace: stamp });
+    st = new Stage(host, m, { S: 185, box: 520, boxH: 292, rx: 0.3, ry: 0.62, hue: hOf(k), onFace: stamp });
     out.className = 'fb'; out.innerHTML = '';
     $$('#p3-stampShape button').forEach(b => b.classList.toggle('on', b.dataset.k === k));
     const f0 = m.faces.findIndex(f => f.kind !== 'curved');
@@ -2791,7 +2788,7 @@ LEVELS.p4 = { init() { initSubtabs('p4'); } };
     sk = k;
     sm = tint(SOLIDS[k](), k);
     if (ss) { ss.setModel(sm); ss.opt.hue = hOf(k); ss.xform = null; ss.rx = .6; ss.ry = .62; }
-    else ss = new Stage(secHost, sm, { S: 175, box: 520, boxH: 360, rx: .6, ry: .62, hue: hOf(k) });
+    else ss = new Stage(secHost, sm, { S: 175, box: 520, boxH: 292, rx: .6, ry: .62, hue: hOf(k) });
     $$('#p5-secShape button').forEach(b => b.classList.toggle('on', b.dataset.k === k));
     secPaint();
   }
@@ -2823,7 +2820,7 @@ LEVELS.p4 = { init() { initSubtabs('p4'); } };
     vefK = k;
     const m = tint(SOLIDS[k](), k);
     if (vefS) { vefS.setModel(m); vefS.opt.hue = hOf(k); vefS.xform = null; vefS.rx = .3; vefS.ry = .62; vefS.render(); }
-    else vefS = new Stage($('#p5-vef'), m, { S: 175, box: 520, boxH: 360, rx: .3, ry: .62, hue: hOf(k) });
+    else vefS = new Stage($('#p5-vef'), m, { S: 175, box: 520, boxH: 292, rx: .3, ry: .62, hue: hOf(k) });
     $$('tr', tbody).forEach(tr => tr.classList.toggle('on', tr.dataset.k === k));
   }
   VEF.forEach(k => {
@@ -3025,7 +3022,7 @@ LEVELS.p4 = { init() { initSubtabs('p4'); } };
     /* 攤平後鏡頭轉正面（rx=ry=0），展開圖才會係紙上面真正的形狀，唔會被斜視壓扁 */
     const rx = .34 + (Math.PI / 2 - .34) * netP, ry = .58 * (1 - netP);
     if (netStage) { netStage.setModel(m); netStage.opt.hue = NET_HUE[sel.g]; netStage.opt.sat = NET_SAT; netStage.opt.noCull = true; netStage.opt.S = SS; netStage.rx = rx; netStage.ry = ry; netStage.render(); }
-    else { host.innerHTML = ''; netStage = new Stage(host, m, { S: SS, box: 520, boxH: 360, rx: rx, ry: ry, hue: NET_HUE[sel.g], sat: NET_SAT, noCull: true }); }
+    else { host.innerHTML = ''; netStage = new Stage(host, m, { S: SS, box: 520, boxH: 292, rx: rx, ry: ry, hue: NET_HUE[sel.g], sat: NET_SAT, noCull: true }); }
     netPos();
   }
   function netStop() { if (netRAF) { cancelAnimationFrame(netRAF); netRAF = null; } netPlayBtn(); }
@@ -3077,7 +3074,7 @@ LEVELS.p4 = { init() { initSubtabs('p4'); } };
 
   /* ---------- ④ 球 ---------- */
   const ballM = tint(SOLIDS.ball(), 'ball');
-  const ballS = new Stage($('#p5-ball'), ballM, { S: 150, box: 520, boxH: 360, rx: .5, ry: .5, hue: HUE.sph });
+  const ballS = new Stage($('#p5-ball'), ballM, { S: 150, box: 520, boxH: 292, rx: .5, ry: .5, hue: HUE.sph });
   function ballPaint() {
     const t = +$('#p5-ballRange').value / 100;
     const bb = bbox(ballM);
@@ -3381,7 +3378,7 @@ LEVELS.p6 = { init() { initSubtabs('p6'); } };
 
   /* ---------- ② 5E1：截面切法 + 歐拉公式 ---------- */
   const cm = tint(SOLIDS.cube(1.15), 'cube');
-  const cS = new Stage($('#x-cut'), cm, { S: 165, box: 520, boxH: 360, rx: .42, ry: .62, hue: hOf('cube') });
+  const cS = new Stage($('#x-cut'), cm, { S: 165, box: 520, boxH: 292, rx: .42, ry: .62, hue: hOf('cube') });
   const PLANES = {
     flat: { n: [0, 1, 0], lb: '平行於底' },
     diag: { n: [.45, .85, .5], lb: '斜切（唔同角度）' },
