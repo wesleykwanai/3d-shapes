@@ -275,6 +275,7 @@ table.count tbody tr.on{background:var(--soft);box-shadow:inset 3px 0 0 var(--ba
 .netbox.on{border-color:var(--base)}
 #p6-beaker svg,#p6-fold svg{max-height:none;width:100%;height:auto}
 #p6-sym .netbox svg{max-height:104px}
+#p6-beaker svg,#p6-tank svg{max-height:300px}
 .netgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:14px;margin:6px 0 12px}
 .netbox{border:2px solid var(--line);border-radius:14px;background:var(--card);padding:8px;cursor:pointer;display:grid;place-items:center;min-height:132px;color:var(--base)}
 .netbox svg{width:100%;height:auto;max-height:112px}
@@ -735,7 +736,7 @@ body.wsmode>header,body.wsmode>main{display:none}
         <div class="panel">
           <div class="ctl"><label>揀立體：</label><div class="pillrow" id="p5-secShape"></div></div>
           <div class="ctl"><label>切刀位置：</label><input type="range" id="p5-secRange" min="4" max="96" value="50" style="flex:1;min-width:120px;accent-color:var(--base)"></div>
-          <div class="ctl"><label>傾斜：</label><input type="range" id="p5-secTilt" min="0" max="60" value="0" style="flex:1;min-width:120px;accent-color:var(--pyr)"><span class="muted" id="p5-secTiltV" style="min-width:40px;text-align:right">0°</span></div>
+          <div class="ctl"><label>傾斜：</label><input type="range" id="p5-secTilt" min="0" max="90" value="0" style="flex:1;min-width:120px;accent-color:var(--pyr)"><span class="muted" id="p5-secTiltV" style="min-width:40px;text-align:right">0°</span></div>
           <div class="ctl"><label>斜切方向：</label><div class="pillrow" id="p5-secDir"></div></div>
           <div class="paperbox" id="p5-secPaper"><span class="ph">截面的真形</span></div>
           <div id="p5-secout" class="fb"></div>
@@ -893,8 +894,34 @@ body.wsmode>header,body.wsmode>main{display:none}
 
   <div class="sub">
     <div class="card">
-      <h2>排水法　<span class="tag">揀錯物件會出事</span></h2>
-      <p class="hint">量杯原有 <b>300 mL</b> 水，容量 <b>500 mL</b>。把物件完全浸入水中，水位會上升；上升了多少，物件的體積就是多少。試試四個物件。</p>
+      <h2>排水法的六大型　<span class="tag">同一條式，六種問法</span></h2>
+      <p class="hint">六款題目其實只用<b>同一條式</b>：<b>物件的體積 = 容器的底面積 × 水位上升的高度</b>。分別只在於「邊個數字未知」。撳一款，睇清楚條式點樣變。</p>
+      <div class="pillrow" id="p6-types"></div>
+      <div class="row" style="margin-top:10px">
+        <div class="stagewrap" style="max-width:300px"><div class="netbox bigbox" id="p6-tank" style="cursor:default;min-height:300px;padding:0"></div></div>
+        <div class="panel">
+          <div id="p6-typeq" class="fb show"></div>
+          <ol id="p6-typesteps" style="margin:8px 0 0;padding-left:22px;font-size:14px;line-height:1.85"></ol>
+          <div id="p6-typewhy" class="chant" style="text-align:left;margin-top:10px"></div>
+        </div>
+      </div>
+      <details class="teacher"><summary>五個最常見的錯法（逐個對照）</summary><div class="body">
+        <div class="tablewrap" style="max-height:none"><table class="count">
+          <tr><th>錯法</th><th>為什麼錯</th><th>正確</th></tr>
+          <tr><td>把最後的讀數當體積</td><td>300 → 420，答「420 cm³」</td><td>要計<b>上升了多少</b>：420 − 300</td></tr>
+          <tr><td>物件未完全浸沒</td><td>木塊浮起，只排走一部分水</td><td>必須<b>完全被水覆蓋</b>；實測時可用細石壓住</td></tr>
+          <tr><td>以為一定會溢出</td><td>水面離杯口還有空間</td><td>未滿水只會<b>升高</b>，不會溢出</td></tr>
+          <tr><td>把「容量」當「體積」</td><td>500 mL 是杯的容量</td><td>容量與物件體積無關，要用水位變化算</td></tr>
+          <tr><td>單位寫錯</td><td>1 cm³ = 1 mL，但寫成 1 cm³ = 1 L</td><td>液體用 mL／L，固體用 cm³／m³</td></tr>
+        </table></div>
+      </div></details>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="card">
+      <h2>三種錯例　<span class="tag">用排水法以前，先問：可以浸嗎？</span></h2>
+      <p class="hint">量杯原有 <b>300 mL</b> 水，容量 <b>500 mL</b>。把物件完全浸入水中，水位會上升；上升了多少，物件的體積就是多少。<b>但唔係所有物件都做得</b>——試試四個物件。</p>
       <div class="row">
         <div class="stagewrap" style="max-width:300px"><div class="netbox bigbox" id="p6-beaker" style="cursor:default;min-height:300px;padding:0"></div></div>
         <div class="panel">
@@ -2846,7 +2873,9 @@ LEVELS.p4 = { init() { initSubtabs('p4'); } };
     /* 把水平法向 [0,1,0] 繞水平軸轉 deg：n = (−az·sin, cos, ax·sin) */
     const a = deg * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a), ax = SECDIR[secDirK][1];
     const n = [-ax[2] * sa, ca, ax[0] * sa];
-    const poly = simplifyRing(sectionPolygon(sm, n, ca * hgt));
+    /* 斜切時平面仍然跟住高度滑動（垂直時退化為距中心的偏移，不會失效） */
+    const hc = bb.lo[1] + bb.h[1] / 2, dPlane = ca * hgt + (1 - ca) * (hgt - hc);
+    const poly = simplifyRing(sectionPolygon(sm, n, dPlane));
     const R = Math.max(bb.h[0], bb.h[1], bb.h[2]) * .62 + .18;
     let u = [-n[1], n[0], 0];
     const ul = Math.hypot(u[0], u[1]) || 1; u = [u[0] / ul, u[1] / ul, 0];
@@ -3292,7 +3321,8 @@ LEVELS.p4 = { init() { initSubtabs('p4'); } };
     $('#p5-ballTiltV').textContent = deg + '°';
     const a = deg * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a), ax = BDIR[ballDirK][1];
     const n = [-ax[2] * sa, ca, ax[0] * sa];
-    const poly = sectionPolygon(ballM, n, ca * hgt);
+    const hc = bb.lo[1] + bb.h[1] / 2, dPlane = ca * hgt + (1 - ca) * (hgt - hc);
+    const poly = sectionPolygon(ballM, n, dPlane);
     const R = Math.max(bb.h[0], bb.h[1], bb.h[2]) * .62 + .18;
     let u = [-n[1], n[0], 0];
     const ul = Math.hypot(u[0], u[1]) || 1; u = [u[0] / ul, u[1] / ul, 0];
@@ -3437,6 +3467,86 @@ LEVELS.p5 = { init() { initSubtabs('p5'); } };
       '<text x="' + (BX - 6) + '" y="' + (BY + BH + 22) + '" font-size="10" fill="currentColor" opacity=".6">量杯 500 mL</text>' +
       '</svg>';
   }
+
+  /* ---------- ② 排水法：六大型 ---------- */
+  const TCAP = 12, TAREA = 40;
+  const WT = [
+    { k:'v', n:'① 求體積（完全浸沒）', s:6, e:9, obj:'sink',
+      q:'水缸底面積 <b>40 cm²</b>，水深 <b>6 cm</b>。把石頭<b>完全浸入</b>水中，水深升到 <b>9 cm</b>。石頭的體積是多少？',
+      st:['水位上升了多少？　9 − 6 = <b>3 cm</b>','上升的水佔幾多空間？　底面積 × 上升高度 = 40 × 3','這塊空間＝石頭佔的空間'],
+      a:'石頭體積 = 40 × 3 = <b>120 cm³</b>',
+      w:'石頭沉在水中，搶走了原本屬於水的空間，水被逼上來。升上來那一段水的體積，就等於石頭的體積。' },
+    { k:'part', n:'② 部分浸沒（露出水面）', s:6, e:8, obj:'float',
+      q:'水缸底面積 <b>40 cm²</b>，水深 <b>6 cm</b>。把木塊放入水，木塊有<b>一半露出水面</b>，水深只升到 <b>8 cm</b>。木塊的體積是多少？',
+      st:['水位只升了　8 − 6 = <b>2 cm</b>','浸水那部分　40 × 2 = <b>80 cm³</b>','露出水面的部分<b>沒有排水</b>，量不到'],
+      a:'只求得出浸水部分 <b>80 cm³</b>　→　木塊整個體積 <b>大於</b> 80 cm³，<b>求不到</b>',
+      w:'排水法只量得到「浸在水中的部分」。所以課程原文指定：物件<b>必須被水完全覆蓋</b>。' },
+    { k:'a', n:'③ 求底面積', s:6, e:9, obj:'sink',
+      q:'把體積 <b>120 cm³</b> 的鐵塊完全浸入水缸，水深由 <b>6 cm</b> 升到 <b>9 cm</b>。水缸的底面積是多少？',
+      st:['上升高度　9 − 6 = <b>3 cm</b>','體積 = 底面積 × 上升高度　→　底面積 = 體積 ÷ 上升高度','＝ 120 ÷ 3'],
+      a:'底面積 = 120 ÷ 3 = <b>40 cm²</b>',
+      w:'同一條式，只係未知數搬了位。關鍵是先用兩次讀數求出上升高度。' },
+    { k:'h', n:'④ 求上升高度', s:6, e:9, obj:'sink',
+      q:'水缸底面積 <b>40 cm²</b>，水深 <b>6 cm</b>。放入體積 <b>120 cm³</b> 的石頭（完全浸沒），水深會升到多少？',
+      st:['上升高度 = 體積 ÷ 底面積 = 120 ÷ 40 = <b>3 cm</b>','原本水深 6 cm','新水深 = 6 + 3'],
+      a:'水深升到 6 + 3 = <b>9 cm</b>',
+      w:'問「升到幾多」要加原本水深；問「升了幾多」就係上升高度本身。呢兩個問法最多人搞亂。' },
+    { k:'down', n:'⑤ 取出（水位下降）', s:6, e:9, obj:'sink', down:1,
+      q:'水深 <b>9 cm</b>，把石頭由水中<b>取出</b>，水深降回 <b>6 cm</b>。石頭的體積是多少？',
+      st:['水位下降了　9 − 6 = <b>3 cm</b>','下降的水空間　40 × 3','這塊空間原本被石頭佔住'],
+      a:'石頭體積 = 40 × 3 = <b>120 cm³</b>',
+      w:'放入就升、取出就降，同一個道理。題目講「下降」時，一樣係計高度差。' },
+    { k:'over', n:'⑥ 溢出', s:12, e:12, obj:'over',
+      q:'水缸<b>裝滿水</b>（水深 12 cm，容量 480 mL）。放入體積 <b>120 cm³</b> 的石頭，完全浸沒，水沒有濺出。會溢出多少水？',
+      st:['水缸本來已滿，<b>沒有空間</b>容納石頭','石頭佔的空間只能把同等體積的水推出去','溢出量 = 石頭的體積'],
+      a:'溢出 <b>120 cm³</b>（＝ 120 mL）',
+      w:'只在「本來滿水」時成立。如果水面未到頂，水只會升高，不會溢出。' }
+  ];
+  let wtK = 'v';
+  function tankSVG(t) {
+    const BX = 34, BW = 152, BY = 30, BH = 240, cx = BX + BW / 2;
+    const Y = cm => BY + BH - cm / TCAP * BH;
+    const wy = Y(t.e), ws = Y(t.s);
+    let ticks = '', obj = '';
+    for (let c = 0; c <= TCAP; c += 2) {
+      const y = Y(c);
+      ticks += '<line x1="' + (BX + BW) + '" y1="' + y + '" x2="' + (BX + BW + 7) + '" y2="' + y + '" stroke="currentColor" stroke-width="1.2" opacity=".5"/>' +
+        '<text x="' + (BX + BW + 10) + '" y="' + (y + 3.5) + '" font-size="9" fill="currentColor" opacity=".55">' + c + '</text>';
+    }
+    if (t.obj === 'sink') obj = '<path d="M' + (cx - 26) + ' ' + (BY + BH - 14) + 'l12 -22 14 7 10 -12 16 27Z" fill="#9aa4ad" fill-opacity=".9" stroke="#5f6a73" stroke-width="2"/>';
+    if (t.obj === 'float') obj = '<rect x="' + (cx - 32) + '" y="' + (wy - 4) + '" width="64" height="44" rx="4" fill="#d7b98a" stroke="#a98a5c" stroke-width="2"/>' +
+      '<line x1="' + (cx - 32) + '" y1="' + (wy + 8) + '" x2="' + (cx + 32) + '" y2="' + (wy + 8) + '" stroke="#4a7fa8" stroke-width="2" stroke-dasharray="5 4"/>';
+    if (t.obj === 'over') obj = '<path d="M' + (BX + BW + 3) + ' ' + (BY + 6) + 'q11 15 0 24q-11 -9 0 -24" fill="#7d9fc0" opacity=".85"/>' +
+      '<path d="M' + (BX + BW + 3) + ' ' + (BY + 34) + 'q9 13 0 20q-9 -7 0 -20" fill="#7d9fc0" opacity=".6"/>' +
+      '<path d="M' + (cx - 26) + ' ' + (BY + BH - 16) + 'l12 -22 14 7 10 -12 16 27Z" fill="#9aa4ad" fill-opacity=".9" stroke="#5f6a73" stroke-width="2"/>';
+    const startLine = t.obj === 'over' ? '' :
+      '<line x1="' + (BX + 4) + '" y1="' + ws + '" x2="' + (BX + BW - 4) + '" y2="' + ws + '" stroke="#b0654f" stroke-width="1.8" stroke-dasharray="6 4"/>' +
+      '<text x="' + (BX + 6) + '" y="' + (ws - 6) + '" font-size="10" font-weight="700" fill="#b0654f">原本 ' + t.s + ' cm</text>';
+    return '<svg viewBox="0 0 220 300" role="img" aria-label="水缸">' +
+      '<rect x="' + BX + '" y="' + BY + '" width="' + BW + '" height="' + BH + '" rx="8" fill="currentColor" fill-opacity=".03" stroke="currentColor" stroke-width="2.6"/>' +
+      '<rect x="' + (BX + 4) + '" y="' + wy + '" width="' + (BW - 8) + '" height="' + Math.max(0, BY + BH - wy - 2) + '" rx="4" fill="#7d9fc0" fill-opacity=".5" style="transition:y .7s ease,height .7s ease"/>' +
+      '<line x1="' + (BX + 4) + '" y1="' + wy + '" x2="' + (BX + BW - 4) + '" y2="' + wy + '" stroke="#4a7fa8" stroke-width="2"/>' +
+      obj + ticks + startLine +
+      '<text x="' + (BX + BW - 8) + '" y="' + (wy - 8) + '" text-anchor="end" font-size="12" font-weight="700" fill="#3f6f93">' + t.e + ' cm</text>' +
+      '<text x="' + (BX - 8) + '" y="' + (BY + BH + 24) + '" font-size="10" fill="currentColor" opacity=".6">底面積 40 cm²</text>' +
+      '</svg>';
+  }
+  function typePaint() {
+    const t = WT.find(x => x.k === wtK);
+    $('#p6-tank').innerHTML = tankSVG(t);
+    $('#p6-typeq').innerHTML = t.q;
+    $('#p6-typesteps').innerHTML = t.st.map(x => '<li>' + x + '</li>').join('') +
+      '<li style="list-style:none;margin-left:-16px;margin-top:6px;font-weight:700;color:var(--acc)">' + t.a + '</li>';
+    $('#p6-typewhy').innerHTML = '💡 ' + t.w;
+    $$('#p6-types button').forEach(b => b.classList.toggle('on', b.dataset.k === wtK));
+  }
+  $('#p6-types').innerHTML = WT.map(t => '<button type="button" data-k="' + t.k + '">' + t.n + '</button>').join('');
+  $('#p6-types').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    wtK = b.dataset.k; typePaint();
+  });
+  typePaint();
+
   let objK = 'stone';
   function objPaint() {
     const o = OBJ.find(x => x.k === objK);
@@ -3523,6 +3633,16 @@ LEVELS.p5 = { init() { initSubtabs('p5'); } };
       why: '體積 = 終刻度 − 初刻度 = 420 − 300 = 120 cm³。' }),
     () => ({ q: '以下哪一件物件<b>不適宜</b>用排水法求體積？', options: shuffled(['會浮在水面的木塊', '會沉的小石子', '金屬鎖匙', '玻璃彈珠']), answer: '會浮在水面的木塊',
       why: '排水法不適用於會浮於水上或會溶於水中的物件。' }),
+    () => ({ q: '水缸底面積 45 cm²，放入鐵塊後水位上升 4 cm。鐵塊的體積是多少 cm³？', answer: '180',
+      why: '體積 = 底面積 × 上升高度 = 45 × 4 = 180 cm³。' }),
+    () => ({ q: '體積 240 cm³ 的石頭完全浸入水中，水位上升 6 cm。水缸的底面積是多少 cm²？', answer: '40',
+      why: '底面積 = 體積 ÷ 上升高度 = 240 ÷ 6 = 40 cm²。' }),
+    () => ({ q: '水缸底面積 50 cm²，水深 8 cm。放入體積 250 cm³ 的石頭（完全浸沒），水深會升到多少 cm？', answer: '13',
+      why: '上升 250 ÷ 50 = 5 cm，新水深 8 + 5 = 13 cm。' }),
+    () => ({ q: '水缸裝滿水，放入體積 90 cm³ 的石頭（完全浸沒，水沒濺出），會溢出多少 cm³ 水？', answer: '90',
+      why: '本來滿水，石頭佔的空間把同體積的水推出去：溢出量 = 石頭體積。' }),
+    () => ({ q: '把石頭由水中取出，水位下降了 5 cm，水缸底面積 30 cm²。石頭的體積是多少 cm³？', answer: '150',
+      why: '下降的水的體積 = 石頭體積 = 30 × 5 = 150 cm³。' }),
     () => ({ q: '正方形有幾條對稱軸？', options: shuffled(['4', '2', '1', '8']), answer: '4',
       why: '兩條中線 + 兩條對角線，共 4 條。' }),
     () => ({ q: '哪一個圖形有無限多條對稱軸？', options: shuffled(['圓', '正方形', '等邊三角形', '菱形']), answer: '圓',
