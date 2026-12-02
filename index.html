@@ -225,6 +225,19 @@ td.num{font-family:var(--num);font-variant-numeric:tabular-nums}
 @media (max-width:640px){#p1-gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .gcell b{display:block;font-family:var(--display);font-size:19px;margin-top:4px}
 .gcell small{display:block;color:var(--ink2);font-size:13.5px;line-height:1.45;padding:0 6px}
+.gcell.click{cursor:pointer;transition:transform .12s,box-shadow .12s}
+.gcell.click:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.10)}
+.gcell.click:active{transform:scale(.985)}
+.gcell .zoom{display:block;margin-top:5px;font-size:12.5px;font-weight:700;color:var(--accent)}
+.modal{position:fixed;inset:0;z-index:140;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(14,24,32,.58);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.modal[hidden]{display:none}
+.mbox{position:relative;background:var(--card);border-radius:22px;padding:16px 16px 12px;width:min(620px,96vw);max-height:96vh;overflow:auto;box-shadow:0 24px 70px rgba(0,0,0,.38)}
+.mbox .stage{width:100%;max-width:none}
+.mx{position:absolute;top:8px;right:8px;width:46px;height:46px;border:0;border-radius:50%;background:var(--line2);color:var(--ink);font-size:19px;font-weight:700;line-height:1;cursor:pointer;z-index:2}
+.mx:active{transform:scale(.94)}
+.mname{font-family:var(--display);font-size:23px;text-align:center;margin-top:2px}
+.mtip{text-align:center;font-size:13.5px;color:var(--ink2);margin:2px 0 10px}
+@media print{.modal{display:none!important}}
 .objrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:11px 0;border-bottom:1px solid var(--line)}
 .objrow:last-child{border-bottom:0}
 .objname{flex:0 0 100%;font-size:16px}
@@ -1946,11 +1959,60 @@ LEVELS.p1 = {
     const gal = $('#p1-gal');
     gal.innerHTML = '';
     GAL.forEach(([k, nm, h, say], i) => {
-      const cell = mk('div', 'gcell'), host = mk('div', 'stage');
-      cell.append(host, mk('b', '', nm), mk('small', '', say));
+      const cell = mk('div', 'gcell click'), host = mk('div', 'stage');
+      cell.append(host, mk('b', '', nm), mk('small', '', say), mk('span', 'zoom', '按一下放大玩'));
+      cell.tabIndex = 0;
+      cell.setAttribute('role', 'button');
+      cell.setAttribute('aria-label', nm + '\uFF1A\u653E\u5927\u77BA');
+      cell.onclick = () => openM3D(nm);
+      cell.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openM3D(nm); } };
       gal.append(cell);
       new Stage(host, SOLIDS[k](), { hue: h, spin: true, spinSpeed: 0.0038 + i * 0.0006, S: 122, box: 300 });
     });
+
+    /* 點擊放大：小一學生可以把立體上下左右反轉，慢慢睇、慢慢玩 */
+    const M3D = {}; GAL.forEach(it => { M3D[it[1]] = { k: it[0], h: it[2] }; });
+    let m3dWin = null, m3dSt = null, m3dSpin = true;
+    const m3dBuild = () => {
+      if (m3dWin) return m3dWin;
+      const box = mk('div', 'modal'), mb = mk('div', 'mbox');
+      const x = mk('button', 'mx', '\u2715'), host = mk('div', 'stage'), nm = mk('div', 'mname');
+      const tip = mk('div', 'mtip', '\u7528\u624B\u6307\u6309\u4F4F\u7ACB\u9AD4\u62D6\uFF1A\u5DE6\u53F3\u8F49\u3001\u4E0A\u4E0B\u53CD\uFF0C\u9023\u5E95\u9762\u90FD\u77BA\u5F97\u5230\u3002');
+      const row = mk('div', 'pillrow'); row.style.justifyContent = 'center';
+      const bs = mk('button', 'pill', '\u23F8 \u505C\u8F49'), br = mk('button', 'pill', '\u21BA \u9084\u539F\u89D2\u5EA6'), bc = mk('button', 'pill', '\u2715 \u95DC\u9589');
+      [x, bs, br, bc].forEach(b => { b.type = 'button'; });
+      row.append(bs, br, bc);
+      mb.append(x, host, nm, tip, row); box.append(mb); document.body.append(box);
+      box.hidden = true;
+      const close = () => {
+        box.hidden = true; document.body.style.overflow = '';
+        if (m3dSt) { m3dSt.destroy(); m3dSt = null; }
+        host.innerHTML = '';
+      };
+      x.onclick = close; bc.onclick = close;
+      box.onclick = e => { if (e.target === box) close(); };
+      addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) close(); });
+      bs.onclick = () => {
+        m3dSpin = !m3dSpin;
+        if (m3dSt) m3dSt.setSpin(m3dSpin);
+        bs.textContent = m3dSpin ? '\u23F8 \u505C\u8F49' : '\u25B6 \u81EA\u52D5\u8F49';
+      };
+      br.onclick = () => { if (m3dSt) m3dSt.resetView(); };
+      box._host = host; box._nm = nm; box._bs = bs;
+      m3dWin = box;
+      return box;
+    };
+    function openM3D(name) {
+      const it = M3D[name]; if (!it) return;
+      const box = m3dBuild();
+      if (m3dSt) { m3dSt.destroy(); m3dSt = null; }
+      box._host.innerHTML = '';
+      box._nm.textContent = name;
+      box._bs.textContent = m3dSpin ? '\u23F8 \u505C\u8F49' : '\u25B6 \u81EA\u52D5\u8F49';
+      box.hidden = false;
+      document.body.style.overflow = 'hidden';
+      m3dSt = new Stage(box._host, SOLIDS[it.k](), { hue: it.h, spin: m3dSpin, spinSpeed: 0.005, box: 460, boxH: 380 });
+    }
 
     /* ---------- ① 日常物件大搜查 ---------- */
     const OBJ = [
