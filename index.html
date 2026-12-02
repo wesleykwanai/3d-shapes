@@ -2935,7 +2935,7 @@ LEVELS.p4 = { init() { initSubtabs('p4'); } };
       const t = 2 * Math.PI * k / n;
       verts.push([cx + r * Math.cos(t), 0, r * Math.sin(t)]);
     }
-    faces.push({ v: Array.from({ length: n }, (_, k) => b0 + k), kind: 'base', hue: 196, bias: 1e3 });
+    faces.push({ v: Array.from({ length: n }, (_, k) => b0 + k), kind: 'base', hue: 196, bias: -1e3 });
     return { verts, faces, info: {} };
   }
   const FOLDABLE = {
@@ -3048,6 +3048,8 @@ LEVELS.p4 = { init() { initSubtabs('p4'); } };
     /* tint() 會把每塊面都寫成同一色，所以用生成圖樣時帶落來的 hue（曲面／底面）覆寫返；
        其餘立體（正方體、長方體、角柱、角錐）就每塊面一個顏色。 */
     m.faces.forEach((f, i) => { if (sel.g === 'cone') { if (f.kind !== 'base') f.hue = netHue(i); } else f.hue = (src[i] && src[i].hue != null) ? src[i].hue : netHue(i); if (src[i] && src[i].late) f.bias = -1e3; });
+    /* 圓錐底圓要全程畫在最上層，否則張開時會被扇形遮住 */
+    if (sel.g === 'cone') { m.faces.forEach(f => { if (f.kind === 'base') f.bias = -1e3; }); }   /* -1e3 = 最先畫 = 永遠在扇形後面 */
     const bb2 = bbox(m), ext = Math.max(bb2.h[0], bb2.h[2], bb2.h[1], .3);
     const SS = Math.min(180, 230 / ext);
     /* 攤平後鏡頭轉正面（rx=ry=0），展開圖才會係紙上面真正的形狀，唔會被斜視壓扁 */
