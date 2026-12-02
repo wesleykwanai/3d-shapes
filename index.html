@@ -119,7 +119,7 @@ header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 8
 .hint{color:var(--ink2);font-size:15.5px;margin:0 0 14px}
 .row{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
 .col{flex:1 1 260px;min-width:0}
-.stage{width:100%;margin:0 auto}
+.stage{width:80%;margin:0 auto}
 .stage svg{display:block;width:100%;height:auto;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
 .stage svg:active{cursor:grabbing}
 .stagewrap{flex:1 1 100%;width:100%;min-width:0}
@@ -1388,7 +1388,7 @@ class Stage {
         stroke = shadeHex(hiColor(this.highlightColor || 'base'), -26);
         sw = 2.6;
       } else {
-        fill = hsl(fh, o.sat, clamp(74 / shade, 30, 88));
+        fill = hsl(fh, o.sat, clamp(64 / shade, 26, 80));
         /* 曲面不描邊，靠明暗連成平滑曲面 */
         stroke = it.f.kind === 'curved' ? fill : hsl(fh, o.sat, clamp(40 / shade, 18, 55));
       }
@@ -2907,6 +2907,37 @@ LEVELS.p4 = { init() { initSubtabs('p4'); } };
     faces.push({ kind: 'base', hue: 196, poly, chain: faces[m].chain.concat([hg]), late: true });
     return faces;
   }
+  /* 圓錐的「扇形 → 錐面」變形：直接用解析座標插值。
+     為甚麼不用鉸鏈鏈（foldNet）：圓錐的鉸鏈全部穿過錐頂、方向各不相同，
+     逐層累積旋轉會捲成螺旋而不是錐面。這裡對每個頂點做「攤平座標 ↔ 錐面座標」直線插值，
+     p=0 與 p=1 兩端都是精確的，中途平滑變形。 */
+  function coneMorph(p) {
+    const r = 1, h = 1.6, n = 36;
+    const L = Math.hypot(r, h), th = 2 * Math.PI * r / L;   /* 斜高、扇形角 */
+    const s = clamp(p, 0, 1), verts = [], faces = [];
+    const Pnet = (psi, u) => [u * L * Math.cos(psi - th / 2), 0, u * L * Math.sin(psi - th / 2)];
+    const Pcon = (psi, u) => { const a = 2 * Math.PI * psi / th; return [u * r * Math.cos(a), h * (1 - u), u * r * Math.sin(a)]; };
+    const mix = (a, b) => [a[0] + (b[0] - a[0]) * s, a[1] + (b[1] - a[1]) * s, a[2] + (b[2] - a[2]) * s];
+    for (let i = 0; i < n; i++) {
+      const a0 = i * th / n, a1 = (i + 1) * th / n;
+      const base = verts.length;
+      verts.push(mix(Pcon(a0, 0), Pnet(a0, 0)), mix(Pcon(a0, 1), Pnet(a0, 1)), mix(Pcon(a1, 1), Pnet(a1, 1)));
+      faces.push({ v: [base, base + 1, base + 2], kind: 'curved', hue: NET_HUES[i % NET_HUES.length] });
+    }
+    /* 底面圓：0 = 贴在錐體底部，1 = 扇形下方的正面圖 */
+    const sd = clamp((s - 0.7) / 0.3, 0, 1);
+    const m = Math.floor(n / 2), psiM = (m + 0.5) * th / n;
+    const cx = (L + r) * Math.cos(psiM - th / 2), cz = (L + r) * Math.sin(psiM - th / 2);
+    const b0 = verts.length;
+    for (let k = 0; k < n; k++) {
+      const t = 2 * Math.PI * k / n;
+      const bx = r * Math.cos(t), bz = r * Math.sin(t);
+      const ax = cx + r * Math.cos(t), az = cz + r * Math.sin(t);
+      verts.push([bx + (ax - bx) * sd, 0, bz + (az - bz) * sd]);
+    }
+    faces.push({ v: Array.from({ length: n }, (_, k) => b0 + k), kind: 'base', hue: 196 });
+    return { verts, faces, info: {} };
+  }
   const FOLDABLE = {
     cube: POLY6.map(c => netFromCells(c)),
     cuboid: POLY6.map(c => rectNet(c, CUB_D)),
@@ -2956,7 +2987,7 @@ LEVELS.p4 = { init() { initSubtabs('p4'); } };
     const xs = all.map(p => p[0]), ys = all.map(p => p[1]);
     const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
     const w = Math.max(x1 - x0, .01), h = Math.max(y1 - y0, .01), U = 100 / Math.max(w, h);
-    const d = faces.map((f, i) => { const h = f.hue != null ? f.hue : netHue(i); return '<path class="nf" style="fill:hsl(' + h + ',' + NET_SAT + '%,74%);fill-opacity:.92;stroke:hsl(' + h + ',' + NET_SAT + '%,42%)" d="' + 'M' + f.poly.map(p => ((p[0] - x0) * U).toFixed(1) + ' ' + ((y1 - p[1]) * U).toFixed(1)).join('L') + 'Z' + '" />'; }).join('');
+    const d = faces.map((f, i) => { const h = f.hue != null ? f.hue : netHue(i); return '<path class="nf" style="fill:hsl(' + h + ',' + NET_SAT + '%,66%);fill-opacity:1;stroke:hsl(' + h + ',' + NET_SAT + '%,42%)" d="' + 'M' + f.poly.map(p => ((p[0] - x0) * U).toFixed(1) + ' ' + ((y1 - p[1]) * U).toFixed(1)).join('L') + 'Z' + '" />'; }).join('');
     return '<svg viewBox="-4 -4 ' + (w * U + 8).toFixed(1) + ' ' + (h * U + 8).toFixed(1) + '" aria-hidden="true">' + d + '</svg>';
   }
   /* 每塊面一個顏色：摺起之後，學生可以追蹤「這塊面去了邊個位置」 */
@@ -3008,7 +3039,7 @@ LEVELS.p4 = { init() { initSubtabs('p4'); } };
     host.style.color = '';
     $('#p5-netRange').value = Math.round(netP * 100);
     $('#p5-netVal').textContent = Math.round(netP * 100) + '%';
-    const m = foldNet(src, null, netP);
+    const m = (sel.g === 'cone') ? coneMorph(netP) : foldNet(src, null, netP);
     const c = [0, 0, 0];
     m.verts.forEach(v => { c[0] += v[0]; c[1] += v[1]; c[2] += v[2]; });
     c.forEach((_, i) => c[i] /= m.verts.length);
@@ -3016,12 +3047,16 @@ LEVELS.p4 = { init() { initSubtabs('p4'); } };
     tint(m, sel.g === 'cuboid' ? 'cuboid' : 'cube');
     /* tint() 會把每塊面都寫成同一色，所以用生成圖樣時帶落來的 hue（曲面／底面）覆寫返；
        其餘立體（正方體、長方體、角柱、角錐）就每塊面一個顏色。 */
-    m.faces.forEach((f, i) => { f.hue = (src[i] && src[i].hue != null) ? src[i].hue : netHue(i); if (src[i] && src[i].late) f.bias = -1e3; });
+    m.faces.forEach((f, i) => { if (sel.g === 'cone') { if (f.kind !== 'base') f.hue = netHue(i); } else f.hue = (src[i] && src[i].hue != null) ? src[i].hue : netHue(i); if (src[i] && src[i].late) f.bias = -1e3; });
     const bb2 = bbox(m), ext = Math.max(bb2.h[0], bb2.h[2], bb2.h[1], .3);
     const SS = Math.min(180, 230 / ext);
     /* 攤平後鏡頭轉正面（rx=ry=0），展開圖才會係紙上面真正的形狀，唔會被斜視壓扁 */
-    const rx = .34 + (Math.PI / 2 - .34) * netP, ry = .58 * (1 - netP);
-    if (netStage) { netStage.setModel(m); netStage.opt.hue = NET_HUE[sel.g]; netStage.opt.sat = NET_SAT; netStage.opt.noCull = true; netStage.opt.S = SS; netStage.rx = rx; netStage.ry = ry; netStage.render(); }
+    const rx0 = (sel.g === 'cone' || sel.g === 'cyl') ? .30 : .34;
+    /* 相機：中途保持低角度（睇得出立體），到最後 40% 才升到正上方，令展開圖不變形 */
+    const e = netP <= .6 ? 0 : (netP - .6) / .4;
+    const ee = e * e * (3 - 2 * e);
+    const rx = rx0 + (Math.PI / 2 - rx0) * ee, ry = .58 * (1 - netP);
+    if (netStage) { netStage.setModel(m); netStage.opt.hue = NET_HUE[sel.g]; netStage.opt.sat = NET_SAT; netStage.opt.noCull = netP > .55; netStage.opt.S = SS; netStage.rx = rx; netStage.ry = ry; netStage.render(); }
     else { host.innerHTML = ''; netStage = new Stage(host, m, { S: SS, box: 520, boxH: 292, rx: rx, ry: ry, hue: NET_HUE[sel.g], sat: NET_SAT, noCull: true }); }
     netPos();
   }
