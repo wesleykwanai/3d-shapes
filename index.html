@@ -813,11 +813,13 @@ body.wsmode>header,body.wsmode>main{display:none}
   <div class="sub">
     <div class="card">
       <h2>球的基本性質　<span class="tag">切一刀，永遠是圓</span></h2>
-      <p class="hint">課程用<b>圓的概念</b>帶出球：球上<b>所有點跟球心的距離相同</b>；球的<b>所有截面都是圓</b>。</p>
+      <p class="hint">課程用<b>圓的概念</b>帶出球：球上<b>所有點跟球心的距離相同</b>；球的<b>所有截面都是圓</b>。左右拉<b>切刀位置</b>、再拉<b>傾斜</b>改斜切角度——<b>無論點切，截面都係圓</b>。</p>
       <div class="row">
         <div class="stagewrap"><div class="stage" id="p5-ball"></div></div>
         <div class="panel">
           <div class="ctl"><label>切刀位置：</label><input type="range" id="p5-ballRange" min="8" max="92" value="50" style="flex:1;min-width:120px;accent-color:var(--base)"></div>
+          <div class="ctl"><label>傾斜：</label><input type="range" id="p5-ballTilt" min="0" max="90" value="0" style="flex:1;min-width:120px;accent-color:var(--pyr)"><span class="muted" id="p5-ballTiltV" style="min-width:40px;text-align:right">0°</span></div>
+          <div class="ctl"><label>斜切方向：</label><div class="pillrow" id="p5-ballDir"></div></div>
           <div class="paperbox" id="p5-ballPaper"><span class="ph">截面的真形</span></div>
           <div id="p5-ballout" class="fb show">無論切在哪個位置，截面都是<b>圓</b>。</div>
         </div>
@@ -3280,22 +3282,47 @@ LEVELS.p4 = { init() { initSubtabs('p4'); } };
   /* ---------- ④ 球 ---------- */
   const ballM = tint(SOLIDS.ball(), 'ball');
   const ballS = new Stage($('#p5-ball'), ballM, { S: 150, box: 520, boxH: 292, rx: .5, ry: .5, hue: HUE.sph });
+  const BDIR = [['前後', [0, 0, 1]], ['左右', [1, 0, 0]], ['斜向', [Math.SQRT1_2, 0, Math.SQRT1_2]]];
+  let ballDirK = 0;
   function ballPaint() {
     const t = +$('#p5-ballRange').value / 100;
     const bb = bbox(ballM);
-    const d = bb.lo[1] + bb.h[1] * t;
-    const poly = sectionPolygon(ballM, [0, 1, 0], d);
+    const hgt = bb.lo[1] + bb.h[1] * t;
+    const deg = +$('#p5-ballTilt').value, tan = deg >= 3;
+    $('#p5-ballTiltV').textContent = deg + '°';
+    const a = deg * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a), ax = BDIR[ballDirK][1];
+    const n = [-ax[2] * sa, ca, ax[0] * sa];
+    const poly = sectionPolygon(ballM, n, ca * hgt);
+    const R = Math.max(bb.h[0], bb.h[1], bb.h[2]) * .62 + .18;
+    let u = [-n[1], n[0], 0];
+    const ul = Math.hypot(u[0], u[1]) || 1; u = [u[0] / ul, u[1] / ul, 0];
+    const v = [n[1] * u[2] - n[2] * u[1], n[2] * u[0] - n[0] * u[2], n[0] * u[1] - n[1] * u[0]];
+    const cor = (su, sv) => [su * u[0] * R + sv * v[0] * R, hgt + su * u[1] * R + sv * v[1] * R, su * u[2] * R + sv * v[2] * R];
     ballS.overlay = g => {
-      drawPoly(g, ballS, [[.95, d, .95], [-.95, d, .95], [-.95, d, -.95], [.95, d, -.95]], { dash: '6 6', w: 1.6 });
+      drawPoly(g, ballS, [cor(1, 1), cor(-1, 1), cor(-1, -1), cor(1, -1)], { dash: '6 6', w: 1.6 });
       if (poly.length >= 3) drawPoly(g, ballS, poly, { fill: 'currentColor', fillOpacity: .5, w: 3.5 });
     };
     ballS.render();
     $('#p5-ballPaper').innerHTML = poly.length >= 3
-      ? '<div class="stampface">' + polySVG2(fit2(flattenSection(poly, [0, 1, 0]))) + '</div><div class="stampcap">截面：圓形</div>'
+      ? '<div class="stampface">' + polySVG2(fit2(flattenSection(poly, n))) + '</div><div class="stampcap">截面：圓形</div>'
       : '<span class="ph">切不到球</span>';
-    $('#p5-ballout').innerHTML = '切在這個高度，截面是一個<b>圓</b>（半徑比球半徑小）。切在任何位置都是圓，只是<b>圓的大小不同</b>——課程<b>不要求</b>學生學「最大截面」。';
+    $('#p5-ballout').innerHTML = tan
+      ? '斜切 ' + deg + '°：截面<b>仍然是圓</b>！球的截面<b>必然是圓</b>——高度、角度、方向怎樣改都一樣，變的只是<b>圓的大小</b>。'
+      : '切在這個高度，截面是一個<b>圓</b>（半徑比球半徑小）。切在任何位置都是圓，只是<b>圓的大小不同</b>——課程<b>不要求</b>學生學「最大截面」。';
   }
   $('#p5-ballRange').addEventListener('input', ballPaint);
+  $('#p5-ballTilt').addEventListener('input', ballPaint);
+  BDIR.forEach(([nm, ax], i) => {
+    const b = mk('button', 'pill tiny', nm);
+    b.type = 'button';
+    b.onclick = () => {
+      ballDirK = i;
+      $$('#p5-ballDir button').forEach(x => x.classList.toggle('on', x === b));
+      ballPaint();
+    };
+    if (!i) b.classList.add('on');
+    $('#p5-ballDir').appendChild(b);
+  });
   ballPaint();
 
   /* ---------- ⑤ 練習 ---------- */
