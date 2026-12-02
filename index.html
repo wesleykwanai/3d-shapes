@@ -2913,27 +2913,27 @@ LEVELS.p4 = { init() { initSubtabs('p4'); } };
      p=0 與 p=1 兩端都是精確的，中途平滑變形。 */
   function coneMorph(p) {
     const r = 1, h = 1.6, n = 36;
-    const L = Math.hypot(r, h), th = 2 * Math.PI * r / L;   /* 斜高、扇形角 */
+    const L = Math.hypot(r, h);
+    const th = 2 * Math.PI * r / L;      /* 攤平後的扇形角 */
+    const al = Math.asin(r / L);         /* 原本錐體的半頂角 */
     const s = clamp(p, 0, 1), verts = [], faces = [];
-    const Pnet = (psi, u) => [u * L * Math.cos(psi - th / 2), 0, u * L * Math.sin(psi - th / 2)];
-    const Pcon = (psi, u) => { const a = 2 * Math.PI * psi / th; return [u * r * Math.cos(a), h * (1 - u), u * r * Math.sin(a)]; };
-    const mix = (a, b) => [a[0] + (b[0] - a[0]) * s, a[1] + (b[1] - a[1]) * s, a[2] + (b[2] - a[2]) * s];
+    /* 等距展開（紙不會被拉長）：斜高 L 不變，半頂角由 al 逐潮張開到 90°。
+       任何一刻底邊的總弧長都等於圓周 2πr，所以每一塊面的形狀完全唔變。 */
+    const be = al + (Math.PI / 2 - al) * s;
+    const R = L * Math.sin(be), H = L * Math.cos(be), TH = th / Math.sin(be);
+    const B = i => { const t = -TH / 2 + i * TH / n; return [R * Math.cos(t), 0, R * Math.sin(t)]; };
     for (let i = 0; i < n; i++) {
-      const a0 = i * th / n, a1 = (i + 1) * th / n;
       const base = verts.length;
-      verts.push(mix(Pcon(a0, 0), Pnet(a0, 0)), mix(Pcon(a0, 1), Pnet(a0, 1)), mix(Pcon(a1, 1), Pnet(a1, 1)));
+      verts.push([0, H, 0], B(i), B(i + 1));
       faces.push({ v: [base, base + 1, base + 2], kind: 'curved', hue: NET_HUES[i % NET_HUES.length] });
     }
-    /* 底面圓：0 = 貼在錐體底部；最後 30% 才移到扇形下方相切（中途震在錐底，不會消失） */
+    /* 底面圓：貼在錐底，最後 30% 才滑到扇形弧線下方相切 */
     const sd = clamp((s - 0.7) / 0.3, 0, 1);
-    const m = Math.floor(n / 2), psiM = (m + 0.5) * th / n;
-    const cx = (L + r) * Math.cos(psiM - th / 2), cz = (L + r) * Math.sin(psiM - th / 2);
+    const cx = (L + r) * sd;
     const b0 = verts.length;
     for (let k = 0; k < n; k++) {
       const t = 2 * Math.PI * k / n;
-      const bx = r * Math.cos(t), bz = r * Math.sin(t);
-      const ax = cx + r * Math.cos(t), az = cz + r * Math.sin(t);
-      verts.push([bx + (ax - bx) * sd, 0, bz + (az - bz) * sd]);
+      verts.push([cx + r * Math.cos(t), 0, r * Math.sin(t)]);
     }
     faces.push({ v: Array.from({ length: n }, (_, k) => b0 + k), kind: 'base', hue: 196, bias: 1e3 });
     return { verts, faces, info: {} };
