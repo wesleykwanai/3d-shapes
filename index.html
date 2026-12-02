@@ -728,13 +728,15 @@ body.wsmode>header,body.wsmode>main{display:none}
 
   <div class="sub">
     <div class="card">
-      <h2>平行於底的截面　<span class="tag">切刀可以拉上拉落</span></h2>
-      <p class="hint">課程要求：<b>平行於角柱和圓柱的底</b>的截面，其<b>形狀和大小皆與底相同</b>；而<b>平行於角錐和圓錐的底</b>的截面則<b>大小不同</b>。拉動切刀，睇吓截面變唔變。</p>
+      <h2>截面：不同角度切入　<span class="tag">切刀可上落 · 可斜切</span></h2>
+      <p class="hint">課程要求：<b>平行於角柱和圓柱的底</b>的截面，其<b>形狀和大小皆與底相同</b>；而<b>平行於角錐和圓錐的底</b>的截面則<b>大小不同</b>。拉動切刀位置睇高度，再拉<b>傾斜</b>睇斜切——斜切的截面形狀會同底<b>唔同</b>（增潤示範）。</p>
       <div class="row">
         <div class="stagewrap"><div class="stage" id="p5-sec"></div></div>
         <div class="panel">
           <div class="ctl"><label>揀立體：</label><div class="pillrow" id="p5-secShape"></div></div>
           <div class="ctl"><label>切刀位置：</label><input type="range" id="p5-secRange" min="4" max="96" value="50" style="flex:1;min-width:120px;accent-color:var(--base)"></div>
+          <div class="ctl"><label>傾斜：</label><input type="range" id="p5-secTilt" min="0" max="60" value="0" style="flex:1;min-width:120px;accent-color:var(--pyr)"><span class="muted" id="p5-secTiltV" style="min-width:40px;text-align:right">0°</span></div>
+          <div class="ctl"><label>斜切方向：</label><div class="pillrow" id="p5-secDir"></div></div>
           <div class="paperbox" id="p5-secPaper"><span class="ph">截面的真形</span></div>
           <div id="p5-secout" class="fb"></div>
         </div>
@@ -742,7 +744,7 @@ body.wsmode>header,body.wsmode>main{display:none}
       <details class="teacher"><summary>紅線（老師要知道）</summary><div class="body">
         <ul>
           <li>學生<b>不須使用「均勻截面」</b>一詞，這個詞只作教師用語。</li>
-          <li>課程只要求<b>平行於底</b>的截面。<b>斜切</b>（例如切出三角形、橢圓）不在本單位要求內，可作增潤示範。</li>
+          <li>課程只要求<b>平行於底</b>的截面。<b>斜切</b>（例如切出五邊形、橢圓）不在本單位要求內，本頁提供作<b>增潤示範</b>，不必考核。</li>
           <li>圓柱的截面是圓；圓錐的截面也是圓，只是半徑變細。</li>
         </ul>
       </div></details>
@@ -2823,6 +2825,8 @@ LEVELS.p4 = { init() { initSubtabs('p4'); } };
 
   /* ---------- ① 截面 ---------- */
   const SEC = ['prism4', 'cyl', 'prism6', 'pyr4', 'cone'];
+  const SECDIR = [['前後', [0, 0, 1]], ['左右', [1, 0, 0]], ['斜向', [Math.SQRT1_2, 0, Math.SQRT1_2]]];
+  let secDirK = 0;
   const SECL = { prism4: '四角柱', cyl: '圓柱', prism6: '六角柱', pyr4: '四角錐', cone: '圓錐' };
   const secHost = $('#p5-sec'), secPaper = $('#p5-secPaper'), secOut = $('#p5-secout');
   let sk = 'prism4', sm = null, ss = null;
@@ -2830,25 +2834,39 @@ LEVELS.p4 = { init() { initSubtabs('p4'); } };
   function secPaint() {
     const t = +$('#p5-secRange').value / 100;
     const bb = bbox(sm);
-    const d = bb.lo[1] + bb.h[1] * t;
-    const poly = simplifyRing(sectionPolygon(sm, [0, 1, 0], d));
-    const r = Math.max(bb.h[0], bb.h[2]) / 2 + .16;
+    const hgt = bb.lo[1] + bb.h[1] * t;
+    const deg = +$('#p5-secTilt').value, tan = deg >= 3;
+    $('#p5-secTiltV').textContent = deg + '°';
+    /* 把水平法向 [0,1,0] 繞水平軸轉 deg：n = (−az·sin, cos, ax·sin) */
+    const a = deg * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a), ax = SECDIR[secDirK][1];
+    const n = [-ax[2] * sa, ca, ax[0] * sa];
+    const poly = simplifyRing(sectionPolygon(sm, n, ca * hgt));
+    const R = Math.max(bb.h[0], bb.h[1], bb.h[2]) * .62 + .18;
+    let u = [-n[1], n[0], 0];
+    const ul = Math.hypot(u[0], u[1]) || 1; u = [u[0] / ul, u[1] / ul, 0];
+    const v = [n[1] * u[2] - n[2] * u[1], n[2] * u[0] - n[0] * u[2], n[0] * u[1] - n[1] * u[0]];
+    const cor = (su, sv) => [su * u[0] * R + sv * v[0] * R, hgt + su * u[1] * R + sv * v[1] * R, su * u[2] * R + sv * v[2] * R];
     ss.overlay = g => {
-      drawPoly(g, ss, [[r, d, r], [-r, d, r], [-r, d, -r], [r, d, -r]], { dash: '6 6', w: 1.6, stroke: 'currentColor' });
+      drawPoly(g, ss, [cor(1, 1), cor(-1, 1), cor(-1, -1), cor(1, -1)], { dash: '6 6', w: 1.6, stroke: 'currentColor' });
       if (poly.length >= 3) drawPoly(g, ss, poly, { fill: 'currentColor', fillOpacity: .5, w: 4 });
     };
     ss.render();
-    const isPyr = FAMILY[sk] === 'pyr';
+    const isPyr = FAMILY[sk] === 'pyr', isCurve = (sk === 'cyl' || sk === 'cone');
+    let nm = shapeOf(poly.length);
+    if (isCurve && tan) nm = (sk === 'cone' && deg >= 40) ? '曲線（橢圓／雙曲線一類）' : '橢圓';
     if (poly.length < 3) {
       secPaper.innerHTML = '<span class="ph">切到尖頂了<br>沒有截面</span>';
     } else {
-      secPaper.innerHTML = '<div class="stampface">' + polySVG2(fit2(flattenSection(poly, [0, 1, 0]))) + '</div><div class="stampcap">截面的真形</div>';
+      secPaper.innerHTML = '<div class="stampface">' + polySVG2(fit2(flattenSection(poly, n))) + '</div><div class="stampcap">截面的真形</div>';
     }
     secOut.className = 'fb show';
-    secOut.innerHTML = poly.length < 3 ? '刀已經高過頂點，沒有截面。' :
-      '截面是 <b>' + shapeOf(poly.length) + '</b>。' + (isPyr
-        ? '錐的截面：形狀與底相同，但<b>大小不同</b>——越接近頂點越細。'
-        : '柱的截面：<b>形狀和大小都與底相同</b>，切在哪個高度都一樣。');
+    secOut.innerHTML = poly.length < 3 ? '刀已經離開立體，沒有截面。' : tan
+      ? '斜切 ' + deg + '°：截面是 <b>' + nm + '</b>，<b>形狀與底不同</b>。' + (isCurve
+          ? '這屬<b>增潤</b>——課程只要求平行於底得到的圓（同一道理：斜切斜面，得到橢圓）。'
+          : '同一把刀切斜一點，切出來的邊數就變了：切麵的位置與角度決定截面的形狀。')
+      : '截面是 <b>' + nm + '</b>。' + (isPyr
+          ? '錐的截面：形狀與底相同，但<b>大小不同</b>——越接近頂點越細。'
+          : '柱的截面：<b>形狀和大小都與底相同</b>，切在哪個高度都一樣。');
   }
   function secBuild(k) {
     sk = k;
@@ -2865,6 +2883,18 @@ LEVELS.p4 = { init() { initSubtabs('p4'); } };
     $('#p5-secShape').appendChild(b);
   });
   $('#p5-secRange').addEventListener('input', secPaint);
+  $('#p5-secTilt').addEventListener('input', secPaint);
+  SECDIR.forEach(([nm, ax], i) => {
+    const b = mk('button', 'pill tiny', nm);
+    b.type = 'button';
+    b.onclick = () => {
+      secDirK = i;
+      $$('#p5-secDir button').forEach(x => x.classList.toggle('on', x === b));
+      secPaint();
+    };
+    if (!i) b.classList.add('on');
+    $('#p5-secDir').appendChild(b);
+  });
   secBuild('prism4');
 
   /* ---------- ② 頂點·稜·面 ---------- */
