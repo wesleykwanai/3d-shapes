@@ -756,8 +756,12 @@ body.wsmode>header,body.wsmode>main{display:none}
       <h2>頂點、稜、面　<span class="tag">數字由模型即時數出</span></h2>
       <p class="hint">撳一行，上方會顯示那個立體。留意：<b>曲面只算一個面</b>，圓形的邊叫<b>稜</b>（課本叫「圓的稜」），但沒有頂點。</p>
       <div class="row">
-        <div class="stagewrap"><div class="stage" id="p5-vef"></div></div>
+        <div class="stagewrap">
+          <div class="stage" id="p5-vef"></div>
+          <div class="hlbl" id="p5-vefcap" style="margin-top:6px">面：平平的一塊</div>
+        </div>
         <div class="panel">
+          <div class="ctl"><label>睇邊個部分：</label><div class="pillrow" id="p5-vefMode"></div></div>
           <div class="tablewrap"><table class="count" id="p5-vefTable"></table></div>
         </div>
       </div>
@@ -2824,10 +2828,10 @@ LEVELS.p4 = { init() { initSubtabs('p4'); } };
   }
 
   /* ---------- ① 截面 ---------- */
-  const SEC = ['prism4', 'cyl', 'prism6', 'pyr4', 'cone'];
+  const SEC = ['cube', 'cuboid', 'prism4', 'cyl', 'prism6', 'pyr4', 'cone'];
   const SECDIR = [['前後', [0, 0, 1]], ['左右', [1, 0, 0]], ['斜向', [Math.SQRT1_2, 0, Math.SQRT1_2]]];
   let secDirK = 0;
-  const SECL = { prism4: '四角柱', cyl: '圓柱', prism6: '六角柱', pyr4: '四角錐', cone: '圓錐' };
+  const SECL = { cube: '正方體', cuboid: '長方體', prism4: '四角柱', cyl: '圓柱', prism6: '六角柱', pyr4: '四角錐', cone: '圓錐' };
   const secHost = $('#p5-sec'), secPaper = $('#p5-secPaper'), secOut = $('#p5-secout');
   let sk = 'prism4', sm = null, ss = null;
 
@@ -2895,7 +2899,7 @@ LEVELS.p4 = { init() { initSubtabs('p4'); } };
     if (!i) b.classList.add('on');
     $('#p5-secDir').appendChild(b);
   });
-  secBuild('prism4');
+  secBuild('cuboid');
 
   /* ---------- ② 頂點·稜·面 ---------- */
   const VEF = ['cube', 'cuboid', 'prism4', 'prism3', 'prism6', 'pyr4', 'pyr3', 'cyl', 'cone', 'ball'];
@@ -2911,14 +2915,70 @@ LEVELS.p4 = { init() { initSubtabs('p4'); } };
   const tbl = $('#p5-vefTable');
   tbl.innerHTML = '<thead><tr><th>立體</th><th>面</th><th>稜</th><th>頂點</th></tr></thead><tbody></tbody>';
   const tbody = $('tbody', tbl);
-  let vefS = null, vefK = 'cube';
+  /* 面／稜／頂點 高亮：逐塊閃，令學生認得邊部分叫邊個名 */
+  const VEFM = [['面', 'face'], ['稜', 'edge'], ['頂點', 'vertex'], ['唔顯示', 'off']];
+  const VEFD = {
+    face: '面：<b>平平的一塊</b>。立體的表面由幾個面拼成（正在逐塊閃）。',
+    edge: '稜：<b>兩個面相交的一條邊</b>。',
+    vertex: '頂點：<b>稜與稜相交的一點</b>，是立體最尖的角。',
+    off: ''
+  };
+  let vefS = null, vefK = 'cube', vefMode = 'face', vefFace = 0, vefModel = null, vefEdges = [];
+  const vefCap = $('#p5-vefcap');
+  function vefDraw(g) {
+    const m = vefModel;
+    if (!m || vefMode === 'off') return;
+    if (vefMode === 'face') {
+      const f = m.faces[vefFace % m.faces.length];
+      if (f && f.v.length >= 3) drawPoly(g, vefS, f.v.map(i => m.verts[i]), { fill: '#1c7ed6', fillOpacity: .62, w: 3, stroke: '#0b4f8a' });
+    } else if (vefMode === 'edge') {
+      vefEdges.forEach(e => {
+        const A = vefS.project(rot3(m.verts[e.a], vefS.rx, vefS.ry));
+        const B = vefS.project(rot3(m.verts[e.b], vefS.rx, vefS.ry));
+        const ln = document.createElementNS(NS, 'line');
+        ln.setAttribute('x1', A[0].toFixed(1)); ln.setAttribute('y1', A[1].toFixed(1));
+        ln.setAttribute('x2', B[0].toFixed(1)); ln.setAttribute('y2', B[1].toFixed(1));
+        ln.setAttribute('stroke', '#e8590c'); ln.setAttribute('stroke-width', '6');
+        ln.setAttribute('stroke-linecap', 'round'); ln.setAttribute('opacity', '.92');
+        g.appendChild(ln);
+      });
+    } else {
+      m.verts.forEach(v => {
+        const q = vefS.project(rot3(v, vefS.rx, vefS.ry));
+        const c = document.createElementNS(NS, 'circle');
+        c.setAttribute('cx', q[0].toFixed(1)); c.setAttribute('cy', q[1].toFixed(1));
+        c.setAttribute('r', '7.5'); c.setAttribute('fill', '#d6336c');
+        c.setAttribute('stroke', '#fff'); c.setAttribute('stroke-width', '2.5');
+        g.appendChild(c);
+      });
+    }
+  }
+  function vefCap2() {
+    if (!vefCap) return;
+    const c = counts(vefK);
+    if (vefK === 'ball') { vefCap.innerHTML = '球：全身都是<b>曲面</b>——沒有稜、沒有頂點，只有 1 個面。'; return; }
+    const head = vefMode === 'off' ? '' : VEFD[vefMode] + '　';
+    vefCap.innerHTML = head + '<span class="muted">（' + VEFL[vefK] + '：' + c.F + ' 個面 · ' + c.E + ' 條稜 · ' + c.V + ' 個頂點）</span>';
+  }
   function vefPick(k) {
     vefK = k;
     const m = tint(SOLIDS[k](), k);
-    if (vefS) { vefS.setModel(m); vefS.opt.hue = hOf(k); vefS.xform = null; vefS.rx = .3; vefS.ry = .62; vefS.render(); }
-    else vefS = new Stage($('#p5-vef'), m, { S: 175, box: 520, boxH: 292, rx: .3, ry: .62, hue: hOf(k) });
+    vefModel = m; vefEdges = buildEdges(m); vefFace = 0;
+    if (vefS) { vefS.setModel(m); vefS.opt.hue = hOf(k); vefS.xform = null; vefS.rx = .3; vefS.ry = .62; }
+    else {
+      vefS = new Stage($('#p5-vef'), m, { S: 175, box: 520, boxH: 292, rx: .3, ry: .62, hue: hOf(k) });
+      vefS.overlay = vefDraw;
+    }
     $$('tr', tbody).forEach(tr => tr.classList.toggle('on', tr.dataset.k === k));
+    vefCap2();
+    vefS.render();
   }
+  setInterval(() => {
+    if (vefMode !== 'face' || !vefS || !vefModel || document.hidden) return;
+    if (!vefS.host || !vefS.host.offsetParent) return;
+    vefFace = (vefFace + 1) % vefModel.faces.length;
+    vefS.render();
+  }, 780);
   VEF.forEach(k => {
     const c = counts(k);
     const tr = mk('tr');
@@ -2926,6 +2986,18 @@ LEVELS.p4 = { init() { initSubtabs('p4'); } };
     tr.innerHTML = '<td>' + VEFL[k] + '</td><td>' + c.F + '</td><td>' + c.E + '</td><td>' + c.V + '</td>';
     tr.onclick = () => vefPick(k);
     tbody.appendChild(tr);
+  });
+  VEFM.forEach(([nm, kk]) => {
+    const b = mk('button', 'pill tiny', nm);
+    b.type = 'button';
+    if (kk === vefMode) b.classList.add('on');
+    b.onclick = () => {
+      vefMode = kk; vefFace = 0;
+      $$('#p5-vefMode button').forEach(x => x.classList.toggle('on', x === b));
+      vefCap2();
+      if (vefS) vefS.render();
+    };
+    $('#p5-vefMode').appendChild(b);
   });
   vefPick('cube');
 
