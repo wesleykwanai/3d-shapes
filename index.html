@@ -276,6 +276,13 @@ table.count tbody tr.on{background:var(--soft);box-shadow:inset 3px 0 0 var(--ba
 #p6-beaker svg,#p6-fold svg{max-height:none;width:100%;height:auto}
 #p6-sym .netbox svg{max-height:104px}
 #p6-beaker svg,#p6-tank svg{max-height:300px}
+/* 摺紙圖樣：縮細展示區，令 iPad 一屏睇完 */
+#p5-net{width:74%;max-width:440px}
+#p5-net svg{max-height:min(300px,30vh)}
+/* 橫向平板（矮螢幕）：收起頁首說明，令整個互動區一屏睇完 */
+@media (max-height:900px) and (min-width:1000px){
+  .page>.lede,.page>.quote,.page>.chips{display:none}
+}
 .netgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:14px;margin:6px 0 12px}
 .netbox{border:2px solid var(--line);border-radius:14px;background:var(--card);padding:8px;cursor:pointer;display:grid;place-items:center;min-height:132px;color:var(--base)}
 .netbox svg{width:100%;height:auto;max-height:112px}
