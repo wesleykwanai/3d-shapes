@@ -4040,6 +4040,19 @@ LEVELS.x = { init() { initSubtabs('x'); } };
     else t.rot = Math.round(t.rot / (Math.PI / 12)) * (Math.PI / 12);
   }
 
+  /* 連通群組：拖「有兩條邊以上相連」的形狀＝整塊圖一起搬；
+     拖只有一條邊相連的（末端）＝它自己走開（順便斷開，方便改圖）。 */
+  function groupOf(id) {
+    const faces = faces2D(), H = hingesOf(faces);
+    const i0 = TILES.findIndex(t => t.id === id);
+    const adj = TILES.map(() => []);
+    H.forEach(h => { adj[h.p].push(h.c); adj[h.c].push(h.p); });
+    if (i0 < 0 || adj[i0].length < 2) return [id];
+    const seen = new Set([i0]), q = [i0];
+    while (q.length) { const f = q.shift(); adj[f].forEach(g => { if (!seen.has(g)) { seen.add(g); q.push(g); } }); }
+    return [...seen].map(i => TILES[i].id);
+  }
+
   cv.addEventListener('pointerdown', ev => {
     if (prog > 0.002) { if (anim) { cancelAnimationFrame(anim); anim = null; } setProg(0); return; }
     const rb = ev.target.closest ? ev.target.closest('[data-rot]') : null;
@@ -4060,7 +4073,9 @@ LEVELS.x = { init() { initSubtabs('x'); } };
       if (!t) return;
       SEL = t.id;
       const w = toWorld(ev);
-      drag = { id: t.id, ox: w[0] - t.x, oy: w[1] - t.y, moved: false };
+      const gids = groupOf(t.id);
+      drag = { id: t.id, ox: w[0] - t.x, oy: w[1] - t.y, moved: false,
+        ids: gids, orig: gids.map(q => { const q2 = TILES.find(y => y.id === q); return [q2.x, q2.y]; }) };
       try { cv.setPointerCapture(ev.pointerId); } catch (_) { }
       draw();
     } else { SEL = null; draw(); }
@@ -4077,7 +4092,13 @@ LEVELS.x = { init() { initSubtabs('x'); } };
     if (!drag) return;
     const t = TILES.find(x => x.id === drag.id); if (!t) return;
     const w = toWorld(ev);
-    t.x = w[0] - drag.ox; t.y = w[1] - drag.oy; drag.moved = true;
+    const dx = (w[0] - drag.ox) - t.x, dy = (w[1] - drag.oy) - t.y;
+    t.x += dx; t.y += dy;
+    if (drag.ids.length > 1) {
+      drag.ids.forEach((id, i) => { if (id === t.id) return; const o = TILES.find(y => y.id === id); if (o) { o.x = drag.orig[i][0] + dx; o.y = drag.orig[i][1] + dy; } });
+      drag.orig = drag.orig.map((o, i) => drag.ids[i] === t.id ? [o[0] + dx, o[1] + dy] : o);
+    }
+    drag.moved = true;
     draw();
   });
   cv.addEventListener('pointerup', () => {
@@ -4091,7 +4112,7 @@ LEVELS.x = { init() { initSubtabs('x'); } };
     }
     if (!drag) return;
     const t = TILES.find(x => x.id === drag.id);
-    if (t && drag.moved) snapTile(t);
+    if (t && drag.moved && drag.ids.length === 1) snapTile(t);
     drag = null; draw(); evaluate();
   });
   cv.addEventListener('pointercancel', () => { drag = null; rotDrag = null; });
