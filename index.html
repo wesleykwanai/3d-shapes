@@ -3963,11 +3963,11 @@ LEVELS.x = { init() { initSubtabs('x'); } };
     while (cv.firstChild) cv.removeChild(cv.firstChild);
     /* 摺合中／已摺合：在同一個畫布畫摺起來的樣子 */
     if (prog > 0.002 && SOL) {
-      const m = foldAll(SOL.faces, SOL.H, SOL.a, SOL.b, prog);
+      const m = foldAll(SOL.faces, SOL.H, SOL.angs, prog);
       let lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9];
       m.verts.forEach(v => { for (let i = 0; i < 3; i++) { lo[i] = Math.min(lo[i], v[i]); hi[i] = Math.max(hi[i], v[i]); } });
       const ox = (lo[0] + hi[0]) / 2, oy = (lo[1] + hi[1]) / 2, oz = (lo[2] + hi[2]) / 2;
-      const rx = -(0.12 + 0.86 * prog), ry = 0.60 * prog;
+      const rx = -(0.14 + 0.52 * prog), ry = (SOL.ry == null ? 0.58 : SOL.ry) * prog;
       const qs = m.verts.map(v => rot3([v[0] - ox, v[1] - oy, v[2] - oz], rx, ry));
       let mx = 0, my = 0;
       qs.forEach(q => { mx = Math.max(mx, Math.abs(q[0])); my = Math.max(my, Math.abs(q[1])); });
@@ -4208,7 +4208,7 @@ LEVELS.x = { init() { initSubtabs('x'); } };
     return C;
   };
 
-  function foldAll(faces, H, aRect, aOther, p) {
+  function foldAll(faces, H, angs, p) {
     const n = faces.length;
     const X = new Array(n).fill(null);
     const I = [1, 0, 0, 0, 1, 0, 0, 0, 1];
@@ -4227,9 +4227,7 @@ LEVELS.x = { init() { initSubtabs('x'); } };
         const d = [b3[0] - a3[0], b3[1] - a3[1], b3[2] - a3[2]];
         const dl = Math.hypot(d[0], d[1], d[2]) || 1;
         const u = [d[0] / dl, d[1] / dl, d[2] / dl];
-        const both = faces[h.p].k === 'rect' || faces[h.p].k === 'sq';
-        const others = faces[h.c].k === 'rect' || faces[h.c].k === 'sq';
-        const ang = (both && others) ? aRect : aOther;
+        const ang = angs[hi];
         const Rl = rotM(u, ang * p);
         const R2 = compose(Rl, A.R);
         const tmp = [A.t[0] - a3[0], A.t[1] - a3[1], A.t[2] - a3[2]];
@@ -4252,7 +4250,20 @@ LEVELS.x = { init() { initSubtabs('x'); } };
     return { verts: verts, faces: outF };
   }
   /* 閉合程度：逐條 3D 邊檢查是否剛好兩塊面共用 */
+  /* 有向體積：閉合多面體 > 0；若兩塊面重疊成「雙層紙」，體積會抵消成 0 */
+  function volumeOf(m) {
+    let V = 0;
+    m.faces.forEach(f => {
+      const v0 = m.verts[f.v[0]];
+      for (let i = 1; i < f.v.length - 1; i++) {
+        const v1 = m.verts[f.v[i]], v2 = m.verts[f.v[i + 1]];
+        V += (v0[0] * (v1[1] * v2[2] - v1[2] * v2[1]) - v0[1] * (v1[0] * v2[2] - v1[2] * v2[0]) + v0[2] * (v1[0] * v2[1] - v1[1] * v2[0])) / 6;
+      }
+    });
+    return Math.abs(V);
+  }
   function closureErr(m) {
+    if (volumeOf(m) < 0.02) return 99;   /* 攤平／雙層紙：體積幾乎 0，唔算摺成 */
     const key = v => v.map(x => rnd(x, 1e3)).join(',');
     const em = new Map();
     m.faces.forEach(f => f.v.forEach((vi, i) => {
@@ -4268,19 +4279,37 @@ LEVELS.x = { init() { initSubtabs('x'); } };
   const RAD = Math.PI / 180;
   /* 搜兩個摺角：A = 兩塊「四邊形面」之間，B = 多邊形面與四邊形面之間。
      目標函數 = 摺起之後駁唔埋的邊數；0 就代表完全閉合。 */
+  /* 逐條摺線各自搜角度（座標下降）。單一起點會卡在局部最小值
+     （例如六角柱要先由 60° 起步），所以用幾個起點各跑一次，取最好的。 */
   function solve(faces, H) {
-    let best = { a: Math.PI / 2, b: Math.PI / 2, e: 1e9 };
-    for (let A = 5; A <= 175; A += 5) for (let B = 5; B <= 175; B += 5) {
-      const e = closureErr(foldAll(faces, H, A * RAD, B * RAD, 1));
-      if (e < best.e) best = { a: A * RAD, b: B * RAD, e: e };
-    }
-    const A0 = best.a / RAD, B0 = best.b / RAD;
-    for (let A = Math.max(1, A0 - 4); A <= Math.min(179, A0 + 4); A += 1) {
-      for (let B = Math.max(1, B0 - 4); B <= Math.min(179, B0 + 4); B += 1) {
-        const e = closureErr(foldAll(faces, H, A * RAD, B * RAD, 1));
-        if (e < best.e) best = { a: A * RAD, b: B * RAD, e: e };
-      }
-    }
+    const descend = seedDeg => {
+      const angs = H.map(() => seedDeg * RAD);
+      let e = closureErr(foldAll(faces, H, angs, 1));
+      const sweep = (step, from, to) => {
+        for (let pass = 0; pass < 3 && e > 0; pass++) {
+          let moved = false;
+          for (let i = 0; i < H.length; i++) {
+            let bv = angs[i], be = e;
+            for (let d = from; d <= to; d += step) {
+              const t = angs.slice(); t[i] = d * RAD;
+              const q = closureErr(foldAll(faces, H, t, 1));
+              if (q < be) { be = q; bv = d * RAD; }
+            }
+            if (be < e) { angs[i] = bv; e = be; moved = true; }
+          }
+          if (!moved) break;
+        }
+      };
+      sweep(5, 10, 175);
+      sweep(1, 8, 172);
+      return { angs: angs, e: e };
+    };
+    let best = null;
+    [90, 60, 108, 70, 120, 135, 45, 150].forEach(deg => {
+      const r = descend(deg);
+      if (!best || r.e < best.e) best = r;
+      if (best.e === 0) return;
+    });
     return best;
   }
   function nameOf(kinds) {
@@ -4298,6 +4327,18 @@ LEVELS.x = { init() { initSubtabs('x'); } };
 
   /* ---------- 判斷 + 預覽 ---------- */
   let SOL = null;
+  /* 摺好之後，試 8 個水平角度，揀投影面積最大（＝睇到最多面）那個 */
+  function bestYaw(m) {
+    let best = 0.58, ba = -1;
+    for (let i = 0; i < 8; i++) {
+      const y = i * Math.PI / 4;
+      let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+      m.verts.forEach(v => { const q = rot3(v, -0.66, y); x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); });
+      const area = (x1 - x0) * (y1 - y0);
+      if (area > ba) { ba = area; best = y; }
+    }
+    return best;
+  }
   function evaluate() {
     const out = $('#dw-verdict');
     const sig = TILES.map(t => t.k + t.x.toFixed(2) + t.y.toFixed(2) + t.rot.toFixed(2)).join('|');
@@ -4321,7 +4362,7 @@ LEVELS.x = { init() { initSubtabs('x'); } };
       SOL = null; stage3(null); return;
     }
     const sol = solve(faces, H);
-    SOL = { faces: faces, H: H, a: sol.a, b: sol.b, ok: sol.e === 0 };
+    SOL = { faces: faces, H: H, angs: sol.angs, ok: sol.e === 0, ry: bestYaw(foldAll(faces, H, sol.angs, 1)) };
     if (!FOLDED) {
       out.className = 'fb show';
       out.innerHTML = '共 <b>' + n + '</b> 塊，已經連成一塊。按「<b>▶ 摺起佢</b>」（或拉摺合度），看看它摺唔摺得成。';
@@ -4339,7 +4380,7 @@ LEVELS.x = { init() { initSubtabs('x'); } };
     const host = $('#dw-stage');
     if (!host) return;
     if (!sol) { host.innerHTML = ''; st3 = null; return; }
-    const m = foldAll(sol.faces, sol.H, sol.a, sol.b, prog);
+    const m = foldAll(sol.faces, sol.H, sol.angs, prog);
     const bb = bbox(m), ox = bb.lo[0] + bb.h[0] / 2, oy = bb.lo[1] + bb.h[1] / 2, oz = bb.lo[2] + bb.h[2] / 2;
     m.verts = m.verts.map(v => [v[0] - ox, v[1] - oy, v[2] - oz]);
     /* rx/ry = 0 時正望 xy 平面（攤平的展開圖）；摺合後轉到 3/4 視角 */
