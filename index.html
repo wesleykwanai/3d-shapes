@@ -835,7 +835,7 @@ body.wsmode>header,body.wsmode>main{display:none}
   <div class="sub">
     <div class="card">
       <h2>摺紙圖樣（動手做）　<span class="tag">自由拖放，自己砌</span></h2>
-      <p class="hint">由上面<b>直接把形狀拖落畫布</b>（或者撳一下），然後拖到想要的位置。把兩塊的<b>頂點對齊</b>（近距離會自動吸住）就會連成一塊。撳一下形狀＝選中，它的右上角會出現 <b>↻</b>，撳一下就轉一個角度。砌好之後，右邊會即時話你知<b>摺唔摺得成、摺成邊一種立體</b>。</p>
+      <p class="hint">由上面<b>直接把形狀拖落畫布</b>（或者撳一下），然後拖到想要的位置。把兩塊的<b>頂點對齊</b>（近距離會自動吸住）就會連成一塊。撳一下形狀＝選中，它的右上角會出現 <b>↻</b>：<b>拖住它</b>可以轉任何角度（放手會自動對齊邊），撳一下則跳一格。砌好之後，右邊會即時話你知<b>摺唔摺得成、摺成邊一種立體</b>。</p>
       <div class="pillrow" id="dw-pal"></div>
       <div class="row dyrow">
         <div class="stagewrap">
@@ -851,7 +851,7 @@ body.wsmode>header,body.wsmode>main{display:none}
           <div class="stage" id="dw-stage"></div>
           <div class="ctl"><label>摺合度：</label><input type="range" id="dw-range" min="0" max="100" value="0" style="flex:1;min-width:120px;accent-color:var(--base)"><span id="dw-val" class="muted" style="min-width:46px;text-align:right">0%</span></div>
           <div class="ctl"><button type="button" class="btn sm primary" id="dw-fold">▶ 摺起佢</button></div>
-          <div class="chant" style="text-align:left;margin-top:6px">貼邊的方法：拖住一塊形狀，把它的<b>一個頂點</b>拖近另一塊的頂點，放手就會<b>自動吸埋</b>。貼好邊之後可以用 <b>↻ 旋轉</b> 試不同方向。</div>
+          <div class="chant" style="text-align:left;margin-top:6px">貼邊的方法：拖住一塊形狀，把它的<b>一個頂點</b>拖近另一塊的頂點，放手就會<b>自動吸埋</b>。貼好邊之後可以<b>拖住 ↻</b> 轉任何角度（放手會自動吸到可以貼邊的角度）。</div>
           <div id="dw-verdict" class="fb show" style="margin-top:10px"></div>
         </div>
       </div>
@@ -3983,11 +3983,39 @@ LEVELS.x = { init() { initSubtabs('x'); } };
     }
   }
 
+  let rotDrag = null;
+  /* 自由旋轉之後，把角度吸到「可以貼邊」的角度（與另一塊的邊平行），否則吸到 15° */
+  function snapAngle(t) {
+    const vs = vertsOf(t), n = vs.length;
+    const ang = (V, i) => Math.atan2(V[(i + 1) % V.length][1] - V[i][1], V[(i + 1) % V.length][0] - V[i][0]);
+    const norm = a => ((a + Math.PI / 2) % Math.PI + Math.PI) % Math.PI - Math.PI / 2;
+    let best = null;
+    TILES.forEach(o => {
+      if (o.id === t.id) return;
+      const ov = vertsOf(o), m = ov.length;
+      for (let i = 0; i < n; i++) {
+        const ai = ang(vs, i);
+        for (let j = 0; j < m; j++) {
+          const want = norm(ang(ov, j) - ai);
+          if (best === null || Math.abs(want) < Math.abs(best)) best = want;
+        }
+      }
+    });
+    if (best !== null && Math.abs(best) < 12 * Math.PI / 180) t.rot += best;
+    else t.rot = Math.round(t.rot / (Math.PI / 12)) * (Math.PI / 12);
+  }
+
   cv.addEventListener('pointerdown', ev => {
     const rb = ev.target.closest ? ev.target.closest('[data-rot]') : null;
     if (rb) {
       const t2 = TILES.find(x => x.id === +rb.getAttribute('data-rot'));
-      if (t2) { t2.rot += KIND[t2.k].step * Math.PI / 180; SEL = t2.id; draw(); evaluate(); }
+      if (t2) {
+        const w0 = toWorld(ev);
+        SEL = t2.id;
+        rotDrag = { id: t2.id, a0: Math.atan2(w0[1] - t2.y, w0[0] - t2.x), r0: t2.rot, moved: false };
+        try { cv.setPointerCapture(ev.pointerId); } catch (_) { }
+        draw();
+      }
       return;
     }
     const el = ev.target.closest ? ev.target.closest('polygon') : null;
@@ -4002,6 +4030,14 @@ LEVELS.x = { init() { initSubtabs('x'); } };
     } else { SEL = null; draw(); }
   });
   cv.addEventListener('pointermove', ev => {
+    if (rotDrag) {
+      const t = TILES.find(x => x.id === rotDrag.id); if (!t) return;
+      const w = toWorld(ev);
+      t.rot = rotDrag.r0 + Math.atan2(w[1] - t.y, w[0] - t.x) - rotDrag.a0;
+      rotDrag.moved = true;
+      draw();
+      return;
+    }
     if (!drag) return;
     const t = TILES.find(x => x.id === drag.id); if (!t) return;
     const w = toWorld(ev);
@@ -4009,12 +4045,20 @@ LEVELS.x = { init() { initSubtabs('x'); } };
     draw();
   });
   cv.addEventListener('pointerup', () => {
+    if (rotDrag) {
+      const t = TILES.find(x => x.id === rotDrag.id);
+      if (t) {
+        if (rotDrag.moved) { snapAngle(t); snapTile(t); }
+        else t.rot += KIND[t.k].step * Math.PI / 180;      /* 純粹撳一下＝跳一格 */
+      }
+      rotDrag = null; draw(); evaluate(); return;
+    }
     if (!drag) return;
     const t = TILES.find(x => x.id === drag.id);
     if (t && drag.moved) snapTile(t);
     drag = null; draw(); evaluate();
   });
-  cv.addEventListener('pointercancel', () => { drag = null; });
+  cv.addEventListener('pointercancel', () => { drag = null; rotDrag = null; });
 
   function snapTile(t) {
     const vs = vertsOf(t);
