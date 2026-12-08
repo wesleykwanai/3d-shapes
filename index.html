@@ -3178,7 +3178,7 @@ LEVELS.p4 = { init() { initSubtabs('p4'); } };
     for (let i = 0; i < n; i++) {
       const base = verts.length;
       verts.push([0, H, 0], B(i), B(i + 1));
-      faces.push({ v: [base, base + 1, base + 2], kind: 'curved', hue: HUES[i % HUES.length] });
+      faces.push({ v: [base, base + 1, base + 2], kind: 'curved', hue: NET_HUES[i % NET_HUES.length] });
     }
     /* 底面圓：貼在錐底，最後 30% 才滑到扇形弧線下方相切 */
     const sd = clamp((s - 0.7) / 0.3, 0, 1);
@@ -3246,7 +3246,7 @@ LEVELS.p4 = { init() { initSubtabs('p4'); } };
   /* 每塊面一個顏色：摺起之後，學生可以追蹤「這塊面去了邊個位置」 */
   const NET_HUES = [4, 38, 52, 148, 196, 268];
   const NET_SAT = 58;
-  const netHue = i => HUES[i % HUES.length];
+  const netHue = i => NET_HUES[i % NET_HUES.length];
   let netP = 0, netRAF = null, netStage = null, sel = { g: 'cube', i: 0 };
   const CURSRC = () => FOLDABLE[sel.g] ? FOLDABLE[sel.g][sel.i] : null;
   const NETD = () => Math.min(6, Math.max(1, ...CURSRC().map(f => (f.chain || []).length)));
