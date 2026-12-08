@@ -863,7 +863,7 @@ body.wsmode>header,body.wsmode>main{display:none}
   <div class="sub">
     <div class="card">
       <h2>摺紙圖樣（動手做）　<span class="tag">自由拖放，自己砌</span></h2>
-      <p class="hint">由下面<b>揀形狀</b>放上畫布，然後拖到想要的位置。把兩塊的<b>頂點對齊</b>（近距離會自動吸住）就會連成一塊。撳一下形狀＝選中，它的右上角會出現 <b>↻</b>，撳一下就轉一個角度。砌好之後，右邊會即時話你知<b>摺唔摺得成、摺成邊一種立體</b>。</p>
+      <p class="hint">由上面<b>直接把形狀拖落畫布</b>（或者撳一下），然後拖到想要的位置。把兩塊的<b>頂點對齊</b>（近距離會自動吸住）就會連成一塊。撳一下形狀＝選中，它的右上角會出現 <b>↻</b>，撳一下就轉一個角度。砌好之後，右邊會即時話你知<b>摺唔摺得成、摺成邊一種立體</b>。</p>
       <div class="pillrow" id="dw-pal"></div>
       <div class="row dyrow">
         <div class="stagewrap">
@@ -3932,10 +3932,10 @@ LEVELS.x = { init() { initSubtabs('x'); } };
     return a;
   }
   const KIND = {
-    sq: { name: '正方形', step: 90, v: reg(4, Math.PI / 4) },
-    rect: { name: '長方形 2×1', step: 90, v: [[-.5, -.5], [1.5, -.5], [1.5, .5], [-.5, .5]] },
-    tri: { name: '正三角形', step: 60, v: reg(3, Math.PI / 2) },
-    hex: { name: '正六邊形', step: 60, v: reg(6, 0) }
+    sq: { name: '正方形', step: 90, h: 152, v: reg(4, Math.PI / 4) },
+    rect: { name: '長方形 2×1', step: 90, h: 32, v: [[-.5, -.5], [1.5, -.5], [1.5, .5], [-.5, .5]] },
+    tri: { name: '正三角形', step: 60, h: 268, v: reg(3, Math.PI / 2) },
+    hex: { name: '正六邊形', step: 60, h: 198, v: reg(6, 0) }
   };
   const rot2 = (p, a) => [p[0] * Math.cos(a) - p[1] * Math.sin(a), p[0] * Math.sin(a) + p[1] * Math.cos(a)];
   const vertsOf = t => KIND[t.k].v.map(p => { const q = rot2(p, t.rot); return [q[0] + t.x, q[1] + t.y]; });
@@ -3952,7 +3952,7 @@ LEVELS.x = { init() { initSubtabs('x'); } };
     TILES.forEach((t, i) => {
       const p = document.createElementNS(NS, 'polygon');
       p.setAttribute('points', vertsOf(t).map(v => v[0].toFixed(3) + ',' + v[1].toFixed(3)).join(' '));
-      p.setAttribute('fill', 'hsl(' + HUES[i % HUES.length] + ',62%,76%)');
+      p.setAttribute('fill', 'hsl(' + (KIND[t.k].h + (i % 3 - 1) * 13) + ',64%,' + (72 + (i % 3) * 4) + '%)');
       p.setAttribute('stroke', t.id === SEL ? 'currentColor' : '#8a9a92');
       p.setAttribute('stroke-width', t.id === SEL ? 0.085 : 0.035);
       p.style.cursor = 'grab';
@@ -4037,14 +4037,28 @@ LEVELS.x = { init() { initSubtabs('x'); } };
     const h = Math.max.apply(null, ys) - Math.min.apply(null, ys) + 2 * pad;
     const pts = P.map(p => p[0].toFixed(3) + ',' + p[1].toFixed(3)).join(' ');
     return '<button type="button" data-k="' + k + '" title="' + KIND[k].name + '" aria-label="' + KIND[k].name + '"'
-      + ' style="padding:5px 9px">'
+      + ' style="padding:8px;border-radius:12px;touch-action:none;cursor:grab">'
       + '<svg viewBox="' + x0.toFixed(3) + ' ' + y0.toFixed(3) + ' ' + w.toFixed(3) + ' ' + h.toFixed(3) + '"'
-      + ' style="height:30px;width:auto;display:block">'
-      + '<polygon points="' + pts + '" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width=".055"/>'
+      + ' style="height:36px;width:36px;display:block">'
+      + '<polygon points="' + pts + '" fill="hsl(' + KIND[k].h + ',64%,72%)" stroke="hsl(' + KIND[k].h + ',52%,42%)" stroke-width=".05"/>'
       + '</svg></button>';
   }).join('');
+  const clampW = v => v;
+  let palTap = 0;
+  pal.addEventListener('pointerdown', ev => {
+    const b = ev.target.closest('button'); if (!b) return;
+    ev.preventDefault();
+    const w = toWorld(ev);
+    const t = { id: ++SEQ, k: b.dataset.k, rot: 0,
+      x: Math.max(VB.x + 1.2, Math.min(VB.x + VB.w - 1.2, w[0])),
+      y: Math.max(VB.y + 1.2, Math.min(VB.y + VB.h - 1.2, w[1])) };
+    TILES.push(t); SEL = t.id; drag = { id: t.id, ox: 0, oy: 0, moved: true };
+    try { cv.setPointerCapture(ev.pointerId); } catch (_) { }
+    palTap = Date.now(); draw(); evaluate();
+  });
   pal.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
+    if (Date.now() - palTap < 500) return;
     addTile(b.dataset.k);
   });
   function addTile(k) {
