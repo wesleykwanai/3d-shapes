@@ -279,6 +279,8 @@ table.count tbody tr.on{background:var(--soft);box-shadow:inset 3px 0 0 var(--ba
 /* 摺紙圖樣：縮細展示區，令 iPad 一屏睇完 */
 #p5-net{width:74%;max-width:440px}
 /* 動手做：方格砌展開圖 */
+.dywrap{max-width:900px;margin:0 auto}
+.speedsel{font:inherit;font-size:15px;padding:6px 8px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
 .dyrow{display:flex;gap:20px;flex-wrap:wrap;align-items:center;flex-direction:column}
 .dyrow>*{flex:0 0 auto;width:100%;min-width:0}
 .dyrow .stagewrap{max-width:900px;margin:0 auto}
@@ -838,23 +840,28 @@ body.wsmode>header,body.wsmode>main{display:none}
       <h2>摺紙圖樣（動手做）　<span class="tag">自由拖放，自己砌</span></h2>
       <p class="hint">由上面<b>直接把形狀拖落畫布</b>（或者撳一下），然後拖到想要的位置。把兩塊的<b>頂點對齊</b>（近距離會自動吸住）就會連成一塊。撳一下形狀＝選中，它的右上角會出現 <b>↻</b>：<b>拖住它</b>可以轉任何角度（放手會自動對齊邊），撳一下則跳一格。砌好之後，右邊會即時話你知<b>摺唔摺得成、摺成邊一種立體</b>。</p>
       <div class="pillrow" id="dw-pal"></div>
-      <div class="row dyrow">
-        <div class="stagewrap">
-          <svg id="dw-canvas" viewBox="-7 -4.4 14 8.8" preserveAspectRatio="xMidYMid meet"></svg>
-          <div class="ctl" style="gap:6px;margin-top:10px;flex-wrap:wrap">
-            <button type="button" class="btn sm" id="dw-del">🗑 刪除</button>
-            <button type="button" class="btn sm" id="dw-clear">清空</button>
-            <button type="button" class="btn sm" id="dw-demo1">示範：正方體</button>
-            <button type="button" class="btn sm" id="dw-demo2">示範：六角柱</button>
-          </div>
+      <div class="dywrap">
+        <svg id="dw-canvas" viewBox="-7 -4.4 14 8.8" preserveAspectRatio="xMidYMid meet"></svg>
+        <div class="ctl" style="gap:6px;margin-top:10px;flex-wrap:wrap">
+          <button type="button" class="btn sm" id="dw-del">🗑 刪除</button>
+          <button type="button" class="btn sm" id="dw-clear">清空</button>
+          <button type="button" class="btn sm" id="dw-demo1">示範：正方體</button>
+          <button type="button" class="btn sm" id="dw-demo2">示範：六角柱</button>
         </div>
-        <div class="panel">
-          <div class="stage" id="dw-stage"></div>
-          <div class="ctl"><label>摺合度：</label><input type="range" id="dw-range" min="0" max="100" value="0" style="flex:1;min-width:120px;accent-color:var(--base)"><span id="dw-val" class="muted" style="min-width:46px;text-align:right">0%</span></div>
-          <div class="ctl"><button type="button" class="btn sm primary" id="dw-fold">▶ 摺起佢</button></div>
-          <div class="chant" style="text-align:left;margin-top:6px">貼邊的方法：拖住一塊形狀，把它的<b>一個頂點</b>拖近另一塊的頂點，放手就會<b>自動吸埋</b>。貼好邊之後可以<b>拖住 ↻</b> 轉任何角度（放手會自動吸到可以貼邊的角度）。</div>
-          <div id="dw-verdict" class="fb show" style="margin-top:10px"></div>
+        <div class="ctl"><label>摺合度：</label><input type="range" id="dw-range" min="0" max="100" value="0" style="flex:1;min-width:120px;accent-color:var(--base)"><span id="dw-val" class="muted" style="min-width:46px;text-align:right">0%</span></div>
+        <div class="ctl" style="gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn sm primary" id="dw-fold">▶ 摺起佢</button>
+          <button type="button" class="btn sm" id="dw-unfold">↺ 攤平</button>
+          <label for="dw-speed" style="margin-left:6px">速度：</label>
+          <select id="dw-speed" class="speedsel">
+            <option value="0.5">0.5× 慢</option>
+            <option value="1" selected>1× 正常</option>
+            <option value="2">2× 快</option>
+            <option value="3">3× 好快</option>
+          </select>
         </div>
+        <div id="dw-verdict" class="fb show" style="margin-top:10px"></div>
+        <div class="chant" style="text-align:left;margin-top:10px">貼邊的方法：拖住一塊形狀，把它的<b>一個頂點</b>拖近另一塊的頂點，放手就會<b>自動吸埋</b>。貼好邊之後可以<b>拖住 ↻</b> 轉任何角度（放手會自動吸到可以貼邊的角度）。砌好之後按 <b>▶ 摺起佢</b>，你的圖就會在<b>同一個畫布</b>裡摺起來。</div>
       </div>
       <details class="teacher"><summary>紅線（老師要知道）</summary><div class="body">
         <ul>
@@ -3954,6 +3961,33 @@ LEVELS.x = { init() { initSubtabs('x'); } };
   }
   function draw() {
     while (cv.firstChild) cv.removeChild(cv.firstChild);
+    /* 摺合中／已摺合：在同一個畫布畫摺起來的樣子 */
+    if (prog > 0.002 && SOL) {
+      const m = foldAll(SOL.faces, SOL.H, SOL.a, SOL.b, prog);
+      let lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9];
+      m.verts.forEach(v => { for (let i = 0; i < 3; i++) { lo[i] = Math.min(lo[i], v[i]); hi[i] = Math.max(hi[i], v[i]); } });
+      const ox = (lo[0] + hi[0]) / 2, oy = (lo[1] + hi[1]) / 2, oz = (lo[2] + hi[2]) / 2;
+      const rx = -(0.12 + 0.86 * prog), ry = 0.60 * prog;
+      const qs = m.verts.map(v => rot3([v[0] - ox, v[1] - oy, v[2] - oz], rx, ry));
+      let mx = 0, my = 0;
+      qs.forEach(q => { mx = Math.max(mx, Math.abs(q[0])); my = Math.max(my, Math.abs(q[1])); });
+      const kFit = Math.min(VB.w * 0.44 / Math.max(0.01, mx), VB.h * 0.44 / Math.max(0.01, my));
+      const mix = Math.min(1, prog * 4);
+      const k = 1 + (kFit - 1) * mix;
+      const cx = ox + (VB.x + VB.w / 2 - ox) * mix, cy = oy + (VB.y + VB.h / 2 - oy) * mix;
+      m.faces.map(f => {
+        const pts = f.v.map(i => [cx + qs[i][0] * k, cy + qs[i][1] * k, qs[i][2]]);
+        return { pts: pts, z: pts.reduce((t, q) => t + q[2], 0) / pts.length, hue: f.hue };
+      }).sort((A, B) => A.z - B.z).forEach(f => {
+        const q = document.createElementNS(NS, 'polygon');
+        q.setAttribute('points', f.pts.map(v => v[0].toFixed(3) + ',' + v[1].toFixed(3)).join(' '));
+        q.setAttribute('fill', 'hsl(' + f.hue + ',64%,72%)');
+        q.setAttribute('stroke', 'hsl(' + f.hue + ',42%,46%)');
+        q.setAttribute('stroke-width', '0.045');
+        cv.appendChild(q);
+      });
+      return;
+    }
     TILES.forEach((t, i) => {
       const p = document.createElementNS(NS, 'polygon');
       p.setAttribute('points', vertsOf(t).map(v => v[0].toFixed(3) + ',' + v[1].toFixed(3)).join(' '));
@@ -4007,6 +4041,7 @@ LEVELS.x = { init() { initSubtabs('x'); } };
   }
 
   cv.addEventListener('pointerdown', ev => {
+    if (prog > 0.002) { if (anim) { cancelAnimationFrame(anim); anim = null; } setProg(0); return; }
     const rb = ev.target.closest ? ev.target.closest('[data-rot]') : null;
     if (rb) {
       const t2 = TILES.find(x => x.id === +rb.getAttribute('data-rot'));
@@ -4321,21 +4356,26 @@ LEVELS.x = { init() { initSubtabs('x'); } };
   $('#dw-range').addEventListener('input', e => {
     if (anim) { cancelAnimationFrame(anim); anim = null; }
     if (!FOLDED) { FOLDED = true; evaluate(); }
-    prog = (+e.target.value) / 100;
-    $('#dw-val').textContent = e.target.value + '%';
-    if (SOL) stage3(SOL);
+    setProg((+e.target.value) / 100);
   });
+  function setProg(v) {
+    prog = Math.max(0, Math.min(1, v));
+    $('#dw-range').value = Math.round(prog * 100);
+    $('#dw-val').textContent = Math.round(prog * 100) + '%';
+    draw();
+  }
+  $('#dw-unfold').addEventListener('click', () => { if (anim) { cancelAnimationFrame(anim); anim = null; } setProg(0); });
   $('#dw-fold').addEventListener('click', () => {
     if (!SOL) { FOLDED = true; evaluate(); if (!SOL) return; }
     if (!FOLDED) { FOLDED = true; evaluate(); }
     if (anim) cancelAnimationFrame(anim);
-    const t0 = performance.now(), dur = 1800;
+    setProg(0);
+    const sp = +($('#dw-speed') ? $('#dw-speed').value : 1) || 1;
+    const dur = 1800 / sp;
+    const t0 = performance.now();
     const step = now => {
       const t = Math.max(0, Math.min(1, (now - t0) / dur)), e = t * t * (3 - 2 * t);
-      prog = e;
-      $('#dw-range').value = Math.round(e * 100);
-      $('#dw-val').textContent = Math.round(e * 100) + '%';
-      stage3(SOL);
+      setProg(e);
       if (t < 1) anim = requestAnimationFrame(step); else anim = null;
     };
     anim = requestAnimationFrame(step);
