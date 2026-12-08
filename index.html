@@ -863,13 +863,12 @@ body.wsmode>header,body.wsmode>main{display:none}
   <div class="sub">
     <div class="card">
       <h2>摺紙圖樣（動手做）　<span class="tag">自由拖放，自己砌</span></h2>
-      <p class="hint">由下面<b>揀形狀</b>放上畫布，然後拖到想要的位置。把兩塊的<b>頂點對齊</b>（近距離會自動吸住）就會連成一塊。砌好之後，右邊會即時話你知<b>摺唔摺得成、摺成邊一種立體</b>。</p>
+      <p class="hint">由下面<b>揀形狀</b>放上畫布，然後拖到想要的位置。把兩塊的<b>頂點對齊</b>（近距離會自動吸住）就會連成一塊。撳一下形狀＝選中，它的右上角會出現 <b>↻</b>，撳一下就轉一個角度。砌好之後，右邊會即時話你知<b>摺唔摺得成、摺成邊一種立體</b>。</p>
       <div class="pillrow" id="dw-pal"></div>
       <div class="row dyrow">
         <div class="stagewrap">
           <svg id="dw-canvas" viewBox="-5 -3.4 10 6.8" preserveAspectRatio="xMidYMid meet"></svg>
           <div class="ctl" style="gap:6px;margin-top:10px;flex-wrap:wrap">
-            <button type="button" class="btn sm" id="dw-rot">↻ 旋轉</button>
             <button type="button" class="btn sm" id="dw-del">🗑 刪除</button>
             <button type="button" class="btn sm" id="dw-clear">清空</button>
             <button type="button" class="btn sm" id="dw-demo1">示範：正方體</button>
@@ -3960,9 +3959,33 @@ LEVELS.x = { init() { initSubtabs('x'); } };
       p.dataset.id = t.id;
       cv.appendChild(p);
     });
+    const selT = TILES.find(t => t.id === SEL);
+    if (!selT) return;
+    {
+      const t = selT;
+      const vs = vertsOf(t);
+      const mx = Math.max.apply(null, vs.map(v => v[0])), my = Math.max.apply(null, vs.map(v => v[1]));
+      const cx = mx + 0.16, cy = my + 0.44;
+      const g = document.createElementNS(NS, 'g');
+      g.setAttribute('data-rot', t.id);
+      g.style.cursor = 'pointer';
+      const c = document.createElementNS(NS, 'circle');
+      c.setAttribute('cx', cx); c.setAttribute('cy', cy); c.setAttribute('r', 0.3);
+      c.setAttribute('fill', 'var(--card)'); c.setAttribute('stroke', 'currentColor'); c.setAttribute('stroke-width', 0.04);
+      const tx = document.createElementNS(NS, 'text');
+      tx.setAttribute('x', cx); tx.setAttribute('y', cy + 0.13); tx.setAttribute('text-anchor', 'middle');
+      tx.setAttribute('font-size', 0.42); tx.setAttribute('fill', 'currentColor'); tx.textContent = '↻';
+      g.appendChild(c); g.appendChild(tx); cv.appendChild(g);
+    }
   }
 
   cv.addEventListener('pointerdown', ev => {
+    const rb = ev.target.closest ? ev.target.closest('[data-rot]') : null;
+    if (rb) {
+      const t2 = TILES.find(x => x.id === +rb.getAttribute('data-rot'));
+      if (t2) { t2.rot += KIND[t2.k].step * Math.PI / 180; SEL = t2.id; draw(); evaluate(); }
+      return;
+    }
     const el = ev.target.closest ? ev.target.closest('polygon') : null;
     if (el && el.dataset.id) {
       const t = TILES.find(x => x.id === +el.dataset.id);
@@ -4006,7 +4029,20 @@ LEVELS.x = { init() { initSubtabs('x'); } };
 
   /* ---------- 揀形狀 ---------- */
   const pal = $('#dw-pal');
-  pal.innerHTML = Object.keys(KIND).map(k => '<button type="button" data-k="' + k + '">' + KIND[k].name + '</button>').join('');
+  pal.innerHTML = Object.keys(KIND).map(k => {
+    const P = KIND[k].v.map(p => [p[0], -p[1]]);            /* y 反轉，令三角形尖向上 */
+    const xs = P.map(p => p[0]), ys = P.map(p => p[1]), pad = 0.18;
+    const x0 = Math.min.apply(null, xs) - pad, y0 = Math.min.apply(null, ys) - pad;
+    const w = Math.max.apply(null, xs) - Math.min.apply(null, xs) + 2 * pad;
+    const h = Math.max.apply(null, ys) - Math.min.apply(null, ys) + 2 * pad;
+    const pts = P.map(p => p[0].toFixed(3) + ',' + p[1].toFixed(3)).join(' ');
+    return '<button type="button" data-k="' + k + '" title="' + KIND[k].name + '" aria-label="' + KIND[k].name + '"'
+      + ' style="padding:5px 9px">'
+      + '<svg viewBox="' + x0.toFixed(3) + ' ' + y0.toFixed(3) + ' ' + w.toFixed(3) + ' ' + h.toFixed(3) + '"'
+      + ' style="height:30px;width:auto;display:block">'
+      + '<polygon points="' + pts + '" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width=".055"/>'
+      + '</svg></button>';
+  }).join('');
   pal.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     addTile(b.dataset.k);
@@ -4020,10 +4056,6 @@ LEVELS.x = { init() { initSubtabs('x'); } };
     }
     TILES.push(t); SEL = t.id; draw(); evaluate();
   }
-  $('#dw-rot').addEventListener('click', () => {
-    const t = TILES.find(x => x.id === SEL); if (!t) return;
-    t.rot += KIND[t.k].step * Math.PI / 180; draw(); evaluate();
-  });
   $('#dw-del').addEventListener('click', () => {
     TILES = TILES.filter(x => x.id !== SEL); SEL = null; draw(); evaluate();
   });
