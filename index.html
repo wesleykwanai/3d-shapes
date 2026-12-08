@@ -279,8 +279,11 @@ table.count tbody tr.on{background:var(--soft);box-shadow:inset 3px 0 0 var(--ba
 /* 摺紙圖樣：縮細展示區，令 iPad 一屏睇完 */
 #p5-net{width:74%;max-width:440px}
 /* 動手做：方格砌展開圖 */
-.dyrow{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start}
-.dyrow>*{flex:1 1 320px;min-width:0}
+.dyrow{display:flex;gap:20px;flex-wrap:wrap;align-items:center;flex-direction:column}
+.dyrow>*{flex:0 0 auto;width:100%;min-width:0}
+.dyrow .stagewrap,.dyrow .panel{max-width:640px;margin:0 auto}
+#dw-stage{width:74%;max-width:440px;margin:0 auto}
+#dw-stage svg{max-height:min(300px,30vh)}
 #dy-stage{width:100%;max-width:none}
 #dy-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;max-width:330px;margin:0 auto}
 #dw-canvas{width:100%;aspect-ratio:10/6.8;display:block;touch-action:none;background:var(--card);border:2px solid var(--line);border-radius:14px}
@@ -740,9 +743,9 @@ body.wsmode>header,body.wsmode>main{display:none}
     <button type="button">① 截面</button>
     <button type="button">② 頂點·稜·面</button>
     <button type="button">③ 摺紙圖樣</button>
-    <button type="button">④ 球</button>
-    <button type="button">⑤ 練習</button>
-    <button type="button">⑥ 動手做</button>
+    <button type="button">④ 摺紙圖樣（動手做）</button>
+    <button type="button">⑤ 球</button>
+    <button type="button">⑥ 練習</button>
   </div>
 
   <div class="sub">
@@ -831,6 +834,38 @@ body.wsmode>header,body.wsmode>main{display:none}
 
   <div class="sub">
     <div class="card">
+      <h2>摺紙圖樣（動手做）　<span class="tag">自由拖放，自己砌</span></h2>
+      <p class="hint">由上面<b>直接把形狀拖落畫布</b>（或者撳一下），然後拖到想要的位置。把兩塊的<b>頂點對齊</b>（近距離會自動吸住）就會連成一塊。撳一下形狀＝選中，它的右上角會出現 <b>↻</b>，撳一下就轉一個角度。砌好之後，右邊會即時話你知<b>摺唔摺得成、摺成邊一種立體</b>。</p>
+      <div class="pillrow" id="dw-pal"></div>
+      <div class="row dyrow">
+        <div class="stagewrap">
+          <svg id="dw-canvas" viewBox="-5 -3.4 10 6.8" preserveAspectRatio="xMidYMid meet"></svg>
+          <div class="ctl" style="gap:6px;margin-top:10px;flex-wrap:wrap">
+            <button type="button" class="btn sm" id="dw-del">🗑 刪除</button>
+            <button type="button" class="btn sm" id="dw-clear">清空</button>
+            <button type="button" class="btn sm" id="dw-demo1">示範：正方體</button>
+            <button type="button" class="btn sm" id="dw-demo2">示範：六角柱</button>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="stage" id="dw-stage"></div>
+          <div class="ctl"><label>摺合度：</label><input type="range" id="dw-range" min="0" max="100" value="0" style="flex:1;min-width:120px;accent-color:var(--base)"><span id="dw-val" class="muted" style="min-width:46px;text-align:right">0%</span></div>
+          <div class="ctl"><button type="button" class="btn sm primary" id="dw-fold">▶ 摺起佢</button></div>
+          <div class="chant" style="text-align:left;margin-top:6px">貼邊的方法：拖住一塊形狀，把它的<b>一個頂點</b>拖近另一塊的頂點，放手就會<b>自動吸埋</b>。貼好邊之後可以用 <b>↻ 旋轉</b> 試不同方向。</div>
+          <div id="dw-verdict" class="fb show" style="margin-top:10px"></div>
+        </div>
+      </div>
+      <details class="teacher"><summary>紅線（老師要知道）</summary><div class="body">
+        <ul>
+          <li>課程要求學生<b>製作正方體和長方體的摺紙圖樣</b>；這一頁可以砌出正方體、長方體、三角柱、六角柱等多種展開圖，其他立體屬<b>增潤</b>。</li>
+          <li>系統<b>不是</b>比對標準答案，而是真的把學生的設計<b>摺起來</b>，再檢查每一條邊是否剛好兩塊面共用——摺得成就是摺得成。</li>
+          <li>課程<b>不要求</b>學生背出 11 種展開圖，也不要求證明「為何只有 11 種」。</li>
+        </ul>
+      </div></details>
+    </div>
+  </div>
+<div class="sub">
+    <div class="card">
       <h2>球的基本性質　<span class="tag">切一刀，永遠是圓</span></h2>
       <p class="hint">課程用<b>圓的概念</b>帶出球：球上<b>所有點跟球心的距離相同</b>；球的<b>所有截面都是圓</b>。左右拉<b>切刀位置</b>、再拉<b>傾斜</b>改斜切角度——<b>無論點切，截面都係圓</b>。</p>
       <div class="row">
@@ -860,39 +895,7 @@ body.wsmode>header,body.wsmode>main{display:none}
     </div>
   </div>
 
-  <div class="sub">
-    <div class="card">
-      <h2>摺紙圖樣（動手做）　<span class="tag">自由拖放，自己砌</span></h2>
-      <p class="hint">由上面<b>直接把形狀拖落畫布</b>（或者撳一下），然後拖到想要的位置。把兩塊的<b>頂點對齊</b>（近距離會自動吸住）就會連成一塊。撳一下形狀＝選中，它的右上角會出現 <b>↻</b>，撳一下就轉一個角度。砌好之後，右邊會即時話你知<b>摺唔摺得成、摺成邊一種立體</b>。</p>
-      <div class="pillrow" id="dw-pal"></div>
-      <div class="row dyrow">
-        <div class="stagewrap">
-          <svg id="dw-canvas" viewBox="-5 -3.4 10 6.8" preserveAspectRatio="xMidYMid meet"></svg>
-          <div class="ctl" style="gap:6px;margin-top:10px;flex-wrap:wrap">
-            <button type="button" class="btn sm" id="dw-del">🗑 刪除</button>
-            <button type="button" class="btn sm" id="dw-clear">清空</button>
-            <button type="button" class="btn sm" id="dw-demo1">示範：正方體</button>
-            <button type="button" class="btn sm" id="dw-demo2">示範：六角柱</button>
-          </div>
-          <div id="dw-verdict" class="fb show" style="margin-top:10px"></div>
-        </div>
-        <div class="panel">
-          <div class="stage" id="dw-stage"></div>
-          <div class="ctl"><label>摺合度：</label><input type="range" id="dw-range" min="0" max="100" value="0" style="flex:1;min-width:120px;accent-color:var(--base)"><span id="dw-val" class="muted" style="min-width:46px;text-align:right">0%</span></div>
-          <div class="ctl"><button type="button" class="btn sm primary" id="dw-fold">▶ 摺起佢</button></div>
-          <div class="chant" style="text-align:left;margin-top:6px">貼邊的方法：拖住一塊形狀，把它的<b>一個頂點</b>拖近另一塊的頂點，放手就會<b>自動吸埋</b>。貼好邊之後可以用 <b>↻ 旋轉</b> 試不同方向。</div>
-        </div>
-      </div>
-      <details class="teacher"><summary>紅線（老師要知道）</summary><div class="body">
-        <ul>
-          <li>課程要求學生<b>製作正方體和長方體的摺紙圖樣</b>；這一頁可以砌出正方體、長方體、三角柱、六角柱等多種展開圖，其他立體屬<b>增潤</b>。</li>
-          <li>系統<b>不是</b>比對標準答案，而是真的把學生的設計<b>摺起來</b>，再檢查每一條邊是否剛好兩塊面共用——摺得成就是摺得成。</li>
-          <li>課程<b>不要求</b>學生背出 11 種展開圖，也不要求證明「為何只有 11 種」。</li>
-        </ul>
-      </div></details>
-    </div>
-  </div>
-</section>
+  </section>
 <!-- ============================== P6 ============================== -->
 <section class="page" id="p6">
   <h2 style="font-size:clamp(22px,3.6vw,29px)">小六 · 體積(二)・對稱</h2>
@@ -3941,6 +3944,7 @@ LEVELS.x = { init() { initSubtabs('x'); } };
   const vertsOf = t => KIND[t.k].v.map(p => { const q = rot2(p, t.rot); return [q[0] + t.x, q[1] + t.y]; });
 
   let TILES = [], SEQ = 0, SEL = null, drag = null, prog = 0, st3 = null, anim = null;
+  let FOLDED = false, SIG = '';   /* 未按「摺起佢」之前唔講摺唔摺得成 */
 
   /* ---------- 2D 畫布 ---------- */
   function toWorld(ev) {
@@ -4216,6 +4220,8 @@ LEVELS.x = { init() { initSubtabs('x'); } };
   let SOL = null;
   function evaluate() {
     const out = $('#dw-verdict');
+    const sig = TILES.map(t => t.k + t.x.toFixed(2) + t.y.toFixed(2) + t.rot.toFixed(2)).join('|');
+    if (sig !== SIG) { SIG = sig; FOLDED = false; }
     if (!TILES.length) {
       out.className = 'fb show';
       out.innerHTML = '畫布空白。由上面揀形狀放上去，把<b>邊對齊</b>就會連起來。';
@@ -4236,12 +4242,15 @@ LEVELS.x = { init() { initSubtabs('x'); } };
     }
     const sol = solve(faces, H);
     SOL = { faces: faces, H: H, a: sol.a, b: sol.b, ok: sol.e === 0 };
-    if (sol.e === 0) {
+    if (!FOLDED) {
+      out.className = 'fb show';
+      out.innerHTML = '共 <b>' + n + '</b> 塊，已經連成一塊。按「<b>▶ 摺起佢</b>」（或拉摺合度），看看它摺唔摺得成。';
+    } else if (sol.e === 0) {
       out.className = 'fb show caption okc';
-      out.innerHTML = '✅ <b>摺得成！</b>這是 <b>' + nameOf(faces.map(f => f.k)) + '</b> 的展開圖（' + n + ' 個面）。拉右邊滑桿或按「摺起佢」。';
+      out.innerHTML = '✅ <b>摺得成！</b>這是 <b>' + nameOf(faces.map(f => f.k)) + '</b> 的展開圖（' + n + ' 個面，' + H.length + ' 條摺線）。';
     } else {
       out.className = 'fb show caption badc';
-      out.innerHTML = '❌ <b>摺唔成。</b>摺起之後有 <b>' + sol.e + '</b> 條邊駁唔埋——即是有面重疊或者有空隙。試試移動其中一塊。';
+      out.innerHTML = '❌ <b>摺唔成。</b>摺起之後有 <b>' + sol.e + '</b> 條邊駁唔埋——即是有面重疊、也有面空了。試試移動其中一塊。';
     }
     stage3(SOL);
   }
@@ -4266,16 +4275,18 @@ LEVELS.x = { init() { initSubtabs('x'); } };
 
   $('#dw-range').addEventListener('input', e => {
     if (anim) { cancelAnimationFrame(anim); anim = null; }
+    if (!FOLDED) { FOLDED = true; evaluate(); }
     prog = (+e.target.value) / 100;
     $('#dw-val').textContent = e.target.value + '%';
     if (SOL) stage3(SOL);
   });
   $('#dw-fold').addEventListener('click', () => {
-    if (!SOL) { evaluate(); if (!SOL) return; }
+    if (!SOL) { FOLDED = true; evaluate(); if (!SOL) return; }
+    if (!FOLDED) { FOLDED = true; evaluate(); }
     if (anim) cancelAnimationFrame(anim);
     const t0 = performance.now(), dur = 1800;
     const step = now => {
-      const t = Math.min(1, (now - t0) / dur), e = t * t * (3 - 2 * t);
+      const t = Math.max(0, Math.min(1, (now - t0) / dur)), e = t * t * (3 - 2 * t);
       prog = e;
       $('#dw-range').value = Math.round(e * 100);
       $('#dw-val').textContent = Math.round(e * 100) + '%';
