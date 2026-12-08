@@ -283,6 +283,7 @@ table.count tbody tr.on{background:var(--soft);box-shadow:inset 3px 0 0 var(--ba
 .dyrow>*{flex:1 1 320px;min-width:0}
 #dy-stage{width:100%;max-width:none}
 #dy-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;max-width:330px;margin:0 auto}
+#dw-canvas{width:100%;aspect-ratio:10/6.8;display:block;touch-action:none;background:var(--card);border:2px solid var(--line);border-radius:14px}
 .dycell{aspect-ratio:1;border:1.5px dashed var(--line);border-radius:9px;background:transparent;cursor:pointer;padding:0;transition:background .12s,border-color .12s}
 .dycell.on{border-style:solid;border-color:#8a9a92}
 .dycell:active{transform:scale(.94)}
@@ -861,29 +862,33 @@ body.wsmode>header,body.wsmode>main{display:none}
 
   <div class="sub">
     <div class="card">
-      <h2>摺紙圖樣（動手做）　<span class="tag">自己砌一張展開圖</span></h2>
-      <p class="hint">撳格子<b>放／拎走</b>正方形，砌出你自己的展開圖。放夠 <b>6 格</b>而且連成一塊，右邊就會<b>即時話你知摺唔摺得成</b>；摺得成就拉滑桿或者按<b>▶ 摺起佢</b>，睇你自己的設計變成正方體。</p>
+      <h2>摺紙圖樣（動手做）　<span class="tag">自由拖放，自己砌</span></h2>
+      <p class="hint">由下面<b>揀形狀</b>放上畫布，然後拖到想要的位置。把兩塊的<b>頂點對齊</b>（近距離會自動吸住）就會連成一塊。砌好之後，右邊會即時話你知<b>摺唔摺得成、摺成邊一種立體</b>。</p>
+      <div class="pillrow" id="dw-pal"></div>
       <div class="row dyrow">
         <div class="stagewrap">
-          <div id="dy-grid"></div>
-          <div id="dy-verdict" class="fb show" style="margin-top:12px"></div>
+          <svg id="dw-canvas" viewBox="-5 -3.4 10 6.8" preserveAspectRatio="xMidYMid meet"></svg>
+          <div class="ctl" style="gap:6px;margin-top:10px;flex-wrap:wrap">
+            <button type="button" class="btn sm" id="dw-rot">↻ 旋轉</button>
+            <button type="button" class="btn sm" id="dw-del">🗑 刪除</button>
+            <button type="button" class="btn sm" id="dw-clear">清空</button>
+            <button type="button" class="btn sm" id="dw-demo1">示範：正方體</button>
+            <button type="button" class="btn sm" id="dw-demo2">示範：六角柱</button>
+          </div>
+          <div id="dw-verdict" class="fb show" style="margin-top:10px"></div>
         </div>
         <div class="panel">
-          <div class="stage" id="dy-stage"></div>
-          <div class="ctl"><label>摺合度：</label><input type="range" id="dy-range" min="0" max="100" value="0" style="flex:1;min-width:120px;accent-color:var(--base)"><span id="dy-val" class="muted" style="min-width:46px;text-align:right">0%</span></div>
-          <div class="ctl" style="gap:6px">
-            <button type="button" class="btn sm primary" id="dy-fold">▶ 摺起佢</button>
-            <button type="button" class="btn sm" id="dy-rand">隨機示範</button>
-            <button type="button" class="btn sm" id="dy-clear">清空</button>
-          </div>
-          <div class="chant" style="text-align:left;margin-top:6px">一張紙要摺成正方體，需要 <b>6 個全等的正方形</b>，而且<b>連成一塊</b>（唔可以分開兩堆）。</div>
+          <div class="stage" id="dw-stage"></div>
+          <div class="ctl"><label>摺合度：</label><input type="range" id="dw-range" min="0" max="100" value="0" style="flex:1;min-width:120px;accent-color:var(--base)"><span id="dw-val" class="muted" style="min-width:46px;text-align:right">0%</span></div>
+          <div class="ctl"><button type="button" class="btn sm primary" id="dw-fold">▶ 摺起佢</button></div>
+          <div class="chant" style="text-align:left;margin-top:6px">貼邊的方法：拖住一塊形狀，把它的<b>一個頂點</b>拖近另一塊的頂點，放手就會<b>自動吸埋</b>。貼好邊之後可以用 <b>↻ 旋轉</b> 試不同方向。</div>
         </div>
       </div>
       <details class="teacher"><summary>紅線（老師要知道）</summary><div class="body">
         <ul>
-          <li>課程要求學生<b>製作正方體和長方體的摺紙圖樣</b>，這一頁做的就是正方體那部分（長方體需要 3 種不同大小的面，方格做不出來）。</li>
-          <li>課程<b>不要求</b>學生證明「為何只有 11 種」，也不要求背出 11 種。</li>
-          <li>常見困難：把 6 格砌成兩堆、砌出「T 字但多一格」等摺不成的形狀，仍然以為可以摺——這一頁即時給回饋。</li>
+          <li>課程要求學生<b>製作正方體和長方體的摺紙圖樣</b>；這一頁可以砌出正方體、長方體、三角柱、六角柱等多種展開圖，其他立體屬<b>增潤</b>。</li>
+          <li>系統<b>不是</b>比對標準答案，而是真的把學生的設計<b>摺起來</b>，再檢查每一條邊是否剛好兩塊面共用——摺得成就是摺得成。</li>
+          <li>課程<b>不要求</b>學生背出 11 種展開圖，也不要求證明「為何只有 11 種」。</li>
         </ul>
       </div></details>
     </div>
@@ -3914,145 +3919,327 @@ LEVELS.x = { init() { initSubtabs('x'); } };
   });
 })();
 
-/* ===================== ⑥ 摺紙圖樣（動手做） ===================== */
+/* ===================== ⑥ 摺紙圖樣（動手做）— 自由拖放 ===================== */
 (function () {
-  const host = document.getElementById('dy-grid');
-  if (!host) return;
-  const COLS = 6, ROWS = 5, HUES = [4, 38, 52, 148, 196, 268];
-  const cells = new Set();
-  const key = (x, y) => x + ',' + y;
-  let dyStage = null, dyP = 1, dyRAF = null, dyValid = null;
+  const cv = document.getElementById('dw-canvas');
+  if (!cv) return;
+  const NS = 'http://www.w3.org/2000/svg';
+  const VB = { x: -5, y: -3.4, w: 10, h: 6.8 };
+  const HUES = [4, 38, 52, 148, 196, 268];
 
-  for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
-    const b = document.createElement('button');
-    b.type = 'button'; b.className = 'dycell';
-    b.dataset.x = x; b.dataset.y = y;
-    b.setAttribute('aria-label', '第 ' + (y + 1) + ' 行第 ' + (x + 1) + ' 格');
-    b.addEventListener('click', () => {
-      const k = key(x, y);
-      if (cells.has(k)) cells.delete(k); else cells.add(k);
-      if (dyRAF) { cancelAnimationFrame(dyRAF); dyRAF = null; }
-      dyP = 1; $('#dy-range').value = 0; $('#dy-val').textContent = '0%';
-      update();
+  function reg(n, off) {
+    const R = 1 / (2 * Math.sin(Math.PI / n)), a = [];
+    for (let i = 0; i < n; i++) { const t = off + i * 2 * Math.PI / n; a.push([R * Math.cos(t), R * Math.sin(t)]); }
+    return a;
+  }
+  const KIND = {
+    sq: { name: '正方形', step: 90, v: reg(4, Math.PI / 4) },
+    rect: { name: '長方形 2×1', step: 90, v: [[-.5, -.5], [1.5, -.5], [1.5, .5], [-.5, .5]] },
+    tri: { name: '正三角形', step: 60, v: reg(3, Math.PI / 2) },
+    hex: { name: '正六邊形', step: 60, v: reg(6, 0) }
+  };
+  const rot2 = (p, a) => [p[0] * Math.cos(a) - p[1] * Math.sin(a), p[0] * Math.sin(a) + p[1] * Math.cos(a)];
+  const vertsOf = t => KIND[t.k].v.map(p => { const q = rot2(p, t.rot); return [q[0] + t.x, q[1] + t.y]; });
+
+  let TILES = [], SEQ = 0, SEL = null, drag = null, prog = 0, st3 = null, anim = null;
+
+  /* ---------- 2D 畫布 ---------- */
+  function toWorld(ev) {
+    const r = cv.getBoundingClientRect();
+    return [VB.x + (ev.clientX - r.left) / r.width * VB.w, VB.y + (ev.clientY - r.top) / r.height * VB.h];
+  }
+  function draw() {
+    while (cv.firstChild) cv.removeChild(cv.firstChild);
+    TILES.forEach((t, i) => {
+      const p = document.createElementNS(NS, 'polygon');
+      p.setAttribute('points', vertsOf(t).map(v => v[0].toFixed(3) + ',' + v[1].toFixed(3)).join(' '));
+      p.setAttribute('fill', 'hsl(' + HUES[i % HUES.length] + ',62%,76%)');
+      p.setAttribute('stroke', t.id === SEL ? 'currentColor' : '#8a9a92');
+      p.setAttribute('stroke-width', t.id === SEL ? 0.085 : 0.035);
+      p.style.cursor = 'grab';
+      p.dataset.id = t.id;
+      cv.appendChild(p);
     });
-    host.appendChild(b);
   }
 
-  function cellArr() {
-    return [...cells].map(t => t.split(',').map(Number)).sort((a, b) => a[1] - b[1] || a[0] - b[0]);
+  cv.addEventListener('pointerdown', ev => {
+    const el = ev.target.closest ? ev.target.closest('polygon') : null;
+    if (el && el.dataset.id) {
+      const t = TILES.find(x => x.id === +el.dataset.id);
+      if (!t) return;
+      SEL = t.id;
+      const w = toWorld(ev);
+      drag = { id: t.id, ox: w[0] - t.x, oy: w[1] - t.y, moved: false };
+      try { cv.setPointerCapture(ev.pointerId); } catch (_) { }
+      draw();
+    } else { SEL = null; draw(); }
+  });
+  cv.addEventListener('pointermove', ev => {
+    if (!drag) return;
+    const t = TILES.find(x => x.id === drag.id); if (!t) return;
+    const w = toWorld(ev);
+    t.x = w[0] - drag.ox; t.y = w[1] - drag.oy; drag.moved = true;
+    draw();
+  });
+  cv.addEventListener('pointerup', () => {
+    if (!drag) return;
+    const t = TILES.find(x => x.id === drag.id);
+    if (t && drag.moved) snapTile(t);
+    drag = null; draw(); evaluate();
+  });
+  cv.addEventListener('pointercancel', () => { drag = null; });
+
+  function snapTile(t) {
+    const vs = vertsOf(t);
+    let best = null;
+    TILES.forEach(o => {
+      if (o.id === t.id) return;
+      vertsOf(o).forEach(v => vs.forEach(w => {
+        const d = Math.hypot(v[0] - w[0], v[1] - w[1]);
+        if (d < 0.36 && (!best || d < best.d)) best = { d, dx: v[0] - w[0], dy: v[1] - w[1] };
+      }));
+    });
+    if (best) { t.x += best.dx; t.y += best.dy; }
+    t.x = Math.max(VB.x + 1, Math.min(VB.x + VB.w - 1, t.x));
+    t.y = Math.max(VB.y + 1, Math.min(VB.y + VB.h - 1, t.y));
   }
-  function connected(cs) {
-    if (!cs.length) return true;
-    const set = new Set(cs.map(c => key(c[0], c[1])));
-    const seen = new Set([key(cs[0][0], cs[0][1])]);
-    const q = [cs[0]];
+
+  /* ---------- 揀形狀 ---------- */
+  const pal = $('#dw-pal');
+  pal.innerHTML = Object.keys(KIND).map(k => '<button type="button" data-k="' + k + '">' + KIND[k].name + '</button>').join('');
+  pal.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    addTile(b.dataset.k);
+  });
+  function addTile(k) {
+    const t = { id: ++SEQ, k: k, x: 0, y: 0, rot: 0 };
+    let placed = false;
+    for (let i = 0; i < 60 && !placed; i++) {
+      const x = (i % 6) - 2.5, y = Math.floor(i / 6) * 1.2 - 2.4;
+      if (!TILES.some(o => Math.hypot(o.x - x, o.y - y) < 0.95)) { t.x = x; t.y = y; placed = true; }
+    }
+    TILES.push(t); SEL = t.id; draw(); evaluate();
+  }
+  $('#dw-rot').addEventListener('click', () => {
+    const t = TILES.find(x => x.id === SEL); if (!t) return;
+    t.rot += KIND[t.k].step * Math.PI / 180; draw(); evaluate();
+  });
+  $('#dw-del').addEventListener('click', () => {
+    TILES = TILES.filter(x => x.id !== SEL); SEL = null; draw(); evaluate();
+  });
+  $('#dw-clear').addEventListener('click', () => {
+    TILES = []; SEL = null; draw(); evaluate();
+  });
+  function place(list) {
+    TILES = []; SEL = null;
+    list.forEach((o, i) => { TILES.push({ id: ++SEQ, k: o[0], x: o[1], y: o[2], rot: (o[3] || 0) * Math.PI / 180 }); });
+    draw(); evaluate();
+  }
+  $('#dw-demo1').addEventListener('click', () => place([
+    ['sq', 0, -1.5], ['sq', 0, -0.5], ['sq', 0, 0.5], ['sq', 0, 1.5], ['sq', -1, 0.5], ['sq', 1, 0.5]
+  ]));
+  $('#dw-demo2').addEventListener('click', () => place([
+    ['sq', -2.5, 0], ['sq', -1.5, 0], ['sq', -0.5, 0], ['sq', 0.5, 0], ['sq', 1.5, 0], ['sq', 2.5, 0],
+    ['hex', -2.5, 1.366], ['hex', 2.5, -1.366]
+  ]));
+
+  /* ---------- 幾何：摺合 ---------- */
+  /* 數值正規化：-1e-16 與 0 要當成同一個頂點（toFixed 會變成 "-0.0000"） */
+  const rnd = (v, n) => { const q = Math.round(v * n) / n; return q === 0 ? 0 : q; };
+  const ek2 = (a, b) => {
+    const A = rnd(a[0], 1e4) + ',' + rnd(a[1], 1e4), B = rnd(b[0], 1e4) + ',' + rnd(b[1], 1e4);
+    return A < B ? A + '|' + B : B + '|' + A;
+  };
+  function faces2D() {
+    return TILES.map(t => ({ poly: vertsOf(t), k: t.k }));
+  }
+  function hingesOf(faces) {
+    const em = new Map();
+    faces.forEach((f, fi) => f.poly.forEach((v, i) => {
+      const w = f.poly[(i + 1) % f.poly.length], k = ek2(v, w);
+      if (!em.has(k)) em.set(k, []);
+      em.get(k).push({ fi: fi, a: v, b: w });
+    }));
+    const H = [];
+    em.forEach(list => { if (list.length === 2) { H.push({ p: list[0].fi, c: list[1].fi, a: list[0].a, b: list[0].b }); } });
+    return H;
+  }
+  /* 繞軸旋轉（Rodrigues）：回傳 3x3 */
+  function rotM(u, ang) {
+    const c = Math.cos(ang), s = Math.sin(ang), t = 1 - c, x = u[0], y = u[1], z = u[2];
+    return [t * x * x + c, t * x * y - s * z, t * x * z + s * y,
+      t * x * y + s * z, t * y * y + c, t * y * z - s * x,
+      t * x * z - s * y, t * y * z + s * x, t * z * z + c];
+  }
+  const mv = (R, p) => [R[0] * p[0] + R[1] * p[1] + R[2] * p[2], R[3] * p[0] + R[4] * p[1] + R[5] * p[2], R[6] * p[0] + R[7] * p[1] + R[8] * p[2]];
+  const compose = (A, B) => {
+    const C = new Array(9).fill(0);
+    for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) for (let k = 0; k < 3; k++) C[i * 3 + j] += A[i * 3 + k] * B[k * 3 + j];
+    return C;
+  };
+
+  function foldAll(faces, H, aRect, aOther, p) {
+    const n = faces.length;
+    const X = new Array(n).fill(null);
+    const I = [1, 0, 0, 0, 1, 0, 0, 0, 1];
+    X[0] = { R: I, t: [0, 0, 0] };
+    const adj = Array.from({ length: n }, () => []);
+    H.forEach((h, i) => { adj[h.c].push(i); adj[h.p].push(i); });
+    const q = [0];
     while (q.length) {
-      const c = q.shift();
-      [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(d => {
-        const k = key(c[0] + d[0], c[1] + d[1]);
-        if (set.has(k) && !seen.has(k)) { seen.add(k); q.push([c[0] + d[0], c[1] + d[1]]); }
+      const f = q.shift();
+      adj[f].forEach(hi => {
+        const h = H[hi], other = h.p === f ? h.c : h.p;
+        if (X[other]) return;
+        const A = X[f];
+        const a3 = [mv(A.R, [h.a[0], h.a[1], 0])[0] + A.t[0], mv(A.R, [h.a[0], h.a[1], 0])[1] + A.t[1], mv(A.R, [h.a[0], h.a[1], 0])[2] + A.t[2]];
+        const b3 = [mv(A.R, [h.b[0], h.b[1], 0])[0] + A.t[0], mv(A.R, [h.b[0], h.b[1], 0])[1] + A.t[1], mv(A.R, [h.b[0], h.b[1], 0])[2] + A.t[2]];
+        const d = [b3[0] - a3[0], b3[1] - a3[1], b3[2] - a3[2]];
+        const dl = Math.hypot(d[0], d[1], d[2]) || 1;
+        const u = [d[0] / dl, d[1] / dl, d[2] / dl];
+        const both = faces[h.p].k === 'rect' || faces[h.p].k === 'sq';
+        const others = faces[h.c].k === 'rect' || faces[h.c].k === 'sq';
+        const ang = (both && others) ? aRect : aOther;
+        const Rl = rotM(u, ang * p);
+        const R2 = compose(Rl, A.R);
+        const tmp = [A.t[0] - a3[0], A.t[1] - a3[1], A.t[2] - a3[2]];
+        const mt = mv(Rl, tmp);
+        X[other] = { R: R2, t: [mt[0] + a3[0], mt[1] + a3[1], mt[2] + a3[2]] };
+        q.push(other);
       });
     }
-    return seen.size === cs.length;
-  }
-
-  function update() {
-    const cs = cellArr();
-    const out = $('#dy-verdict');
-    $$('.dycell', host).forEach(b => {
-      const x = +b.dataset.x, y = +b.dataset.y, on = cells.has(key(x, y));
-      b.classList.toggle('on', on);
-      const i = cs.findIndex(c => c[0] === x && c[1] === y);
-      b.style.background = on ? 'hsl(' + HUES[i % HUES.length] + ',62%,70%)' : '';
+    const verts = [], outF = [];
+    faces.forEach((f, fi) => {
+      const Xf = X[fi] || { R: I, t: [0, 0, 0] };
+      const idx = [];
+      f.poly.forEach(v => {
+        const q3 = mv(Xf.R, [v[0], v[1], 0]);
+        verts.push([q3[0] + Xf.t[0], q3[1] + Xf.t[1], q3[2] + Xf.t[2]]);
+        idx.push(verts.length - 1);
+      });
+      outF.push({ v: idx, hue: HUES[fi % HUES.length], kind: f.k });
     });
-
-    dyValid = null;
-    if (!cs.length) {
-      out.className = 'fb show';
-      out.innerHTML = '未放任何格子。正方體需要 <b>6 格</b>，而且連成一塊。';
-    } else if (cs.length < 6) {
-      out.className = 'fb show';
-      out.innerHTML = '已經放咗 <b>' + cs.length + ' 格</b>，仲差 <b>' + (6 - cs.length) + ' 格</b>。';
-    } else if (cs.length > 6) {
-      out.className = 'fb show warn';
-      out.innerHTML = '放咗 <b>' + cs.length + ' 格</b>，多咗 <b>' + (cs.length - 6) + ' 格</b>——正方體只需要 6 個正方形。';
-    } else if (!connected(cs)) {
-      out.className = 'fb show warn';
-      out.innerHTML = '<b>6 格</b>，但分成兩堆、唔連在一起。一張紙要連成一塊才摺得成。';
-    } else {
-      const faces = netFromCells(cs);
-      dyValid = isCubeNet(faces);
-      out.className = 'fb show ' + (dyValid ? 'caption okc' : 'caption badc');
-      out.innerHTML = dyValid
-        ? '✅ <b>摺得成！</b>你砌出的是正方體第 <b>' + (findNetNo(cs) || '?') + '</b> 種展開圖（全站共 11 種）。拉右邊滑桿或按「摺起佢」。'
-        : '❌ <b>摺唔成。</b>6 格雖然連成一塊，但摺起之後會有兩塊面<b>疊在同一個位置</b>，即是有面重複、也有面空了。試試移動其中一格。';
+    return { verts: verts, faces: outF };
+  }
+  /* 閉合程度：逐條 3D 邊檢查是否剛好兩塊面共用 */
+  function closureErr(m) {
+    const key = v => v.map(x => rnd(x, 1e3)).join(',');
+    const em = new Map();
+    m.faces.forEach(f => f.v.forEach((vi, i) => {
+      const a = m.verts[vi], b = m.verts[f.v[(i + 1) % f.v.length]];
+      const ka = key(a), kb = key(b);
+      const k = ka < kb ? ka + '|' + kb : kb + '|' + ka;
+      em.set(k, (em.get(k) || 0) + 1);
+    }));
+    let bad = 0, list = [];
+    em.forEach((c, k) => { if (c !== 2) { bad += Math.abs(c - 2); list.push(k); } });
+    return bad;
+  }
+  const RAD = Math.PI / 180;
+  /* 搜兩個摺角：A = 兩塊「四邊形面」之間，B = 多邊形面與四邊形面之間。
+     目標函數 = 摺起之後駁唔埋的邊數；0 就代表完全閉合。 */
+  function solve(faces, H) {
+    let best = { a: Math.PI / 2, b: Math.PI / 2, e: 1e9 };
+    for (let A = 5; A <= 175; A += 5) for (let B = 5; B <= 175; B += 5) {
+      const e = closureErr(foldAll(faces, H, A * RAD, B * RAD, 1));
+      if (e < best.e) best = { a: A * RAD, b: B * RAD, e: e };
     }
-    paintPreview(cs);
+    const A0 = best.a / RAD, B0 = best.b / RAD;
+    for (let A = Math.max(1, A0 - 4); A <= Math.min(179, A0 + 4); A += 1) {
+      for (let B = Math.max(1, B0 - 4); B <= Math.min(179, B0 + 4); B += 1) {
+        const e = closureErr(foldAll(faces, H, A * RAD, B * RAD, 1));
+        if (e < best.e) best = { a: A * RAD, b: B * RAD, e: e };
+      }
+    }
+    return best;
+  }
+  function nameOf(kinds) {
+    const c = {}, n = kinds.length;
+    kinds.forEach(k => c[k] = (c[k] || 0) + 1);
+    const q = (c.sq || 0) + (c.rect || 0);
+    if (n === 6 && q === 6 && !c.tri && !c.hex) return c.sq === 6 ? '正方體' : '長方體';
+    if (n === 5 && c.tri === 2 && q === 3 && !c.hex) return '三角柱';
+    if (n === 8 && c.hex === 2 && q === 6) return '六角柱';
+    if (n === 4 && c.tri === 4) return '正四面體';
+    if (n === 4 && c.tri === 3 && q === 1) return '三角錐';
+    if (n === 5 && c.tri === 4 && q === 1) return '四角錐';
+    return '封閉多面體（' + n + ' 個面）';
   }
 
-  let ALL_NETS = null;
-  function findNetNo(cs) {
-    if (!ALL_NETS) ALL_NETS = polyominoes(6).filter(c => isCubeNet(netFromCells(c)));
-    const t = polyCanon(cs);
-    return ALL_NETS.findIndex(c => polyCanon(c) === t) + 1;
+  /* ---------- 判斷 + 預覽 ---------- */
+  let SOL = null;
+  function evaluate() {
+    const out = $('#dw-verdict');
+    if (!TILES.length) {
+      out.className = 'fb show';
+      out.innerHTML = '畫布空白。由上面揀形狀放上去，把<b>邊對齊</b>就會連起來。';
+      SOL = null; stage3(null); return;
+    }
+    const faces = faces2D(), H = hingesOf(faces);
+    /* 連通檢查 */
+    const n = faces.length;
+    const seen = new Array(n).fill(false), q = [0]; seen[0] = true;
+    const adj = Array.from({ length: n }, () => []);
+    H.forEach(h => { adj[h.p].push(h.c); adj[h.c].push(h.p); });
+    while (q.length) { const f = q.shift(); adj[f].forEach(g => { if (!seen[g]) { seen[g] = true; q.push(g); } }); }
+    const loose = seen.filter(v => !v).length;
+    if (loose) {
+      out.className = 'fb show warn';
+      out.innerHTML = '有 <b>' + loose + '</b> 塊形狀<b>未連接</b>。把它們的邊貼住另一塊的邊（近距離會自動吸住）。';
+      SOL = null; stage3(null); return;
+    }
+    const sol = solve(faces, H);
+    SOL = { faces: faces, H: H, a: sol.a, b: sol.b, ok: sol.e === 0 };
+    if (sol.e === 0) {
+      out.className = 'fb show caption okc';
+      out.innerHTML = '✅ <b>摺得成！</b>這是 <b>' + nameOf(faces.map(f => f.k)) + '</b> 的展開圖（' + n + ' 個面）。拉右邊滑桿或按「摺起佢」。';
+    } else {
+      out.className = 'fb show caption badc';
+      out.innerHTML = '❌ <b>摺唔成。</b>摺起之後有 <b>' + sol.e + '</b> 條邊駁唔埋——即是有面重疊或者有空隙。試試移動其中一塊。';
+    }
+    stage3(SOL);
   }
 
-  function paintPreview(cs) {
-    const stage = $('#dy-stage');
-    if (!stage) return;
-    if (cs.length < 1 || !connected(cs)) { stage.innerHTML = ''; dyStage = null; return; }
-    const m = foldNet(netFromCells(cs), Math.PI / 2, dyP);
-    m.faces.forEach((f, i) => { f.hue = HUES[i % HUES.length]; });
-    /* 置中：摺合過程中模型會偏離原點，唔置中就會偏向一角而且被縮細 */
+  function stage3(sol) {
+    const host = $('#dw-stage');
+    if (!host) return;
+    if (!sol) { host.innerHTML = ''; st3 = null; return; }
+    const m = foldAll(sol.faces, sol.H, sol.a, sol.b, prog);
     const bb = bbox(m), ox = bb.lo[0] + bb.h[0] / 2, oy = bb.lo[1] + bb.h[1] / 2, oz = bb.lo[2] + bb.h[2] / 2;
     m.verts = m.verts.map(v => [v[0] - ox, v[1] - oy, v[2] - oz]);
-    const rx = .34 + (Math.PI / 2 - .34) * dyP, ry = .5 * (1 - dyP);
-    if (!dyStage) {
-      stage.innerHTML = '';
-      dyStage = new Stage(stage, m, { box: 520, boxH: 292, rx: rx, ry: ry, hue: 150, sat: 46, noCull: true });
+    /* rx/ry = 0 時正望 xy 平面（攤平的展開圖）；摺合後轉到 3/4 視角 */
+    const rx = 0.10 + 0.88 * prog, ry = 0.62 * prog;
+    if (!st3) {
+      host.innerHTML = '';
+      st3 = new Stage(host, m, { box: 520, boxH: 292, rx: rx, ry: ry, hue: 150, sat: 46, noCull: true });
     } else {
-      dyStage.setModel(m);
-      dyStage.opt.noCull = true; dyStage.rx = rx; dyStage.ry = ry; dyStage.render();
+      st3.setModel(m);
+      st3.opt.noCull = true; st3.rx = rx; st3.ry = ry; st3.render();
     }
   }
 
-  $('#dy-range').addEventListener('input', e => {
-    if (dyRAF) { cancelAnimationFrame(dyRAF); dyRAF = null; }
-    dyP = 1 - (+e.target.value) / 100;
-    $('#dy-val').textContent = e.target.value + '%';
-    paintPreview(cellArr());
+  $('#dw-range').addEventListener('input', e => {
+    if (anim) { cancelAnimationFrame(anim); anim = null; }
+    prog = (+e.target.value) / 100;
+    $('#dw-val').textContent = e.target.value + '%';
+    if (SOL) stage3(SOL);
   });
-
-  $('#dy-fold').addEventListener('click', () => {
-    if (dyRAF) cancelAnimationFrame(dyRAF);
-    const t0 = performance.now(), dur = 1700;
+  $('#dw-fold').addEventListener('click', () => {
+    if (!SOL) { evaluate(); if (!SOL) return; }
+    if (anim) cancelAnimationFrame(anim);
+    const t0 = performance.now(), dur = 1800;
     const step = now => {
       const t = Math.min(1, (now - t0) / dur), e = t * t * (3 - 2 * t);
-      dyP = 1 - e;
-      $('#dy-range').value = Math.round(e * 100);
-      $('#dy-val').textContent = Math.round(e * 100) + '%';
-      paintPreview(cellArr());
-      if (t < 1) dyRAF = requestAnimationFrame(step); else dyRAF = null;
+      prog = e;
+      $('#dw-range').value = Math.round(e * 100);
+      $('#dw-val').textContent = Math.round(e * 100) + '%';
+      stage3(SOL);
+      if (t < 1) anim = requestAnimationFrame(step); else anim = null;
     };
-    dyRAF = requestAnimationFrame(step);
+    anim = requestAnimationFrame(step);
   });
 
-  $('#dy-clear').addEventListener('click', () => {
-    cells.clear(); dyP = 1; $('#dy-range').value = 0; $('#dy-val').textContent = '0%'; update();
-  });
-
-  $('#dy-rand').addEventListener('click', () => {
-    if (!ALL_NETS) ALL_NETS = polyominoes(6).filter(c => isCubeNet(netFromCells(c)));
-    const pick = ALL_NETS[Math.floor(Math.random() * ALL_NETS.length)];
-    const xs = pick.map(p => p[0]), ys = pick.map(p => p[1]);
-    const mx = Math.min(...xs), my = Math.min(...ys);
-    cells.clear();
-    pick.forEach(p => cells.add(key(p[0] - mx + 1, p[1] - my)));
-    dyP = 1; $('#dy-range').value = 0; $('#dy-val').textContent = '0%';
-    update();
-  });
-
-  update();
+  draw(); evaluate();
 })();
 
 </script>
