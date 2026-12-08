@@ -278,6 +278,15 @@ table.count tbody tr.on{background:var(--soft);box-shadow:inset 3px 0 0 var(--ba
 #p6-beaker svg,#p6-tank svg{max-height:300px}
 /* 摺紙圖樣：縮細展示區，令 iPad 一屏睇完 */
 #p5-net{width:74%;max-width:440px}
+/* 動手做：方格砌展開圖 */
+.dyrow{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start}
+.dyrow>*{flex:1 1 320px;min-width:0}
+#dy-stage{width:100%;max-width:none}
+#dy-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;max-width:330px;margin:0 auto}
+.dycell{aspect-ratio:1;border:1.5px dashed var(--line);border-radius:9px;background:transparent;cursor:pointer;padding:0;transition:background .12s,border-color .12s}
+.dycell.on{border-style:solid;border-color:#8a9a92}
+.dycell:active{transform:scale(.94)}
+
 #p5-net svg{max-height:min(300px,30vh)}
 /* 橫向平板（矮螢幕）：收起頁首說明，令整個互動區一屏睇完 */
 @media (max-height:900px) and (min-width:1000px){
@@ -732,6 +741,7 @@ body.wsmode>header,body.wsmode>main{display:none}
     <button type="button">③ 摺紙圖樣</button>
     <button type="button">④ 球</button>
     <button type="button">⑤ 練習</button>
+    <button type="button">⑥ 動手做</button>
   </div>
 
   <div class="sub">
@@ -846,6 +856,36 @@ body.wsmode>header,body.wsmode>main{display:none}
     <div class="card">
       <h2>小五 · 立體圖形(三) · 練習</h2>
       <div id="p5-quiz"></div>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="card">
+      <h2>摺紙圖樣（動手做）　<span class="tag">自己砌一張展開圖</span></h2>
+      <p class="hint">撳格子<b>放／拎走</b>正方形，砌出你自己的展開圖。放夠 <b>6 格</b>而且連成一塊，右邊就會<b>即時話你知摺唔摺得成</b>；摺得成就拉滑桿或者按<b>▶ 摺起佢</b>，睇你自己的設計變成正方體。</p>
+      <div class="row dyrow">
+        <div class="stagewrap">
+          <div id="dy-grid"></div>
+          <div id="dy-verdict" class="fb show" style="margin-top:12px"></div>
+        </div>
+        <div class="panel">
+          <div class="stage" id="dy-stage"></div>
+          <div class="ctl"><label>摺合度：</label><input type="range" id="dy-range" min="0" max="100" value="0" style="flex:1;min-width:120px;accent-color:var(--base)"><span id="dy-val" class="muted" style="min-width:46px;text-align:right">0%</span></div>
+          <div class="ctl" style="gap:6px">
+            <button type="button" class="btn sm primary" id="dy-fold">▶ 摺起佢</button>
+            <button type="button" class="btn sm" id="dy-rand">隨機示範</button>
+            <button type="button" class="btn sm" id="dy-clear">清空</button>
+          </div>
+          <div class="chant" style="text-align:left;margin-top:6px">一張紙要摺成正方體，需要 <b>6 個全等的正方形</b>，而且<b>連成一塊</b>（唔可以分開兩堆）。</div>
+        </div>
+      </div>
+      <details class="teacher"><summary>紅線（老師要知道）</summary><div class="body">
+        <ul>
+          <li>課程要求學生<b>製作正方體和長方體的摺紙圖樣</b>，這一頁做的就是正方體那部分（長方體需要 3 種不同大小的面，方格做不出來）。</li>
+          <li>課程<b>不要求</b>學生證明「為何只有 11 種」，也不要求背出 11 種。</li>
+          <li>常見困難：把 6 格砌成兩堆、砌出「T 字但多一格」等摺不成的形狀，仍然以為可以摺——這一頁即時給回饋。</li>
+        </ul>
+      </div></details>
     </div>
   </div>
 </section>
@@ -3131,7 +3171,7 @@ LEVELS.p4 = { init() { initSubtabs('p4'); } };
     for (let i = 0; i < n; i++) {
       const base = verts.length;
       verts.push([0, H, 0], B(i), B(i + 1));
-      faces.push({ v: [base, base + 1, base + 2], kind: 'curved', hue: NET_HUES[i % NET_HUES.length] });
+      faces.push({ v: [base, base + 1, base + 2], kind: 'curved', hue: HUES[i % HUES.length] });
     }
     /* 底面圓：貼在錐底，最後 30% 才滑到扇形弧線下方相切 */
     const sd = clamp((s - 0.7) / 0.3, 0, 1);
@@ -3199,7 +3239,7 @@ LEVELS.p4 = { init() { initSubtabs('p4'); } };
   /* 每塊面一個顏色：摺起之後，學生可以追蹤「這塊面去了邊個位置」 */
   const NET_HUES = [4, 38, 52, 148, 196, 268];
   const NET_SAT = 58;
-  const netHue = i => NET_HUES[i % NET_HUES.length];
+  const netHue = i => HUES[i % HUES.length];
   let netP = 0, netRAF = null, netStage = null, sel = { g: 'cube', i: 0 };
   const CURSRC = () => FOLDABLE[sel.g] ? FOLDABLE[sel.g][sel.i] : null;
   const NETD = () => Math.min(6, Math.max(1, ...CURSRC().map(f => (f.chain || []).length)));
@@ -3873,6 +3913,148 @@ LEVELS.x = { init() { initSubtabs('x'); } };
     if (e.key === 'Escape' && document.body.classList.contains('wsmode')) close();
   });
 })();
+
+/* ===================== ⑥ 摺紙圖樣（動手做） ===================== */
+(function () {
+  const host = document.getElementById('dy-grid');
+  if (!host) return;
+  const COLS = 6, ROWS = 5, HUES = [4, 38, 52, 148, 196, 268];
+  const cells = new Set();
+  const key = (x, y) => x + ',' + y;
+  let dyStage = null, dyP = 1, dyRAF = null, dyValid = null;
+
+  for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'dycell';
+    b.dataset.x = x; b.dataset.y = y;
+    b.setAttribute('aria-label', '第 ' + (y + 1) + ' 行第 ' + (x + 1) + ' 格');
+    b.addEventListener('click', () => {
+      const k = key(x, y);
+      if (cells.has(k)) cells.delete(k); else cells.add(k);
+      if (dyRAF) { cancelAnimationFrame(dyRAF); dyRAF = null; }
+      dyP = 1; $('#dy-range').value = 0; $('#dy-val').textContent = '0%';
+      update();
+    });
+    host.appendChild(b);
+  }
+
+  function cellArr() {
+    return [...cells].map(t => t.split(',').map(Number)).sort((a, b) => a[1] - b[1] || a[0] - b[0]);
+  }
+  function connected(cs) {
+    if (!cs.length) return true;
+    const set = new Set(cs.map(c => key(c[0], c[1])));
+    const seen = new Set([key(cs[0][0], cs[0][1])]);
+    const q = [cs[0]];
+    while (q.length) {
+      const c = q.shift();
+      [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(d => {
+        const k = key(c[0] + d[0], c[1] + d[1]);
+        if (set.has(k) && !seen.has(k)) { seen.add(k); q.push([c[0] + d[0], c[1] + d[1]]); }
+      });
+    }
+    return seen.size === cs.length;
+  }
+
+  function update() {
+    const cs = cellArr();
+    const out = $('#dy-verdict');
+    $$('.dycell', host).forEach(b => {
+      const x = +b.dataset.x, y = +b.dataset.y, on = cells.has(key(x, y));
+      b.classList.toggle('on', on);
+      const i = cs.findIndex(c => c[0] === x && c[1] === y);
+      b.style.background = on ? 'hsl(' + HUES[i % HUES.length] + ',62%,70%)' : '';
+    });
+
+    dyValid = null;
+    if (!cs.length) {
+      out.className = 'fb show';
+      out.innerHTML = '未放任何格子。正方體需要 <b>6 格</b>，而且連成一塊。';
+    } else if (cs.length < 6) {
+      out.className = 'fb show';
+      out.innerHTML = '已經放咗 <b>' + cs.length + ' 格</b>，仲差 <b>' + (6 - cs.length) + ' 格</b>。';
+    } else if (cs.length > 6) {
+      out.className = 'fb show warn';
+      out.innerHTML = '放咗 <b>' + cs.length + ' 格</b>，多咗 <b>' + (cs.length - 6) + ' 格</b>——正方體只需要 6 個正方形。';
+    } else if (!connected(cs)) {
+      out.className = 'fb show warn';
+      out.innerHTML = '<b>6 格</b>，但分成兩堆、唔連在一起。一張紙要連成一塊才摺得成。';
+    } else {
+      const faces = netFromCells(cs);
+      dyValid = isCubeNet(faces);
+      out.className = 'fb show ' + (dyValid ? 'caption okc' : 'caption badc');
+      out.innerHTML = dyValid
+        ? '✅ <b>摺得成！</b>你砌出的是正方體第 <b>' + (findNetNo(cs) || '?') + '</b> 種展開圖（全站共 11 種）。拉右邊滑桿或按「摺起佢」。'
+        : '❌ <b>摺唔成。</b>6 格雖然連成一塊，但摺起之後會有兩塊面<b>疊在同一個位置</b>，即是有面重複、也有面空了。試試移動其中一格。';
+    }
+    paintPreview(cs);
+  }
+
+  let ALL_NETS = null;
+  function findNetNo(cs) {
+    if (!ALL_NETS) ALL_NETS = polyominoes(6).filter(c => isCubeNet(netFromCells(c)));
+    const t = polyCanon(cs);
+    return ALL_NETS.findIndex(c => polyCanon(c) === t) + 1;
+  }
+
+  function paintPreview(cs) {
+    const stage = $('#dy-stage');
+    if (!stage) return;
+    if (cs.length < 1 || !connected(cs)) { stage.innerHTML = ''; dyStage = null; return; }
+    const m = foldNet(netFromCells(cs), Math.PI / 2, dyP);
+    m.faces.forEach((f, i) => { f.hue = HUES[i % HUES.length]; });
+    /* 置中：摺合過程中模型會偏離原點，唔置中就會偏向一角而且被縮細 */
+    const bb = bbox(m), ox = bb.lo[0] + bb.h[0] / 2, oy = bb.lo[1] + bb.h[1] / 2, oz = bb.lo[2] + bb.h[2] / 2;
+    m.verts = m.verts.map(v => [v[0] - ox, v[1] - oy, v[2] - oz]);
+    const rx = .34 + (Math.PI / 2 - .34) * dyP, ry = .5 * (1 - dyP);
+    if (!dyStage) {
+      stage.innerHTML = '';
+      dyStage = new Stage(stage, m, { box: 520, boxH: 292, rx: rx, ry: ry, hue: 150, sat: 46, noCull: true });
+    } else {
+      dyStage.setModel(m);
+      dyStage.opt.noCull = true; dyStage.rx = rx; dyStage.ry = ry; dyStage.render();
+    }
+  }
+
+  $('#dy-range').addEventListener('input', e => {
+    if (dyRAF) { cancelAnimationFrame(dyRAF); dyRAF = null; }
+    dyP = 1 - (+e.target.value) / 100;
+    $('#dy-val').textContent = e.target.value + '%';
+    paintPreview(cellArr());
+  });
+
+  $('#dy-fold').addEventListener('click', () => {
+    if (dyRAF) cancelAnimationFrame(dyRAF);
+    const t0 = performance.now(), dur = 1700;
+    const step = now => {
+      const t = Math.min(1, (now - t0) / dur), e = t * t * (3 - 2 * t);
+      dyP = 1 - e;
+      $('#dy-range').value = Math.round(e * 100);
+      $('#dy-val').textContent = Math.round(e * 100) + '%';
+      paintPreview(cellArr());
+      if (t < 1) dyRAF = requestAnimationFrame(step); else dyRAF = null;
+    };
+    dyRAF = requestAnimationFrame(step);
+  });
+
+  $('#dy-clear').addEventListener('click', () => {
+    cells.clear(); dyP = 1; $('#dy-range').value = 0; $('#dy-val').textContent = '0%'; update();
+  });
+
+  $('#dy-rand').addEventListener('click', () => {
+    if (!ALL_NETS) ALL_NETS = polyominoes(6).filter(c => isCubeNet(netFromCells(c)));
+    const pick = ALL_NETS[Math.floor(Math.random() * ALL_NETS.length)];
+    const xs = pick.map(p => p[0]), ys = pick.map(p => p[1]);
+    const mx = Math.min(...xs), my = Math.min(...ys);
+    cells.clear();
+    pick.forEach(p => cells.add(key(p[0] - mx + 1, p[1] - my)));
+    dyP = 1; $('#dy-range').value = 0; $('#dy-val').textContent = '0%';
+    update();
+  });
+
+  update();
+})();
+
 </script>
 <!--MARK-->
 </body>
