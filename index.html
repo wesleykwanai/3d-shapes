@@ -870,6 +870,7 @@ body.wsmode>header,body.wsmode>main{display:none}
               <button type="button" class="btn sm primary" id="p5-netPlay">▶ 自動展開</button>
               <button type="button" class="btn sm" id="p5-netPrev">⏮ 上一步</button>
               <button type="button" class="btn sm" id="p5-netNext">下一步 ⏭</button>
+              <button type="button" class="btn sm" id="p5-netSee">👁 睇背面</button>
               <span id="p5-netPos" class="muted" style="font-size:13px"></span>
             </div>
           </div>
@@ -1594,6 +1595,7 @@ class Stage {
         stroke = it.f.kind === 'curved' ? fill : hsl(fh, o.sat, clamp(40 / shade, 18, 55));
       }
       p.setAttribute('fill', fill);
+      if (o.alpha != null && o.alpha < 1) p.setAttribute('fill-opacity', String(o.alpha));
       p.setAttribute('stroke', stroke);
       p.setAttribute('stroke-width', sw);
       p.setAttribute('stroke-linejoin', 'round');
@@ -3424,7 +3426,7 @@ LEVELS.p4 = { init() { initSubtabs('p4'); } };
   const NET_HUES = [4, 38, 52, 148, 196, 268];
   const NET_SAT = 58;
   const netHue = i => NET_HUES[i % NET_HUES.length];
-  let netP = 0, netRAF = null, netStage = null, sel = { g: 'cube', i: 0 };
+  let netP = 0, netRAF = null, netStage = null, netSee = false, sel = { g: 'cube', i: 0 };
   const CURSRC = () => FOLDABLE[sel.g] ? FOLDABLE[sel.g][sel.i] : null;
   const NETD = () => Math.min(6, Math.max(1, ...CURSRC().map(f => (f.chain || []).length)));
   function netTitle() {
@@ -3488,7 +3490,7 @@ LEVELS.p4 = { init() { initSubtabs('p4'); } };
     const e = netP <= .6 ? 0 : (netP - .6) / .4;
     const ee = e * e * (3 - 2 * e);
     const rx = rx0 + (Math.PI / 2 - rx0) * ee, ry = .58 * (1 - netP);
-    if (netStage) { netStage.setModel(m); netStage.opt.hue = NET_HUE[sel.g]; netStage.opt.sat = NET_SAT; netStage.opt.noCull = true;   /* 展開途中兩面都要畫，否則面會突然消失 */ netStage.opt.S = SS; netStage.rx = rx; netStage.ry = ry; netStage.render(); }
+    if (netStage) { netStage.setModel(m); netStage.opt.hue = NET_HUE[sel.g]; netStage.opt.sat = NET_SAT; netStage.opt.alpha = netSee ? .42 : 1; netStage.opt.noCull = true;   /* 展開途中兩面都要畫，否則面會突然消失 */ netStage.opt.S = SS; netStage.rx = rx; netStage.ry = ry; netStage.render(); }
     else { host.innerHTML = ''; netStage = new Stage(host, m, { S: SS, box: 520, boxH: 292, rx: rx, ry: ry, hue: NET_HUE[sel.g], sat: NET_SAT, noCull: true }); }
     netPos();
   }
@@ -3534,6 +3536,12 @@ LEVELS.p4 = { init() { initSubtabs('p4'); } };
     ['cyl', 'cone', 'tetra', 'pyr4'].forEach(k => g3.appendChild(netCard(k, 0, netSVG(FOLDABLE[k][0]), NETNAME[k])));
   }
   $('#p5-netRange').addEventListener('input', () => { netStop(); netP = +$('#p5-netRange').value / 100; netPaint(); });
+  $('#p5-netSee').onclick = () => {
+    netSee = !netSee;
+    $('#p5-netSee').classList.toggle('primary', netSee);
+    $('#p5-netSee').textContent = netSee ? '👁 睇背面（開）' : '👁 睇背面';
+    if (netStage) { netStage.opt.alpha = netSee ? .42 : 1; netStage.render(); }
+  };
   $('#p5-netPlay').onclick = netPlay;
   $('#p5-netPrev').onclick = () => { if (CURSRC()) netStep(-1); };
   $('#p5-netNext').onclick = () => { if (CURSRC()) netStep(1); };
@@ -4258,6 +4266,8 @@ LEVELS.x = { init() { initSubtabs('x'); } };
   const KIND = {
     sq: { name: '正方形', step: 90, h: 152, v: reg(4, Math.PI / 4) },
     rect: { name: '長方形 2×1', step: 90, h: 32, v: [[-.5, -.5], [1.5, -.5], [1.5, .5], [-.5, .5]] },
+    rect13: { name: '長方形 3×1', step: 90, h: 20, v: [[-.5, -.5], [2.5, -.5], [2.5, .5], [-.5, .5]] },
+    rect23: { name: '長方形 3×2', step: 90, h: 8, v: [[-.5, -.5], [1.5, -.5], [1.5, 2.5], [-.5, 2.5]] },
     tri: { name: '正三角形', step: 60, h: 268, v: reg(3, Math.PI / 2) },
     hex: { name: '正六邊形', step: 60, h: 198, v: reg(6, 0) }
   };
@@ -4384,10 +4394,11 @@ LEVELS.x = { init() { initSubtabs('x'); } };
     if (el && el.dataset.id) {
       const t = TILES.find(x => x.id === +el.dataset.id);
       if (!t) return;
+      const wasSel = SEL === t.id;
       SEL = t.id;
       const w = toWorld(ev);
       const gids = groupOf(t.id);
-      drag = { id: t.id, ox: w[0] - t.x, oy: w[1] - t.y, moved: false,
+      drag = { id: t.id, wasSel, ox: w[0] - t.x, oy: w[1] - t.y, moved: false,
         ids: gids, orig: gids.map(q => { const q2 = TILES.find(y => y.id === q); return [q2.x, q2.y]; }) };
       try { cv.setPointerCapture(ev.pointerId); } catch (_) { }
       draw();
@@ -4426,6 +4437,8 @@ LEVELS.x = { init() { initSubtabs('x'); } };
     if (!drag) return;
     const t = TILES.find(x => x.id === drag.id);
     if (t && drag.moved && drag.ids.length === 1) snapTile(t);
+    /* 已經選中的形狀再點一下（沒有拖動）＝ 轉一格，唔需要對準細細的旋轉圖示 */
+    if (t && !drag.moved && drag.wasSel) { t.rot += KIND[t.k].step * Math.PI / 180; snapAngle(t); snapTile(t); }
     drag = null; draw(); evaluate();
   });
   cv.addEventListener('pointercancel', () => { drag = null; rotDrag = null; });
@@ -4649,7 +4662,7 @@ LEVELS.x = { init() { initSubtabs('x'); } };
   function nameOf(kinds) {
     const c = {}, n = kinds.length;
     kinds.forEach(k => c[k] = (c[k] || 0) + 1);
-    const q = (c.sq || 0) + (c.rect || 0);
+    const q = (c.sq || 0) + (c.rect || 0) + (c.rect13 || 0) + (c.rect23 || 0);
     if (n === 6 && q === 6 && !c.tri && !c.hex) return c.sq === 6 ? '正方體' : '長方體';
     if (n === 5 && c.tri === 2 && q === 3 && !c.hex) return '三角柱';
     if (n === 8 && c.hex === 2 && q === 6) return '六角柱';
