@@ -291,6 +291,18 @@ table.count tbody tr.on{background:var(--soft);box-shadow:inset 3px 0 0 var(--ba
 .vbtn{border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;font:inherit;font-size:14px;cursor:pointer;min-height:42px}
 .vbtn.on{background:#2f6f4f;border-color:#2f6f4f;color:#fff}
 #v-grid{width:100%;max-width:380px;display:block;touch-action:manipulation}
+.sortwrap{margin-top:10px}
+.chips2{display:flex;gap:10px;flex-wrap:wrap;min-height:98px;padding:10px;border:2px dashed var(--line);border-radius:14px;background:var(--card)}
+.chip2{width:84px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);cursor:grab;touch-action:none;padding:4px 0 2px;text-align:center}
+.chip2 .stage{width:100%;margin:0}
+.chip2 b{display:block;font-size:12px;line-height:1.2;color:var(--ink2)}
+.chip2.drag{position:fixed;z-index:200;width:84px;pointer-events:none;box-shadow:0 8px 22px rgba(0,0,0,.25);cursor:grabbing}
+.chip2.ok{opacity:.35;pointer-events:none}
+.bins2{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:12px}
+.bin2{min-height:112px;border:2px dashed var(--line);border-radius:14px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
+.bin2>span{font-size:13px;font-weight:700;color:var(--ink2);width:100%}
+.bin2.hot{border-color:#2f6f4f;background:rgba(47,111,79,.07)}
+.bin2 .chip2{width:66px}
 .vcell{cursor:pointer}
 .dyrow .panel{max-width:640px;margin:0 auto}
 #dw-stage{width:74%;max-width:440px;margin:0 auto}
@@ -460,7 +472,8 @@ body.wsmode>header,body.wsmode>main{display:none}
     <button type="button">② 疊得高</button>
     <button type="button">③ 滾得遠</button>
     <button type="button">④ 望落去</button>
-    <button type="button">⑤ 練習</button>
+    <button type="button">⑤ 分類挑戰</button>
+    <button type="button">⑥ 練習</button>
   </div>
 
   <div class="sub">
@@ -550,6 +563,21 @@ body.wsmode>header,body.wsmode>main{display:none}
 
   <div class="sub">
     <div class="card">
+      <h2>分類挑戰　<span class="tag">拖去正確的箱</span></h2>
+      <p class="hint">把小一學過的五個立體拖進正確的箱：<b>會滾</b>還是<b>唔會滾</b>。放錯會彈返原位，可以再試。</p>
+      <div class="sortwrap" id="p1-sort"></div>
+      <details class="teacher"><summary>紅線（老師要知道）</summary><div class="body">
+        <ul class="hint" style="padding-left:20px">
+          <li>課程要求小一只須「透過觀察和動手操作，認識柱體、錐體和球的基本概念」，不要求說出稜、面的數目。</li>
+          <li>圓柱和圓錐<b>側放</b>時會滾、<b>直立</b>時不會——這一點要與學生講清楚，否則分類會有爭議。</li>
+          <li>球<b>任何方向</b>都會滾，是球與其他立體最明顯的分別。</li>
+        </ul>
+      </div></details>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="card">
       <h2>小一練習</h2>
       <div id="p1-quiz"></div>
     </div>
@@ -571,7 +599,8 @@ body.wsmode>header,body.wsmode>main{display:none}
     <button type="button">① 拓印面</button>
     <button type="button">② 命名工房</button>
     <button type="button">③ 數面偵探</button>
-    <button type="button">④ 練習</button>
+    <button type="button">④ 分類挑戰</button>
+    <button type="button">⑤ 練習</button>
   </div>
 
   <div class="sub">
@@ -632,6 +661,21 @@ body.wsmode>header,body.wsmode>main{display:none}
       <details class="teacher"><summary>教學小提示</summary><div class="body">
         <p>曲面的陷阱：<b>圓柱只有 3 個面</b>（1 個曲面 + 2 個圓形平面），<b>圓錐 2 個</b>，<b>球 1 個</b>。學生會把曲面數成很多個面，這時追問：「呢塊彎彎嘅，同旁邊嗰塊彎彎嘅，係唔係同一塊面？」（曲面上任意兩點都可以在面上連線到達，就是同一塊面。）</p>
         <p>角柱：底 + 頂 + n 個側面 = n+2；角錐：底 + n 個側面 = n+1。本級<b>只數面</b>，不需背公式；頂點和稜是 5S2 的內容。</p>
+      </div></details>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="card">
+      <h2>分類挑戰：柱體、錐體、球　<span class="tag">拖去正確的箱</span></h2>
+      <p class="hint">七個立體、三個箱。想想看：<b>柱體</b>上下兩個面一樣大；<b>錐體</b>向上收窄成一點；<b>球</b>沒有任何平面。</p>
+      <div class="sortwrap" id="p2-sort"></div>
+      <details class="teacher"><summary>紅線（老師要知道）</summary><div class="body">
+        <ul class="hint" style="padding-left:20px">
+          <li>小二要求用<b>名稱</b>（角柱、圓柱、角錐、圓錐、球）稱呼立體，並按性質分類。</li>
+          <li>「柱體」的判準是<b>上下兩個底面完全相同</b>；「錐體」是<b>上面收成一個頂點</b>。不要用「斜的就是錐體」這種外觀判準。</li>
+          <li>課程不要求小二計算頂點、稜、面的數目（那是小五）。</li>
+        </ul>
       </div></details>
     </div>
   </div>
@@ -795,6 +839,7 @@ body.wsmode>header,body.wsmode>main{display:none}
         </div>
         <div class="panel">
           <div class="ctl"><label>睇邊個部分：</label><div class="pillrow" id="p5-vefMode"></div></div>
+          <div class="ctl"><label>自己試：</label><div class="pillrow" id="p5-vefMark"></div><span class="muted" id="p5-vefMarkC" style="font-size:13px"></span></div>
           <div class="tablewrap"><table class="count" id="p5-vefTable"></table></div>
         </div>
       </div>
@@ -2992,6 +3037,31 @@ LEVELS.p4 = { init() { initSubtabs('p4'); } };
     ss.overlay = g => {
       drawPoly(g, ss, [cor(1, 1), cor(-1, 1), cor(-1, -1), cor(1, -1)], { dash: '6 6', w: 1.6, stroke: 'currentColor' });
       if (poly.length >= 3) drawPoly(g, ss, poly, { fill: 'currentColor', fillOpacity: .5, w: 4 });
+      /* 刀柄：直接拖上拖落就移動切面（唔使去拉滑桿） */
+      const hp = ss.project(rot3(cor(1, 1), ss.rx, ss.ry));
+      const cb = document.createElementNS(NS, 'circle');
+      cb.setAttribute('cx', hp[0].toFixed(1)); cb.setAttribute('cy', hp[1].toFixed(1));
+      cb.setAttribute('r', '15'); cb.setAttribute('fill', '#e8590c'); cb.setAttribute('fill-opacity', '.92');
+      cb.setAttribute('stroke', '#fff'); cb.setAttribute('stroke-width', '2.5');
+      cb.style.cursor = 'ns-resize'; cb.style.touchAction = 'none';
+      const tx = document.createElementNS(NS, 'text');
+      tx.setAttribute('x', hp[0].toFixed(1)); tx.setAttribute('y', (hp[1] + 5).toFixed(1));
+      tx.setAttribute('text-anchor', 'middle'); tx.setAttribute('font-size', '15');
+      tx.setAttribute('fill', '#fff'); tx.setAttribute('pointer-events', 'none');
+      tx.textContent = '⇕';
+      g.appendChild(cb); g.appendChild(tx);
+      cb.addEventListener('pointerdown', ev => {
+        ev.stopPropagation(); ev.preventDefault();
+        const y0 = ev.clientY, v0 = +$('#p5-secRange').value;
+        const hp2 = Math.max(140, (ss.host && ss.host.getBoundingClientRect().height) || 280);
+        const mv = e2 => {
+          const nv = Math.max(0, Math.min(100, v0 - (e2.clientY - y0) / hp2 * 100));
+          $('#p5-secRange').value = nv.toFixed(0);
+          secPaint();
+        };
+        const up = () => { window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); };
+        window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up);
+      });
     };
     ss.render();
     const isPyr = FAMILY[sk] === 'pyr', isCurve = (sk === 'cyl' || sk === 'cone');
@@ -3091,6 +3161,40 @@ LEVELS.p4 = { init() { initSubtabs('p4'); } };
         g.appendChild(c);
       });
     }
+    /* 自己標記：白圈未標、綠圈已標 */
+    if (markMode !== 'off') {
+      const m2 = vefModel, list = [];
+      if (markMode === 'vertex') m2.verts.forEach((v, i) => list.push({ i, p: v }));
+      else if (markMode === 'edge') vefEdges.forEach((e, i) => list.push({
+        i, p: [0, 1, 2].map(d => (m2.verts[e.a][d] + m2.verts[e.b][d]) / 2)
+      }));
+      else m2.faces.forEach((f, i) => list.push({ i, p: f._c }));
+      list.forEach(it => {
+        const q = vefS.project(rot3(it.p, vefS.rx, vefS.ry));
+        const key = markMode + ':' + it.i, on = marks.has(key);
+        const cc = document.createElementNS(NS, 'circle');
+        cc.setAttribute('cx', q[0].toFixed(1)); cc.setAttribute('cy', q[1].toFixed(1));
+        cc.setAttribute('r', markMode === 'face' ? '8' : '10');
+        cc.setAttribute('data-mk', key);
+        cc.setAttribute('fill', on ? '#2f9e44' : 'rgba(255,255,255,.88)');
+        cc.setAttribute('stroke', on ? '#fff' : '#495057');
+        cc.setAttribute('stroke-width', '2');
+        if (!on) cc.setAttribute('stroke-dasharray', '3 2');
+        cc.style.cursor = 'pointer';
+        g.appendChild(cc);
+      });
+    }
+  }
+  let markMode = 'off';
+  const marks = new Set();
+  function markCap() {
+    const el = $('#p5-vefMarkC'); if (!el) return;
+    if (markMode === 'off') { el.textContent = ''; return; }
+    const c = counts(vefK);
+    const target = markMode === 'vertex' ? c.V : markMode === 'edge' ? c.E : c.F;
+    const got = [...marks].filter(x => x.indexOf(markMode + ':') === 0).length;
+    el.innerHTML = target && got >= target ? '✅ <b>全部找到！共 ' + target + ' 個</b>'
+      : '已標記 <b>' + got + '</b> / ' + target + (target === 0 ? '（這個立體沒有）' : '');
   }
   function vefCap2() {
     if (!vefCap) return;
@@ -3099,10 +3203,29 @@ LEVELS.p4 = { init() { initSubtabs('p4'); } };
     const head = vefMode === 'off' ? '' : VEFD[vefMode] + '　';
     vefCap.innerHTML = head + '<span class="muted">（' + VEFL[vefK] + '：' + c.F + ' 個面 · ' + c.E + ' 條稜 · ' + c.V + ' 個頂點）</span>';
   }
+  $('#p5-vef').addEventListener('click', ev => {
+    const t = ev.target.closest ? ev.target.closest('[data-mk]') : null;
+    if (!t) return;
+    const key = t.getAttribute('data-mk');
+    if (marks.has(key)) marks.delete(key); else marks.add(key);
+    markCap();
+    if (vefS) vefS.render();
+  });
+  [['頂點', 'vertex'], ['稜', 'edge'], ['面', 'face'], ['停', 'off']].forEach(([nm, kk]) => {
+    const b = mk('button', 'pill tiny', nm);
+    b.type = 'button';
+    b.onclick = () => {
+      markMode = kk;
+      $$('#p5-vefMark button').forEach(x => x.classList.toggle('on', x === b));
+      markCap();
+      if (vefS) vefS.render();
+    };
+    $('#p5-vefMark').appendChild(b);
+  });
   function vefPick(k) {
     vefK = k;
     const m = tint(SOLIDS[k](), k);
-    vefModel = m; vefEdges = buildEdges(m); vefFace = 0;
+    vefModel = m; vefEdges = buildEdges(m); vefFace = 0; marks.clear(); markCap();
     if (vefS) { vefS.setModel(m); vefS.opt.hue = hOf(k); vefS.xform = null; vefS.rx = .3; vefS.ry = .62; }
     else {
       vefS = new Stage($('#p5-vef'), m, { S: 175, box: 520, boxH: 292, rx: .3, ry: .62, hue: hOf(k) });
@@ -3670,6 +3793,82 @@ LEVELS.p5 = { init() { initSubtabs('p5'); } };
     $('#p6-objs').appendChild(b);
   });
   objPaint();
+
+  /* ---------- 分類挑戰（拖放） ---------- */
+  function sortGame(rootSel, def) {
+    const el = $(rootSel); if (!el) return;
+    el.innerHTML = '<div class="chips2"></div><div class="bins2"></div><p class="hint res2"></p>';
+    const chips = $('.chips2', el), binsBox = $('.bins2', el), res = $('.res2', el);
+    const binEls = def.bins.map(b => {
+      const d = document.createElement('div'); d.className = 'bin2'; d.dataset.bin = b.id;
+      d.innerHTML = '<span>' + b.label + '</span>';
+      binsBox.appendChild(d); return d;
+    });
+    let done = 0;
+    const inside = (b, ev) => { const r = b.getBoundingClientRect(); return ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom; };
+
+    def.solids.forEach(it => {
+      const d = document.createElement('div'); d.className = 'chip2';
+      d.innerHTML = '<div class="stage"></div><b>' + it.n + '</b>';
+      chips.appendChild(d);
+      new Stage($('.stage', d), SOLIDS[it.k](), { hue: hOf(it.k), sat: 52, box: 130, boxH: 116, rx: .40, ry: .58, S: 42 });
+      let sx = 0, sy = 0;
+      d.addEventListener('pointerdown', ev => {
+        if (d.classList.contains('ok')) return;
+        const r = d.getBoundingClientRect();
+        sx = ev.clientX; sy = ev.clientY;
+        d.classList.add('drag'); d.style.left = r.left + 'px'; d.style.top = r.top + 'px';
+        try { d.setPointerCapture(ev.pointerId); } catch (_) { }
+        const mv = e2 => {
+          d.style.left = (r.left + e2.clientX - sx) + 'px';
+          d.style.top = (r.top + e2.clientY - sy) + 'px';
+          binEls.forEach(b => b.classList.toggle('hot', inside(b, e2)));
+        };
+        const up = e2 => {
+          window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up);
+          d.classList.remove('drag'); d.style.left = ''; d.style.top = '';
+          binEls.forEach(b => b.classList.remove('hot'));
+          const bin = binEls.find(b => inside(b, e2));
+          if (!bin) return;
+          if (bin.dataset.bin === it.bin) {
+            d.classList.add('ok'); bin.appendChild(d); done++;
+            res.innerHTML = done >= def.solids.length ? '🎉 全部正確！' + (def.end || '')
+              : '✅ <b>' + it.n + '</b>　' + it.why;
+          } else {
+            res.innerHTML = '❌ 「' + it.n + '」不是「' + bin.querySelector('span').textContent + '」。再想想它的底面和側面。';
+          }
+        };
+        window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up);
+        ev.preventDefault();
+      });
+    });
+  }
+
+  sortGame('#p1-sort', {
+    bins: [{ id: 'roll', label: '會滾' }, { id: 'still', label: '唔會滾' }],
+    end: '球任何方向都會滾；圓柱、圓錐要側放才會滾。',
+    solids: [
+      { k: 'cyl', n: '圓柱', bin: 'roll', why: '側放時沿曲面向同一方向滾動。' },
+      { k: 'cone', n: '圓錐', bin: 'roll', why: '側放時繞著錐頂打圈滾。' },
+      { k: 'ball', n: '球', bin: 'roll', why: '任何方向都會滾。' },
+      { k: 'cube', n: '正方體', bin: 'still', why: '全部是平面，停下來就不動。' },
+      { k: 'pyr4', n: '四角錐', bin: 'still', why: '只會在平面之間翻倒，不會連綿滾動。' }
+    ]
+  });
+
+  sortGame('#p2-sort', {
+    bins: [{ id: 'prism', label: '柱體' }, { id: 'pyr', label: '錐體' }, { id: 'ball', label: '球' }],
+    end: '柱體上下兩個底面一樣；錐體向上收成一點；球沒有任何平面。',
+    solids: [
+      { k: 'cube', n: '正方體', bin: 'prism', why: '上下兩個面都是正方形，是柱體。' },
+      { k: 'cuboid', n: '長方體', bin: 'prism', why: '上下兩個面都是長方形，是柱體。' },
+      { k: 'prism3', n: '三角柱', bin: 'prism', why: '上下兩個面都是三角形，是柱體。' },
+      { k: 'cyl', n: '圓柱', bin: 'prism', why: '上下兩個面都是圓，是柱體。' },
+      { k: 'pyr4', n: '四角錐', bin: 'pyr', why: '上面收成一個頂點，是錐體。' },
+      { k: 'cone', n: '圓錐', bin: 'pyr', why: '上面收成一個頂點，是錐體。' },
+      { k: 'ball', n: '球', bin: 'ball', why: '沒有平面、沒有底面，就是球。' }
+    ]
+  });
 
   /* ---------- ③ 砌體積 ---------- */
   (function () {
