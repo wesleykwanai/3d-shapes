@@ -284,6 +284,14 @@ table.count tbody tr.on{background:var(--soft);box-shadow:inset 3px 0 0 var(--ba
 .dyrow{display:flex;gap:20px;flex-wrap:wrap;align-items:center;flex-direction:column}
 .dyrow>*{flex:0 0 auto;width:100%;min-width:0}
 .dyrow .stagewrap{max-width:900px;margin:0 auto}
+.vwrap{display:grid;gap:14px;margin-top:10px}
+@media(min-width:820px){.vwrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.vctl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+.vlab{font-size:13px;color:var(--ink2)}
+.vbtn{border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;font:inherit;font-size:14px;cursor:pointer;min-height:42px}
+.vbtn.on{background:#2f6f4f;border-color:#2f6f4f;color:#fff}
+#v-grid{width:100%;max-width:380px;display:block;touch-action:manipulation}
+.vcell{cursor:pointer}
 .dyrow .panel{max-width:640px;margin:0 auto}
 #dw-stage{width:74%;max-width:440px;margin:0 auto}
 #dw-stage svg{max-height:min(300px,30vh)}
@@ -918,8 +926,9 @@ body.wsmode>header,body.wsmode>main{display:none}
   <div class="subtabs">
     <button type="button">① 容量 ↔ 體積</button>
     <button type="button">② 排水法</button>
-    <button type="button">③ 對稱</button>
-    <button type="button">④ 練習</button>
+    <button type="button">③ 砌體積</button>
+    <button type="button">④ 對稱</button>
+    <button type="button">⑤ 練習</button>
   </div>
 
   <div class="sub">
@@ -978,9 +987,6 @@ body.wsmode>header,body.wsmode>main{display:none}
         </table></div>
       </div></details>
     </div>
-  </div>
-
-  <div class="sub">
     <div class="card">
       <h2>三種錯例　<span class="tag">用排水法以前，先問：可以浸嗎？</span></h2>
       <p class="hint">量杯原有 <b>300 mL</b> 水，容量 <b>500 mL</b>。把物件完全浸入水中，水位會上升；上升了多少，物件的體積就是多少。<b>但唔係所有物件都做得</b>——試試四個物件。</p>
@@ -997,6 +1003,46 @@ body.wsmode>header,body.wsmode>main{display:none}
           <li>原文兩條注意事項：<b>物件必須被水完全覆蓋</b>；<b>排水法不適用於求會浮於水上或會溶於水中的物件</b>的體積。</li>
           <li>原文指定教具：水缸、量杯、排水桶。</li>
           <li>常見困難：把「容器的容量」當成「物件的體積」；忘記浸沒；記錯 1 cm³ = 1 mL 的換算方向。</li>
+        </ul>
+      </div></details>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="card">
+      <h2>砌體積：用 1 cm³ 立方體填滿　<span class="tag">點格仔放方塊</span></h2>
+      <p class="hint">每一粒小立方體是 <b>1 cm³</b>。選一層、撳格仔放方塊，右邊會即時疊出立體。<b>先數一層有幾粒，再乘層數</b>——這就是體積公式的來源。撳已放好的格仔可以拎走那粒。</p>
+      <div class="vwrap">
+        <div>
+          <div class="vctl">
+            <span class="vlab">長 × 闊 × 高</span>
+            <button class="vbtn" type="button" data-size="3,2,2">3×2×2</button>
+            <button class="vbtn on" type="button" data-size="4,3,2">4×3×2</button>
+            <button class="vbtn" type="button" data-size="4,3,3">4×3×3</button>
+          </div>
+          <div class="vctl">
+            <span class="vlab">正在填第</span>
+            <button class="vbtn" type="button" id="v-prev">◀</button>
+            <b id="v-lay">1</b>
+            <button class="vbtn" type="button" id="v-next">▶</button>
+            <span class="vlab">層</span>
+            <button class="vbtn" type="button" id="v-fill">填滿本層</button>
+            <button class="vbtn" type="button" id="v-clr">清空本層</button>
+          </div>
+          <svg id="v-grid" viewBox="0 0 200 160"></svg>
+          <p class="hint" id="v-cell"></p>
+        </div>
+        <div>
+          <div class="stagewrap"><div class="stage" id="v-stage"></div></div>
+          <p class="hint" id="v-out"></p>
+        </div>
+      </div>
+      <details class="teacher"><summary>紅線（老師要知道）</summary><div class="body">
+        <ul class="hint" style="padding-left:20px">
+          <li>體積用<b>立方</b>單位（cm³、m³）；容量用 mL、L。<b>1 cm³ = 1 mL</b>，是小六最重要的一條等價。</li>
+          <li>長方體體積 = 長 × 闊 × 高；正方體 = 邊長³。圖中每一層的粒數就是「長 × 闊」，層數就是「高」。</li>
+          <li>課程<b>不要求</b>用體積公式處理不規則立體——不規則立體用<b>排水法</b>（上一節）。</li>
+          <li>不要用「體積大就一定重」之類的生活推論出題；課程只處理幾何體積。</li>
         </ul>
       </div></details>
     </div>
@@ -3625,7 +3671,75 @@ LEVELS.p5 = { init() { initSubtabs('p5'); } };
   });
   objPaint();
 
-  /* ---------- ③ 對稱 ---------- */
+  /* ---------- ③ 砌體積 ---------- */
+  (function () {
+    if (!$('#v-grid')) return;
+    let W = 4, D = 3, H = 2, cur = 0, cells = [], vSt = null;
+    const hueOf = l => 196 + l * 30;
+
+    function reset() { cells = []; for (let l = 0; l < H; l++) cells.push(new Uint8Array(W * D)); cur = 0; }
+
+    function gridPaint() {
+      const cs = 46, px = 8;
+      $('#v-grid').setAttribute('viewBox', '0 0 ' + (W * cs + px * 2) + ' ' + (D * cs + px * 2));
+      let s2 = '';
+      for (let r = 0; r < D; r++) for (let c = 0; c < W; c++) {
+        const i = r * W + c, on = cells[cur][i];
+        s2 += '<rect class="vcell" data-i="' + i + '" x="' + (px + c * cs + 3) + '" y="' + (px + r * cs + 3) +
+          '" width="' + (cs - 6) + '" height="' + (cs - 6) + '" rx="6" fill="' + (on ? 'hsl(' + hueOf(cur) + ',58%,86%)' : 'transparent') +
+          '" stroke="' + (on ? 'hsl(' + hueOf(cur) + ',52%,48%)' : 'var(--line2)') + '" stroke-width="' + (on ? 2 : 1.4) + '"/>';
+      }
+      $('#v-grid').innerHTML = s2;
+    }
+
+    function model() {
+      const verts = [], faces = [];
+      for (let l = 0; l < H; l++) for (let i = 0; i < W * D; i++) {
+        if (!cells[l][i]) continue;
+        const cx = (i % W) - (W - 1) / 2, cz = Math.floor(i / W) - (D - 1) / 2, cy = l - (H - 1) / 2;
+        const m = box(.94, .94, .94), base = verts.length;
+        m.verts.forEach(v => verts.push([v[0] + cx, v[1] + cy, v[2] + cz]));
+        m.faces.forEach(f => faces.push({ v: f.v.map(k => k + base), kind: f.kind, hue: hueOf(l) }));
+      }
+      return { verts, faces, info: {} };
+    }
+
+    function paint() {
+      if (!$('#v-stage').offsetWidth) return;          /* 分頁未顯示：等切換過來再畫 */
+      const m = model();
+      if (!vSt) { vSt = new Stage($('#v-stage'), m, { hue: 196, sat: 52, box: 420, boxH: 330, rx: .40, ry: .60 }); vSt.bindDrag(); }
+      else { vSt.setModel(m); vSt.render(); }
+      const per = []; let tot = 0;
+      for (let l = 0; l < H; l++) { let n = 0; for (let i = 0; i < W * D; i++) n += cells[l][i]; per.push(n); tot += n; }
+      const here = cells[cur].reduce((x, y) => x + y, 0);
+      $('#v-lay').textContent = cur + 1;
+      $('#v-cell').innerHTML = here ? '第 ' + (cur + 1) + ' 層已放 <b>' + here + '</b> 粒（撳格仔可以拎走）'
+        : '第 ' + (cur + 1) + ' 層還是空的——撳格仔放一粒 1 cm³。';
+      $('#v-out').innerHTML = per.map((n, l) => '第 ' + (l + 1) + ' 層 <b>' + n + '</b> 粒').join(' · ') +
+        '<br>共 <b>' + tot + '</b> 粒 = <b>' + tot + ' cm³</b>　·　全滿 = ' + W + '×' + D + '×' + H + ' = <b>' + (W * D * H) + ' cm³</b>';
+    }
+    const all = () => { gridPaint(); paint(); };
+
+    $('#v-grid').addEventListener('click', e2 => {
+      const t = e2.target.closest ? e2.target.closest('[data-i]') : null; if (!t) return;
+      const i = +t.dataset.i; cells[cur][i] = cells[cur][i] ? 0 : 1; all();
+    });
+    $$('.vbtn[data-size]').forEach(bt => bt.onclick = () => {
+      const v = bt.dataset.size.split(',').map(Number);
+      W = v[0]; D = v[1]; H = v[2]; reset();
+      $$('.vbtn[data-size]').forEach(x => x.classList.toggle('on', x === bt));
+      all();
+    });
+    $('#v-prev').onclick = () => { cur = Math.max(0, cur - 1); all(); };
+    $('#v-next').onclick = () => { cur = Math.min(H - 1, cur + 1); all(); };
+    $('#v-fill').onclick = () => { cells[cur].fill(1); all(); };
+    $('#v-clr').onclick = () => { cells[cur].fill(0); all(); };
+    reset(); all();
+    $$('#p6 .subtabs button').forEach(bt => bt.addEventListener('click', () => setTimeout(all, 40)));
+    window.addEventListener('resize', () => setTimeout(all, 60));
+  })();
+
+  /* ---------- ④ 對稱 ---------- */
   const SYM = [
     { k: 'sq', n: '正方形', ax: 4, poly: [[-1, -1], [1, -1], [1, 1], [-1, 1]] },
     { k: 'rect', n: '長方形', ax: 2, poly: [[-1.35, -.82], [1.35, -.82], [1.35, .82], [-1.35, .82]] },
